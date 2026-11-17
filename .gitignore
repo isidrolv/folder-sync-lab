@@ -1,7 +1,6 @@
 # Build artifacts and local environments
 **/target/
 **/node_modules/
-**/dist/
 **/.venv/
 **/__pycache__/
 **/bin/
@@ -18,3 +17,7 @@
 **/temp
 **/build
 **/debug
+
+# The Tauri frontend is hand-written source, not a build output: it must be
+# versioned or `cargo build` cannot produce the executable.
+!implementations/rust-tauri/dist/

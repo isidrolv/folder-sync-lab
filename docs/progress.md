@@ -84,6 +84,17 @@ Ruling: Para tarea 5, `execute(&SyncPlan, ...)` no basta: el plan solo contiene 
 - Ruling: el ejecutable se entrega como artefacto suelto en `target/release/` y no como instalador NSIS; el bundle se documenta como pendiente. Coste: el usuario debe copiar el `.exe` y sus dependencias de WebView2 ya presentes en Windows 11.
 - Limitaciones honestas: la recuperacion tras caida a mitad de ejecucion sigue sin reconciliador (el diario permite detectarla pero no resolverla); la bidireccional esta bloqueada; no hay perfiles guardados ni historial en la interfaz; la validacion manual se hizo con carpetas sinteticas en NTFS local, no con exFAT ni con desconexion fisica.
 
+## Sexta entrega — README general del proyecto
+
+- Reescrito el `README.md` raiz: descripcion del proyecto, tabla de las seis versiones con su estado real, principios de seguridad, cuatro ejemplos de uso y una seccion de instalacion por version con comandos concretos.
+- Versiones de herramientas verificadas en esta sesion contra las fuentes oficiales, no de memoria: .NET 10.0.404 (LTS) y canales 8.0/9.0/10.0/11.0; Wails v3.1.0 (estable, publicada el 2026-11-01) con `go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0` ejecutado de verdad en un GOBIN temporal y eliminado despues; PySide6 6.12.0 con rueda `cp310-abi3-win_amd64` y `requires-python <3.16,>=3.10`; gem `gtk3` 4.4.0; RubyInstaller 4.0.9-1 con DevKit; RAD Studio 13.2 / Delphi 13.2; Tauri 2.12.6 y tauri-plugin-dialog 2.8.4 en Cargo.lock.
+- `wails3 doctor` ejecutado en este equipo: WebView2 157.0.4341.46, Go WebView2Loader presente, "Your system is ready for Wails development"; marca NSIS, MSIX Packaging Tool y SignTool como no instalados, que solo hacen falta para empaquetar.
+- El README indica que `winget` NO existe en este equipo (Windows 11 Home sin App Installer) y da la alternativa de descarga manual para cada instalador.
+- Verificado con script que todas las rutas y enlaces internos del README existen, que la carpeta del ejecutable esta donde se indica, que los escenarios y documentos enlazados existen y que las carpetas de las cinco versiones pendientes siguen sin crearse.
+- Ruling: el README describe como "planificada" toda version sin codigo y da sus comandos previstos en lugar de enlaces a una aplicacion inexistente. Coste: la guia no es un manual paso a paso de versiones que aun no existen; evita prometer ejecutables que no hay.
+- Ruling: los requisitos se citan como "version comprobada" solo cuando se verificaron en este equipo o contra la fuente oficial en esta sesion; Delphi queda marcado como no verificado por falta de licencia. Coste: los numeros de .NET, Go, Python y Ruby habran de revisarse al implementar cada port.
+- Limitacion: el README no documenta la recuperacion ni la bidireccional porque no existen; esa seccion queda en "pendiente" explicito.
+
 ## Cuarta entrega parcial
 
 - Exclusión: mutex Win32 `Global\\FolderSyncLab.Execution.v1`, con guardia ligada al hilo, detección de abandono si el objeto sigue existiendo, rechazo de adquisición recursiva y prueba de procesos separados. Si el último handle desaparece Windows destruye el mutex; por eso el futuro ejecutor debe comprobar siempre el journal/marker durable, nunca solo `was_abandoned`. Los permisos para otros usuarios y sesiones no se han validado.

@@ -1,0 +1,28 @@
+# Normalize line endings so the shared contracts and fixtures behave the same
+# in every implementation, regardless of the editor or platform.
+* text=auto eol=lf
+
+*.rs text eol=lf
+*.go text eol=lf
+*.cs text eol=lf
+*.py text eol=lf
+*.rb text eol=lf
+*.pas text eol=lf
+*.dpr text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.ps1 text eol=lf
+
+*.png binary
+*.ico binary
+*.exe binary
+*.jpg binary
+*.gif binary

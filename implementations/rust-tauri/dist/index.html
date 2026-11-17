@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Folder Sync Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <h1>Sincronización de carpetas</h1>
+      <p class="mode">Unidireccional · origen → destino</p>
+    </header>
+
+    <main>
+      <section class="pair" aria-label="Carpetas a comparar">
+        <div class="slot">
+          <label for="left-path">Origen</label>
+          <div class="slot-row">
+            <input id="left-path" type="text" spellcheck="false" placeholder="C:\Fotos" />
+            <button id="pick-left" type="button" class="ghost">Examinar…</button>
+          </div>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="slot">
+          <label for="right-path">Destino</label>
+          <div class="slot-row">
+            <input id="right-path" type="text" spellcheck="false" placeholder="D:\Copia" />
+            <button id="pick-right" type="button" class="ghost">Examinar…</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="analyze" type="button">Analizar</button>
+        <button id="sync" type="button" class="primary" disabled>Sincronizar</button>
+        <button id="cancel" type="button" class="ghost" disabled>Cancelar</button>
+        <p id="status" role="status" aria-live="polite">Elige dos carpetas y pulsa Analizar.</p>
+      </section>
+
+      <section id="summary" class="summary" hidden aria-label="Resumen del análisis">
+        <div class="metrics">
+          <div class="metric"><span class="value" id="m-total">0</span><span class="label">archivos analizados</span></div>
+          <div class="metric"><span class="value" id="m-new">0</span><span class="label">por copiar</span></div>
+          <div class="metric"><span class="value" id="m-replace">0</span><span class="label">por reemplazar</span></div>
+          <div class="metric"><span class="value" id="m-bytes">0 B</span><span class="label">a transferir</span></div>
+        </div>
+        <div class="volumes">
+          <div class="volume">
+            <h2>Unidad de origen</h2>
+            <dl>
+              <div><dt>Sistema de archivos</dt><dd id="v-left-fs">—</dd></div>
+              <div><dt>Total</dt><dd id="v-left-total">—</dd></div>
+              <div><dt>Ocupado</dt><dd id="v-left-used">—</dd></div>
+              <div><dt>Disponible</dt><dd id="v-left-free">—</dd></div>
+            </dl>
+          </div>
+          <div class="volume">
+            <h2>Unidad de destino</h2>
+            <dl>
+              <div><dt>Sistema de archivos</dt><dd id="v-right-fs">—</dd></div>
+              <div><dt>Total</dt><dd id="v-right-total">—</dd></div>
+              <div><dt>Ocupado</dt><dd id="v-right-used">—</dd></div>
+              <div><dt>Disponible</dt><dd id="v-right-free">—</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="progress-section" class="progress" hidden aria-label="Progreso de la copia">
+        <div class="progress-head">
+          <span id="progress-label">Preparando…</span>
+          <span id="progress-percent">0 %</span>
+        </div>
+        <div class="track"><div class="fill" id="progress-fill"></div></div>
+      </section>
+
+      <section id="issues-section" class="issues" hidden aria-label="Incidencias">
+        <h2>Incidencias</h2>
+        <ul id="issues"></ul>
+      </section>
+
+      <section id="files-section" class="files" hidden aria-label="Archivos analizados">
+        <div class="files-head">
+          <h2>Archivos</h2>
+          <label class="filter">
+            <span class="visually-hidden">Filtrar por estado</span>
+            <select id="filter">
+              <option value="all">Todos</option>
+              <option value="new">Por copiar</option>
+              <option value="replace">Por reemplazar</option>
+              <option value="unchanged">Sin cambios</option>
+              <option value="conflict">Conflictos</option>
+            </select>
+          </label>
+        </div>
+        <table>
+          <thead>
+            <tr><th scope="col">Ruta</th><th scope="col">Acción</th><th scope="col">Tamaño</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty-files" class="empty" hidden>No hay archivos que coincidan con el filtro.</p>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
