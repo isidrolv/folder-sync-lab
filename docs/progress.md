@@ -95,6 +95,17 @@ Ruling: Para tarea 5, `execute(&SyncPlan, ...)` no basta: el plan solo contiene 
 - Ruling: los requisitos se citan como "version comprobada" solo cuando se verificaron en este equipo o contra la fuente oficial en esta sesion; Delphi queda marcado como no verificado por falta de licencia. Coste: los numeros de .NET, Go, Python y Ruby habran de revisarse al implementar cada port.
 - Limitacion: el README no documenta la recuperacion ni la bidireccional porque no existen; esa seccion queda en "pendiente" explicito.
 
+## Septima entrega — publicacion en GitHub
+
+- Repositorio remoto `https://github.com/isidrolv/folder-sync-lab`, rama `main`, visible al publico. El remoto solo tenia un commit "Initial commit" con la licencia GPL-3.0; el local estaba en `master` con un commit propio. Se renombro la rama a `main` y se integro `origin/main` con `--allow-unrelated-histories` para conservar la licencia sin perder la historia del proyecto.
+- Defecto detectado antes de commitear: `.gitignore` excluia `**/dist/`, que es la carpeta del frontend escrito a mano de Tauri. Sin esos tres archivos `cargo build` no genera el `.exe`. Se corrigio con una excepcion explicita para `implementations/rust-tauri/dist/` y el frontend quedo versionado.
+- Se declaro `license = "GPL-3.0-or-later"` en los dos crates para que coincidan con el LICENSE del repositorio, y se anadio `.gitattributes` con finales de linea LF para los archivos compartidos entre las seis versiones.
+- El `.exe` y `target/` siguen fuera del repositorio por `.gitignore`: son artefactos de compilacion de 10,7 MB, no codigo fuente.
+- Verificacion posterior al push: clon limpio desde GitHub, `cargo build --release --locked` desde cero (6 min 33 s), ejecutable generado de 10,7 MB, ventana "Folder Sync Lab" abierta correctamente y 101 pruebas aprobadas. El clon de verificacion se elimino despues.
+- Ruling: se integro la historia remota en vez de forzar el push. Un `--force` habria sustituido el commit de la licencia GPL en el remoto. Coste: la historia tiene un commit de merge, sin cambios en el contenido final.
+- Ruling: el `.exe` no se versiona. Quien quiera el binario lo compila con `cargo build --release -p folder-sync-lab-desktop` o usa un release de GitHub. Coste: el repositorio no sirve el binario listo para descargar.
+- Limitacion: el push se hizo con la credencial de `gh` ya autenticada en este equipo; no se configuro ningun credencial nuevo ni se modifico la configuracion global de Git mas alla del repositorio local.
+
 ## Cuarta entrega parcial
 
 - Exclusión: mutex Win32 `Global\\FolderSyncLab.Execution.v1`, con guardia ligada al hilo, detección de abandono si el objeto sigue existiendo, rechazo de adquisición recursiva y prueba de procesos separados. Si el último handle desaparece Windows destruye el mutex; por eso el futuro ejecutor debe comprobar siempre el journal/marker durable, nunca solo `was_abandoned`. Los permisos para otros usuarios y sesiones no se han validado.
