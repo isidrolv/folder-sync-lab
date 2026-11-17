@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "name": "source_wins_even_when_destination_is_newer",
+      "stage": "active", "mode": "one_way", "baseline": null,
+      "left": {"entries": [{"relative_path": "notes.txt", "kind": "file", "size_bytes": 4, "modified_time": 1, "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}], "issues": []},
+      "right": {"entries": [{"relative_path": "notes.txt", "kind": "file", "size_bytes": 4, "modified_time": 99, "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}], "issues": []},
+      "expected": {"operations": [{"relative_path": "notes.txt", "kind": "replace", "direction": "left_to_right", "bytes": 4}], "issues": [], "transfer_bytes": 4}
+    },
+    {
+      "name": "destination_only_is_retained",
+      "stage": "active", "mode": "one_way", "baseline": null,
+      "left": {"entries": [], "issues": []},
+      "right": {"entries": [{"relative_path": "keep.txt", "kind": "file", "size_bytes": 4, "modified_time": 1, "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}], "issues": []},
+      "expected": {"operations": [{"relative_path": "keep.txt", "kind": "unchanged", "direction": null, "bytes": 0}], "issues": [], "transfer_bytes": 0}
+    },
+    {
+      "name": "create_empty_directory",
+      "stage": "active", "mode": "one_way", "baseline": null,
+      "left": {"entries": [{"relative_path": "empty", "kind": "directory", "size_bytes": 0, "modified_time": 0, "sha256": null}], "issues": []},
+      "right": {"entries": [], "issues": []},
+      "expected": {"operations": [{"relative_path": "empty", "kind": "create_directory", "direction": "left_to_right", "bytes": 0}], "issues": [], "transfer_bytes": 0}
+    }
+  ]
+}

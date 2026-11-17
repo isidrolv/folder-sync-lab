@@ -1,0 +1,20 @@
+# Build artifacts and local environments
+**/target/
+**/node_modules/
+**/dist/
+**/.venv/
+**/__pycache__/
+**/bin/
+**/obj/
+*.pyc
+.env
+.env.*
+!.env.example
+.superpowers/
+
+*.exe
+*.tmp
+*.temp
+**/temp
+**/build
+**/debug

@@ -1,0 +1,21 @@
+[package]
+name = "sync-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+thiserror = "2"
+serde_json = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_Security"] }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+jsonschema = { version = "0.33", default-features = false }

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://folder-sync-lab.local/scenario-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "scenarios"],
+  "properties": {
+    "version": {"const": 1},
+    "scenarios": {"type": "array", "items": {"$ref": "#/$defs/scenario"}}
+  },
+  "$defs": {
+    "entry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["relative_path", "kind", "size_bytes", "modified_time", "sha256"],
+      "properties": {
+        "relative_path": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["file", "directory"]},
+        "size_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+        "modified_time": {"type": "integer", "minimum": -9223372036854775808, "maximum": 9223372036854775807},
+        "modified_time_subsec_nanos": {"type": "integer", "minimum": 0, "maximum": 999999999, "default": 0},
+        "sha256": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{64}$"}]}
+      }
+    },
+    "issue": {
+      "type": "object", "additionalProperties": false,
+      "required": ["relative_path", "reason"],
+      "properties": {"relative_path": {"type": ["string", "null"]}, "reason": {"type": "string"}}
+    },
+    "snapshot": {
+      "type": "object", "additionalProperties": false, "required": ["entries", "issues"],
+      "properties": {"entries": {"type": "array", "items": {"$ref": "#/$defs/entry"}}, "issues": {"type": "array", "items": {"$ref": "#/$defs/issue"}}}
+    },
+    "operation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["relative_path", "kind", "direction", "bytes"],
+      "properties": {
+        "relative_path": {"type": "string"},
+        "kind": {"enum": ["copy_new", "replace", "create_directory", "unchanged", "conflict", "pending_absence"]},
+        "direction": {"enum": [null, "left_to_right", "right_to_left"]},
+        "bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615}
+      }
+    },
+    "plan": {
+      "type": "object", "additionalProperties": false, "required": ["operations", "issues", "transfer_bytes"],
+      "properties": {
+        "operations": {"type": "array", "items": {"$ref": "#/$defs/operation"}},
+        "issues": {"type": "array", "items": {"$ref": "#/$defs/issue"}},
+        "transfer_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615}
+      }
+    },
+    "scenario": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "stage", "mode", "left", "right", "baseline", "expected"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "stage": {"enum": ["active", "planned"]},
+        "mode": {"enum": ["one_way", "two_way"]},
+        "left": {"$ref": "#/$defs/snapshot"}, "right": {"$ref": "#/$defs/snapshot"},
+        "baseline": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["hashes"], "properties": {"hashes": {"type": "object", "additionalProperties": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{64}$"}]}}}}]},
+        "expected": {"$ref": "#/$defs/plan"}
+      }
+    }
+  }
+}

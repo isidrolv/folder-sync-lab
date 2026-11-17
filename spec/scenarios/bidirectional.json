@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "name": "first_run_different_content_is_conflict",
+      "stage": "planned", "mode": "two_way", "baseline": null,
+      "left": {"entries": [{"relative_path": "notes.txt", "kind": "file", "size_bytes": 4, "modified_time": 1, "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}], "issues": []},
+      "right": {"entries": [{"relative_path": "notes.txt", "kind": "file", "size_bytes": 4, "modified_time": 99, "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}], "issues": []},
+      "expected": {"operations": [{"relative_path": "notes.txt", "kind": "conflict", "direction": null, "bytes": 0}], "issues": [], "transfer_bytes": 0}
+    },
+    {
+      "name": "deletion_is_pending_not_propagated",
+      "stage": "planned", "mode": "two_way",
+      "baseline": {"hashes": {"keep.txt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
+      "left": {"entries": [], "issues": []},
+      "right": {"entries": [{"relative_path": "keep.txt", "kind": "file", "size_bytes": 4, "modified_time": 1, "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}], "issues": []},
+      "expected": {"operations": [{"relative_path": "keep.txt", "kind": "pending_absence", "direction": null, "bytes": 0}], "issues": [], "transfer_bytes": 0}
+    }
+  ]
+}
