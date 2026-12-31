@@ -1,0 +1,1232 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Sincronizador de carpetas para Windows construido en seis tecnologías.">
+      
+      
+      
+        <link rel="canonical" href="https://isidrolv.github.io/folder-sync-lab/superpowers/plans/2026-11-16-folder-sync-implementation-plan/">
+      
+      
+        <link rel="prev" href="../../specs/2026-11-16-folder-sync-design/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Plan de implementación - Folder Sync Lab</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#folder-sync-lab-implementation-plan" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="Folder Sync Lab" class="md-header__button md-logo" aria-label="Folder Sync Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Folder Sync Lab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Plan de implementación
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Seguir el tema del sistema"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Seguir el tema del sistema" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/isidrolv/folder-sync-lab" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    isidrolv/folder-sync-lab
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Folder Sync Lab" class="md-nav__button md-logo" aria-label="Folder Sync Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Folder Sync Lab
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/isidrolv/folder-sync-lab" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    isidrolv/folder-sync-lab
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proyecto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../progress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../toolchains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herramientas detectadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../windows-build-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de compilación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specs/2026-11-16-folder-sync-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan de implementación
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan de implementación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#global-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Global Constraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-focus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review Focus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organizacion-y-alcance-del-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organización y alcance del plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protocolo-de-trabajo-por-tarea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocolo de trabajo por tarea
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-1-validar-entornos-sin-alterar-el-equipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 1 — Validar entornos sin alterar el equipo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-2-fijar-contrato-y-primera-regla-de-comparacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 2 — Fijar contrato y primera regla de comparación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-3-explorar-y-validar-carpetas-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 3 — Explorar y validar carpetas Windows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-4-persistir-perfiles-y-estado-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 4 — Persistir perfiles y estado base
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-5-copiar-verificar-pausar-y-cancelar-sin-destruir-originales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 5 — Copiar, verificar, pausar y cancelar sin destruir originales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-6-recuperacion-y-exclusion-entre-las-seis-aplicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 6 — Recuperación y exclusión entre las seis aplicaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-7-dashboard-tauri-funcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 7 — Dashboard Tauri funcional
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-8-completar-bidireccional-e-historial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 8 — Completar bidireccional e historial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tareas-913-implementar-las-otras-cinco-versiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tareas 9–13 — Implementar las otras cinco versiones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-14-distribucion-y-comparacion-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 14 — Distribución y comparación final
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comprobacion-de-cobertura-del-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprobación de cobertura del plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retomar-posteriormente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retomar posteriormente
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#global-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Global Constraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-focus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review Focus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organizacion-y-alcance-del-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organización y alcance del plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protocolo-de-trabajo-por-tarea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocolo de trabajo por tarea
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-1-validar-entornos-sin-alterar-el-equipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 1 — Validar entornos sin alterar el equipo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-2-fijar-contrato-y-primera-regla-de-comparacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 2 — Fijar contrato y primera regla de comparación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-3-explorar-y-validar-carpetas-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 3 — Explorar y validar carpetas Windows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-4-persistir-perfiles-y-estado-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 4 — Persistir perfiles y estado base
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-5-copiar-verificar-pausar-y-cancelar-sin-destruir-originales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 5 — Copiar, verificar, pausar y cancelar sin destruir originales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-6-recuperacion-y-exclusion-entre-las-seis-aplicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 6 — Recuperación y exclusión entre las seis aplicaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-7-dashboard-tauri-funcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 7 — Dashboard Tauri funcional
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-8-completar-bidireccional-e-historial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 8 — Completar bidireccional e historial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tareas-913-implementar-las-otras-cinco-versiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tareas 9–13 — Implementar las otras cinco versiones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarea-14-distribucion-y-comparacion-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 14 — Distribución y comparación final
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comprobacion-de-cobertura-del-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprobación de cobertura del plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retomar-posteriormente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retomar posteriormente
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/isidrolv/folder-sync-lab/edit/main/docs/superpowers/plans/2026-11-16-folder-sync-implementation-plan.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="folder-sync-lab-implementation-plan">Folder Sync Lab — Implementation Plan<a class="headerlink" href="#folder-sync-lab-implementation-plan" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>For agentic workers:</strong> REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (<code>- [ ]</code>) syntax for tracking.</p>
+</blockquote>
+<p><strong>Goal:</strong> Construir seis aplicaciones Windows funcionalmente equivalentes para sincronizar carpetas con progreso visible y protección contra pérdida de archivos.</p>
+<p><strong>Architecture:</strong> Seis motores independientes sujetos a escenarios compartidos. Separar reglas puras, acceso al sistema de archivos, persistencia/recuperación y presentación. Completar y validar Rust antes de replicar su comportamiento en los otros cinco lenguajes.</p>
+<p><strong>Tech Stack:</strong> Rust/Tauri/TypeScript, C#/.NET/WPF, Go/Wails/TypeScript, Python/PySide6, Ruby/GTK3 y Object Pascal/Delphi/VCL; SQLite por implementación; SHA-256 para contenido.</p>
+<p><strong>Spec:</strong> <code>../specs/2026-11-16-folder-sync-design.md</code> (leer completo antes de ejecutar).</p>
+<p><strong>Estado:</strong> ejecución activa. Tareas 2–5 implementadas y 7 parcialmente: existe una app de escritorio Windows con análisis, dashboard y copia verificada; 99 pruebas aprobadas. Tarea 6 parcial (journal y mutex listos, falta el reconciliador), tareas 8–14 pendientes. Consultar <code>../../progress.md</code> para evidencia, limitaciones y decisiones. Las rutas de tareas posteriores siguen siendo propuestas.</p>
+<h2 id="global-constraints">Global Constraints<a class="headerlink" href="#global-constraints" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Windows 11 x64 como objetivo inicial.</li>
+<li>Unidireccional por defecto y bidireccional habilitable.</li>
+<li>Sin propagación automática de eliminaciones en ninguna dirección.</li>
+<li>Conservar versiones anteriores al reemplazar contenido; no borrar primero el original.</li>
+<li>SHA-256 por streaming; no asumir igualdad por tamaño y fecha.</li>
+<li>No seguir enlaces simbólicos, junctions ni otros puntos de reanálisis.</li>
+<li>Una operación activa del laboratorio mediante mutex común entre las seis versiones.</li>
+<li>Copia, verificación, persistencia y recuperación fuera del hilo de interfaz.</li>
+<li>Pruebas con carpetas temporales; nunca operar sobre datos personales por defecto.</li>
+<li>No instalar software ni cambiar configuración global sin autorización.</li>
+<li>No declarar una versión terminada si solo hay código sin compilar o progreso simulado.</li>
+<li>No prometer durabilidad absoluta ante fallos físicos; aplicar el modelo de fallos del diseño.</li>
+</ul>
+<h2 id="review-focus">Review Focus<a class="headerlink" href="#review-focus" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Misma ruta mediante alias de volumen o junction: rechazar antes de escribir (tarea 3).</li>
+<li>Archivo que cambia entre análisis y publicación: conservar destino y reportar incidencia (tarea 5).</li>
+<li>Destino lleno al conservar una versión: mantener original y no marcar éxito (tarea 5).</li>
+<li>Caída después de publicar pero antes de actualizar SQLite: reconciliar sin duplicar ni perder versiones (tarea 6).</li>
+<li>Otra implementación con recuperación pendiente: bloquear, no apropiarse del registro privado (tarea 6).</li>
+</ul>
+<h2 id="organizacion-y-alcance-del-plan">Organización y alcance del plan<a class="headerlink" href="#organizacion-y-alcance-del-plan" title="Permanent link">&para;</a></h2>
+<p>Este archivo es el plan maestro y el plan de tareas para la referencia Rust. Para evitar mezclar seis toolchains en un único detalle inestable, las tareas 9–13 generan un plan específico de cada port después de estabilizar contratos y validar su entorno. Cada port debe entregar software completo y verificable; no solo scaffolding. Los seis forman parte del alcance aprobado.</p>
+<p>Estructura prevista:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docs/superpowers/specs/                 diseño aprobado
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>docs/superpowers/plans/                 este plan y planes de cada port
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>spec/scenarios/                        casos JSON independientes de lenguaje
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>spec/schemas/                          contratos JSON versionados
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>fixtures/                              generadores de datos, sin archivos personales
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>implementations/rust-tauri/
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  src/                                 UI TypeScript
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  src-tauri/src/                        puente Tauri
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  crates/sync-core/src/                 reglas y ejecución
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>  crates/sync-core/tests/               pruebas del motor
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>implementations/csharp-wpf/
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>implementations/go-wails/
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>implementations/python-pyside/
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>implementations/ruby-gtk/
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>implementations/delphi-vcl/
+</code></pre></div>
+<h2 id="protocolo-de-trabajo-por-tarea">Protocolo de trabajo por tarea<a class="headerlink" href="#protocolo-de-trabajo-por-tarea" title="Permanent link">&para;</a></h2>
+<p>Cada tarea funcional sigue este ciclo, sin saltar directamente a implementación:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Escribir el test nombrado con sus aserciones descritas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecutarlo y registrar el fallo esperado por comportamiento ausente, no por un entorno roto.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Implementar la interfaz indicada con el mínimo necesario.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecutar la prueba y después la suite del componente; registrar resultados.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisar seguridad y cambios ajenos; hacer commit acotado si ya existe un repositorio inicializado para este proyecto.</li>
+</ul>
+<p>No ejecutar Git desde <code>C:\Users\isidr\projects</code>: no es un repositorio. Inicializar un repositorio propio al comenzar la ejecución si el usuario lo permite; no crear commits durante esta pausa documental.</p>
+<h2 id="tarea-1-validar-entornos-sin-alterar-el-equipo">Tarea 1 — Validar entornos sin alterar el equipo<a class="headerlink" href="#tarea-1-validar-entornos-sin-alterar-el-equipo" title="Permanent link">&para;</a></h2>
+<p><strong>Files:</strong> crear <code>docs/toolchains.md</code>, <code>docs/windows-build-matrix.md</code>.
+<strong>Interfaces:</strong> produce una matriz disponible/ausente/no verificado por herramienta y versión; no API de producto.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Consultar versiones de Rust/Cargo, MSVC/Windows SDK, Node/npm, WebView2, .NET SDK, Go/Wails, Python/PySide6, Ruby/GTK y Delphi/compilador/licencia, sin mostrar secretos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comparar requisitos de versiones estables de cada toolkit con su documentación oficial vigente; registrar URLs, fechas y versión elegida. Para web UI elegir TypeScript + React + Vite tanto en Tauri como en Wails, salvo incompatibilidad demostrada que se documentará antes de cambiar.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Registrar comandos reproducibles por implementación y obstáculos de empaquetado, especialmente Ruby/GTK y Delphi. No descargar ni instalar automáticamente.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Para cada entorno ausente, pedir autorización o marcarlo bloqueado; no fingir compilación. Un bloqueo de un port no cancela los demás.</li>
+</ul>
+<p><strong>Verificación:</strong> matriz completa de seis filas; cada herramienta clasificada con evidencia. Esta tarea es documental, sin ciclo RED/GREEN de código.</p>
+<h2 id="tarea-2-fijar-contrato-y-primera-regla-de-comparacion">Tarea 2 — Fijar contrato y primera regla de comparación<a class="headerlink" href="#tarea-2-fijar-contrato-y-primera-regla-de-comparacion" title="Permanent link">&para;</a></h2>
+<p><strong>Files:</strong> crear <code>spec/schemas/scenario-v1.schema.json</code>, <code>spec/scenarios/unidirectional.json</code>, <code>spec/scenarios/bidirectional.json</code>, <code>fixtures/README.md</code>, <code>implementations/rust-tauri/Cargo.toml</code>, <code>implementations/rust-tauri/crates/sync-core/Cargo.toml</code>, <code>implementations/rust-tauri/crates/sync-core/src/{lib,model,planner}.rs</code>, <code>implementations/rust-tauri/crates/sync-core/tests/planner.rs</code>.</p>
+<p><strong>Interfaces:</strong> <code>plan(left: &amp;Snapshot, right: &amp;Snapshot, baseline: Option&lt;&amp;Baseline&gt;, mode: SyncMode) -&gt; SyncPlan</code>. Modelos serializables: <code>Entry { relative_path, kind, size_bytes, modified_time, sha256 }</code>, <code>Snapshot { entries, issues }</code>, <code>SyncMode::{OneWay,TwoWay}</code>, <code>Baseline</code>, <code>SyncPlan { operations, issues, transfer_bytes }</code>. Operaciones: crear directorio, copiar nuevo, reemplazar, sin cambios, conflicto y ausencia pendiente. Rutas JSON relativas con <code>/</code>; conversión a rutas Windows solo en el adaptador.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> RED: <code>one_way_retains_destination_only</code> verifica cero operaciones destructivas para archivos solo en B; <code>one_way_source_wins</code> verifica reemplazo de B incluso con fecha más reciente; <code>same_size_time_different_hash_is_changed</code> verifica cambio.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecutar desde <code>implementations/rust-tauri</code>: <code>cargo test -p sync-core --test planner</code>; esperar fallos por reglas ausentes.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Implementar los tipos y reglas puras; fixtures declaran snapshots de entrada, base, modo y acciones esperadas, no dependen de rutas absolutas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> GREEN: repetir comando; validar escenarios JSON contra el schema elegido en tarea 1. Un conjunto de escenarios debe servir a los seis ports.</li>
+</ul>
+<h2 id="tarea-3-explorar-y-validar-carpetas-windows">Tarea 3 — Explorar y validar carpetas Windows<a class="headerlink" href="#tarea-3-explorar-y-validar-carpetas-windows" title="Permanent link">&para;</a></h2>
+<p><strong>Files:</strong> crear <code>crates/sync-core/src/{scanner,paths,volume}.rs</code> y <code>crates/sync-core/tests/scanner.rs</code> dentro de la implementación Rust.</p>
+<p><strong>Interfaces:</strong> <code>validate_pair(left: &amp;Path, right: &amp;Path) -&gt; Result&lt;ValidatedPair, SyncError&gt;</code>; <code>scan(root: &amp;ValidatedRoot, control: &amp;RunControl) -&gt; Result&lt;Snapshot, SyncError&gt;</code>; <code>volume_info(root: &amp;ValidatedRoot) -&gt; Result&lt;VolumeInfo, SyncError&gt;</code>. <code>RunControl</code> expone pausa/cancelación seguras entre hilos; <code>VolumeInfo</code> incluye identidad, total, libre y ocupado.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> RED: <code>reject_same_or_nested_root</code>, <code>reject_junction_alias</code>, <code>volume_identity_change_blocks</code>, <code>includes_empty_unicode_hidden</code>, <code>inaccessible_is_issue</code>, <code>hash_detects_equal_metadata_change</code>; comprobar rechazo sin escrituras y hashes correctos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecutar <code>cargo test -p sync-core --test scanner</code>; diferenciar test Windows no disponible de test aprobado.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Implementar normalización real, detección de puntos de reanálisis y lectura SHA-256 por bloques con comprobaciones antes/después. No entrar en áreas internas reservadas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> GREEN: repetir y probar en carpetas temporales de NTFS. exFAT físico queda pendiente si no hay volumen de prueba autorizado.</li>
+</ul>
+<h2 id="tarea-4-persistir-perfiles-y-estado-base">Tarea 4 — Persistir perfiles y estado base<a class="headerlink" href="#tarea-4-persistir-perfiles-y-estado-base" title="Permanent link">&para;</a></h2>
+<p><strong>Files:</strong> crear <code>crates/sync-core/src/store.rs</code>, <code>crates/sync-core/tests/store.rs</code>.</p>
+<p><strong>Interfaces:</strong> <code>Store::open(path: &amp;Path) -&gt; Result&lt;Store, SyncError&gt;</code>; <code>save_profile(&amp;self, profile: &amp;Profile)</code>; <code>load_baseline(&amp;self, profile_id: &amp;str) -&gt; Result&lt;Baseline, SyncError&gt;</code>; <code>commit_verified(&amp;self, run_id: &amp;str, entries: &amp;[VerifiedEntry]) -&gt; Result&lt;(), SyncError&gt;</code>. <code>Profile</code> incluye raíces, identidades de volúmenes y modo; SQLite local por implementación.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> RED: <code>profile_roundtrip</code>, <code>new_profile_defaults_one_way</code>, <code>failed_entry_never_updates_baseline</code>, <code>schema_upgrade_preserves_profile</code>, <code>two_stores_do_not_share_mutable_database</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecutar <code>cargo test -p sync-core --test store</code>; implementar migración inicial y transacciones únicamente para resultados verificados.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> GREEN: repetir y verificar rollback con error inyectado antes de commit. Conservar pruebas de compatibilidad al agregar migraciones.</li>
+</ul>
+<h2 id="tarea-5-copiar-verificar-pausar-y-cancelar-sin-destruir-originales">Tarea 5 — Copiar, verificar, pausar y cancelar sin destruir originales<a class="headerlink" href="#tarea-5-copiar-verificar-pausar-y-cancelar-sin-destruir-originales" title="Permanent link">&para;</a></h2>
+<p><strong>Files:</strong> crear <code>crates/sync-core/src/{executor,progress,backup}.rs</code>, <code>crates/sync-core/tests/executor.rs</code>.</p>
+<p><strong>Interfaces:</strong> <code>execute(plan: &amp;SyncPlan, store: &amp;Store, control: &amp;RunControl, emit: impl Fn(ProgressEvent)) -&gt; Result&lt;RunSummary, SyncError&gt;</code>. <code>ProgressEvent</code> identifica ejecución, elemento, fase, bytes realizados/totales y estado; <code>RunSummary</code> separa completados, errores, conflictos y cancelación. Adaptadores inyectables de archivos y fallos para pruebas sin llenar discos reales.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> RED: <code>copy_hash_matches</code>, <code>replace_keeps_previous_version</code>, <code>source_changes_preserves_destination</code>, <code>destination_changes_blocks_replace</code>, <code>disk_full_keeps_original</code>, <code>pause_does_not_publish</code>, <code>cancel_keeps_committed_files</code>, <code>zero_bytes_completes_without_division</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecutar <code>cargo test -p sync-core --test executor</code>; confirmar que reemplazos fallidos no modifican el original.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Implementar temporal exclusivo, copia por bloques, verificación, revalidación y reemplazo Windows sin borrar primero el original. Reservar <code>.folder-sync-lab</code> solo al ejecutar, rechazar colisiones ajenas; retener versiones y medir su espacio.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> GREEN: repetir; comprobar una transferencia activa y memoria acotada con un archivo generado mayor que el buffer. No usar un archivo personal.</li>
+</ul>
+<h2 id="tarea-6-recuperacion-y-exclusion-entre-las-seis-aplicaciones">Tarea 6 — Recuperación y exclusión entre las seis aplicaciones<a class="headerlink" href="#tarea-6-recuperacion-y-exclusion-entre-las-seis-aplicaciones" title="Permanent link">&para;</a></h2>
+<p><strong>Files:</strong> crear <code>crates/sync-core/src/{journal,lock,recovery}.rs</code>, <code>crates/sync-core/tests/recovery.rs</code>; crear <code>spec/schemas/recovery-marker-v1.schema.json</code>.</p>
+<p><strong>Interfaces:</strong> <code>acquire_lab_lock() -&gt; Result&lt;LabGuard, SyncError&gt;</code>; <code>recover(profile: &amp;Profile, store: &amp;Store) -&gt; Result&lt;RecoveryReport, SyncError&gt;</code>. Mutex común <code>Global\FolderSyncLab.Execution.v1</code>; permisos mínimos y fallo cerrado. Marker común contiene versión de schema, implementación propietaria y operación pendiente, sin secretos; registro detallado sigue siendo privado.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> RED: <code>second_process_is_blocked</code>, <code>crash_before_publish</code>, <code>crash_after_publish_before_database</code>, <code>disconnect_requires_recovery</code>, <code>foreign_owner_marker_blocks</code>, <code>unknown_temporary_is_not_deleted</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecutar <code>cargo test -p sync-core --test recovery</code>; usar procesos auxiliares y fallos inyectados, no cortes físicos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Implementar registro previo durable y reconciliación; mantener artefactos ambiguos y pedir intervención. Aplicar bloqueo también al análisis y a recuperación.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> GREEN: repetir y verificar originales/versiones/hashes/base tras cada punto de fallo. No declarar durabilidad absoluta ante pérdida de energía.</li>
+</ul>
+<h2 id="tarea-7-dashboard-tauri-funcional">Tarea 7 — Dashboard Tauri funcional<a class="headerlink" href="#tarea-7-dashboard-tauri-funcional" title="Permanent link">&para;</a></h2>
+<p><strong>Files:</strong> crear <code>src-tauri/{Cargo.toml,tauri.conf.json}</code>, <code>src-tauri/src/{main,commands}.rs</code>, <code>src-tauri/capabilities/default.json</code>, <code>src/{App.tsx,styles.css,bridge.ts,types.ts}</code>, <code>src/components/{FolderPair,VolumeSummary,RunProgress,FileList,RunHistory}.tsx</code>, <code>src/tests/dashboard.test.tsx</code> y configuración React/Vite dentro de Rust.</p>
+<p><strong>Interfaces:</strong> comandos <code>analyze(profile_id) -&gt; plan_id</code>, <code>start(plan_id) -&gt; run_id</code>, <code>pause(run_id)</code>, <code>resume(run_id)</code>, <code>cancel(run_id)</code>, <code>resolve_conflict(plan_id, relative_path, choice)</code>; evento <code>sync-progress</code> con contrato <code>ProgressEvent</code>. Persistir perfiles mediante comandos tipados, nunca shell genérico.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Antes de implementar, presentar boceto del dashboard minimalista para revisión; no convertir la especificación funcional en un diseño visual no revisado.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> RED: tests de UI <code>analysis_has_no_fake_percentage</code>, <code>bytes_and_count_are_separate</code>, <code>errors_visible_without_color</code>, <code>stale_run_event_ignored</code>, <code>cancel_is_not_rollback</code>, <code>large_list_is_paginated</code>, <code>pause_disables_invalid_actions</code> con puente simulado.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecutar <code>npm test -- --run</code>; implementar puente asíncrono con bloqueo fuera del hilo UI, selección nativa de carpetas, lista paginada, resumen de unidades y controles accesibles. Limitar emisión de eventos a 10 Hz como máximo sin omitir estado final.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> GREEN: repetir; <code>cargo test --workspace</code> y <code>npm run build</code>. Ejecutar manualmente el escritorio con copia real entre carpetas de prueba, verificar progreso individual/general, teclado, escalado 100/150 %, errores, pausa/cancelación y resumen final.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Validar primera entrega unidireccional; no anunciar bidireccional hasta tarea 8.</li>
+</ul>
+<h2 id="tarea-8-completar-bidireccional-e-historial">Tarea 8 — Completar bidireccional e historial<a class="headerlink" href="#tarea-8-completar-bidireccional-e-historial" title="Permanent link">&para;</a></h2>
+<p><strong>Files:</strong> modificar <code>planner.rs</code>, <code>store.rs</code>, <code>commands.rs</code>, <code>FileList.tsx</code>, <code>RunHistory.tsx</code>; crear <code>crates/sync-core/tests/bidirectional.rs</code>, <code>src/tests/conflicts.test.tsx</code>.</p>
+<p><strong>Interfaces:</strong> ampliar <code>plan</code> existente, sin cambiar semántica unidireccional; <code>choice</code> admite <code>UseLeft</code>, <code>UseRight</code>, <code>Ignore</code>, <code>RestorePresent</code>. Actualizar base solo tras igualdad verificada.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> RED: <code>first_run_different_is_conflict</code>, <code>one_side_changed_propagates</code>, <code>both_same_change_no_copy</code>, <code>both_different_unchanged_until_choice</code>, <code>one_side_deleted_is_pending</code>, <code>both_deleted_record_absence</code>, <code>rename_never_implies_delete</code>, <code>ignored_conflict_keeps_baseline</code>, <code>resolution_preserves_losing_version</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecutar <code>cargo test -p sync-core --test bidirectional</code>; añadir pruebas UI de elección explícita y revalidación del plan tras una resolución.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Implementar reglas del diseño, consulta de historial, errores por ruta, consumo de versiones retenidas y apertura segura de su ubicación.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> GREEN: ejecutar <code>cargo test --workspace</code>, <code>npm test -- --run</code>, <code>npm run build</code>; comprobar manualmente dos ejecuciones sucesivas y reinicio de la aplicación. Registrar matriz de aceptación y limitaciones físicas pendientes.</li>
+</ul>
+<h2 id="tareas-913-implementar-las-otras-cinco-versiones">Tareas 9–13 — Implementar las otras cinco versiones<a class="headerlink" href="#tareas-913-implementar-las-otras-cinco-versiones" title="Permanent link">&para;</a></h2>
+<p>Cada tarea produce primero su plan detallado de port con el mismo formato RED/GREEN, rutas exactas y firmas idiomáticas, basado en los contratos ya estabilizados. Después entrega una aplicación autónoma. No ejecutar los cinco ports de forma simultánea antes de cerrar la referencia.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Plan a crear en <code>docs/superpowers/plans/</code></th>
+<th>Raíz y estructura previstas</th>
+<th>Pruebas y compilación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9 — C#</td>
+<td><code>csharp-wpf-implementation-plan.md</code></td>
+<td><code>implementations/csharp-wpf/src/{Sync.Core,Sync.Windows,Sync.Desktop}/</code>, <code>tests/Sync.Tests/</code></td>
+<td>xUnit: <code>dotnet test</code>; <code>dotnet publish</code> para <code>win-x64</code> autocontenido</td>
+</tr>
+<tr>
+<td>10 — Go</td>
+<td><code>go-wails-implementation-plan.md</code></td>
+<td><code>implementations/go-wails/internal/{model,planner,scanner,store,executor,recovery}/</code>, <code>frontend/src/</code></td>
+<td><code>go test ./...</code>; pruebas frontend; comando Wails de versión validada en tarea 1</td>
+</tr>
+<tr>
+<td>11 — Python</td>
+<td><code>python-pyside-implementation-plan.md</code></td>
+<td><code>implementations/python-pyside/src/folder_sync/{core,windows,ui}/</code>, <code>tests/</code></td>
+<td><code>python -m pytest</code>; empaquetado PyInstaller con Qt verificado</td>
+</tr>
+<tr>
+<td>12 — Ruby</td>
+<td><code>ruby-gtk-implementation-plan.md</code></td>
+<td><code>implementations/ruby-gtk/lib/folder_sync/{core,windows,ui}/</code>, <code>test/</code></td>
+<td>Minitest vía <code>bundle exec rake test</code>; distribución GTK validada en Windows</td>
+</tr>
+<tr>
+<td>13 — Delphi</td>
+<td><code>delphi-vcl-implementation-plan.md</code></td>
+<td><code>implementations/delphi-vcl/src/{Core,Windows,UI}/</code>, <code>tests/</code></td>
+<td>DUnitX y build Win64 con toolchain Delphi licenciado disponible</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interfaces comunes consumidas:</strong> schema de escenarios, reglas <code>plan</code>, snapshots, acciones, eventos, marcador de recuperación y mutex. Cada port produce sus adaptadores de disco, persistencia, copia segura y UI; no invoca el motor Rust.</p>
+<p>Para cada fila:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Escribir el plan específico y fijar dependencias/comandos exactos compatibles con el entorno comprobado; no inventar una prueba ejecutada si no hay compilador.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> RED: cargar los escenarios compartidos y comparar acciones/estados; probar los cinco riesgos de Review Focus y todos los casos de las tareas 2–8 con herramientas nativas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> GREEN incremental: implementar modelos/planificador, disco, SQLite, copia/verificación, recuperación/bloqueo, dashboard y bidireccional; revisar cada unidad antes de la siguiente.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecutar suite completa, build y prueba manual de escritorio con archivos reales de prueba. Confirmar progreso, espacio, pausas, conflictos y recuperación, no solo apertura de ventana.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Documentar distribución, limitaciones, versiones y matriz de aceptación. Si falta un toolchain, dejar explícitamente «compilación no verificada», no «terminado».</li>
+</ul>
+<h2 id="tarea-14-distribucion-y-comparacion-final">Tarea 14 — Distribución y comparación final<a class="headerlink" href="#tarea-14-distribucion-y-comparacion-final" title="Permanent link">&para;</a></h2>
+<p><strong>Files:</strong> crear <code>README.md</code>, <code>docs/user-guide.md</code>, <code>docs/acceptance-matrix.md</code>, <code>docs/benchmarks.md</code> y scripts de datos sintéticos en <code>fixtures/</code>.
+<strong>Interfaces:</strong> cada aplicación recibe el mismo conjunto de archivos por selección de carpetas; exporta o documenta un resumen comparable de ejecución sin rutas privadas publicadas.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecutar por separado las seis suites y builds de distribución; registrar comandos, versiones y resultados.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Probar instalación/arranque sin entorno de desarrollo cuando exista un entorno limpio disponible; de lo contrario marcarlo pendiente. No prometer firma de instaladores sin certificado.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comparar con hashes y política iguales: muchos archivos pequeños, pocos grandes y cambios parciales entre ejecuciones; registrar hardware, caché fría/caliente, tiempos de análisis/copia/verificación, CPU, memoria y respuesta UI.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Confirmar que los hashes esperados y versiones retenidas coinciden y que ninguna ejecución propaga borrados.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Documentar uso, recuperación, ubicación de SQLite/versiones, consumo de espacio y límites. Revisión final independiente antes de declarar paridad.</li>
+</ul>
+<h2 id="comprobacion-de-cobertura-del-plan">Comprobación de cobertura del plan<a class="headerlink" href="#comprobacion-de-cobertura-del-plan" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Diseño §§1–3: seis implementaciones y alcance → tareas 1, 7–14.</li>
+<li>Diseño §§4–6: validación, comparación, seguridad y fallos → tareas 2–6, 8.</li>
+<li>Diseño §7: dashboard y progreso → tarea 7 y paridad 9–13.</li>
+<li>Diseño §8: aislamiento y persistencia → tareas 2, 4, 6.</li>
+<li>Diseño §§9–10: pruebas, distribución y decisiones técnicas → tareas 1, 9–14.</li>
+<li>No se han ejecutado estas tareas. Las casillas vacías son intencionales.</li>
+</ul>
+<h2 id="retomar-posteriormente">Retomar posteriormente<a class="headerlink" href="#retomar-posteriormente" title="Permanent link">&para;</a></h2>
+<p>Leer este archivo y el diseño enlazado. Comprobar cambios del usuario antes de editar. Confirmar que desea iniciar y elegir ejecución nativa o por subagentes; se recomienda revisión independiente por tarea debido al riesgo de sobrescritura. Comenzar en tarea 1, no instalar herramientas anticipadamente ni tratar este documento como autorización para operar sobre sus discos.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../../specs/2026-11-16-folder-sync-design/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Diseño">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Diseño
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

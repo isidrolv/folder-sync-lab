@@ -1,0 +1,1110 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Sincronizador de carpetas para Windows construido en seis tecnologías.">
+      
+      
+      
+        <link rel="canonical" href="https://isidrolv.github.io/folder-sync-lab/progress/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../toolchains/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Bitácora - Folder Sync Lab</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sdd-ledger-plan-docssuperpowersplans2026-11-16-folder-sync-implementation-planmd" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Folder Sync Lab" class="md-header__button md-logo" aria-label="Folder Sync Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Folder Sync Lab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bitácora
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Seguir el tema del sistema"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Seguir el tema del sistema" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/isidrolv/folder-sync-lab" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    isidrolv/folder-sync-lab
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Folder Sync Lab" class="md-nav__button md-logo" aria-label="Folder Sync Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Folder Sync Lab
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/isidrolv/folder-sync-lab" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    isidrolv/folder-sync-lab
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proyecto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#retoma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retoma
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pre-flight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-flight
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidencia-y-revision-de-esta-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidencia y revisión de esta entrega
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisiones-adicionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisiones adicionales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#segunda-entrega-scanner-y-sqlite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Segunda entrega: scanner y SQLite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tercera-entrega-parcial-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tercera entrega parcial — 2026-11-17
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quinta-entrega-ejecutor-y-app-de-escritorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quinta entrega — ejecutor y app de escritorio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sexta-entrega-readme-general-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sexta entrega — README general del proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#septima-entrega-publicacion-en-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Septima entrega — publicacion en GitHub
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuarta-entrega-parcial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuarta entrega parcial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#octava-entrega-verificacion-del-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Octava entrega — verificación del 2026-12-31
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#novena-entrega-sitio-de-documentacion-con-mkdocs-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Novena entrega — sitio de documentación con MkDocs (2026-12-31)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../toolchains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herramientas detectadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-build-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de compilación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../superpowers/specs/2026-11-16-folder-sync-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../superpowers/plans/2026-11-16-folder-sync-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan de implementación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#retoma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retoma
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pre-flight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-flight
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidencia-y-revision-de-esta-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidencia y revisión de esta entrega
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisiones-adicionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisiones adicionales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#segunda-entrega-scanner-y-sqlite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Segunda entrega: scanner y SQLite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tercera-entrega-parcial-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tercera entrega parcial — 2026-11-17
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quinta-entrega-ejecutor-y-app-de-escritorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quinta entrega — ejecutor y app de escritorio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sexta-entrega-readme-general-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sexta entrega — README general del proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#septima-entrega-publicacion-en-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Septima entrega — publicacion en GitHub
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuarta-entrega-parcial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuarta entrega parcial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#octava-entrega-verificacion-del-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Octava entrega — verificación del 2026-12-31
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#novena-entrega-sitio-de-documentacion-con-mkdocs-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Novena entrega — sitio de documentación con MkDocs (2026-12-31)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/isidrolv/folder-sync-lab/edit/main/docs/progress.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="sdd-ledger-plan-docssuperpowersplans2026-11-16-folder-sync-implementation-planmd">SDD ledger — plan: docs/superpowers/plans/2026-11-16-folder-sync-implementation-plan.md<a class="headerlink" href="#sdd-ledger-plan-docssuperpowersplans2026-11-16-folder-sync-implementation-planmd" title="Permanent link">&para;</a></h1>
+<h2 id="retoma">Retoma<a class="headerlink" href="#retoma" title="Permanent link">&para;</a></h2>
+<p>Usuario autorizó continuar después de la pausa documental. Ejecución nativa, sin instalar herramientas globales. Solo el directorio nuevo folder-sync-lab contiene cambios de esta ejecución.</p>
+<p>Ruling: No hay repositorio Git en este proyecto; no crear worktree ni commits en el workspace padre — no es un repositorio y no existe historial que aislar. Conservar el trabajo en el directorio exclusivo del proyecto; inicialización de Git pendiente de consentimiento. Coste: sin checkpoints Git hasta inicializar.
+Ruling: Las herramientas auxiliares de ejecución que requieren Git se sustituyen por este registro persistente — no existe repositorio. Coste: registrar verificaciones manualmente.
+Ruling: No hay herramientas MCP de grafo accesibles en esta sesión; no hay código previo que descubrir. Para futuros archivos usar lectura exacta y declarar límites, sin afirmar consultas MCP.</p>
+<h2 id="pre-flight">Pre-flight<a class="headerlink" href="#pre-flight" title="Permanent link">&para;</a></h2>
+<ul>
+<li>T2 → T3/T8: Snapshot, Entry y plan compartidos. Separar planificación pura de I/O; rutas relativas validadas antes de acceder al disco.</li>
+<li>T3 → T5/T7: RunControl y volumen compartidos; su definición queda en control/model para evitar dependencias circulares.</li>
+<li>T4 → T5/T6/T8: confirmar base solo tras verificación; diario precede publicación, base sigue después.</li>
+<li>T5/T6 → T7: estados y eventos tipados; UI no puede afirmar completado por porcentaje de copia.</li>
+<li>T2–8 → T9–13: escenarios JSON versionados, no código Rust compartido.</li>
+<li>Ruling: schema JSON usa SHA-256 hexadecimal de 64 caracteres, enteros no negativos y rechaza campos desconocidos. Si un snapshot contiene incidencias, no planificar escrituras en rutas afectadas ni descendientes. Coste: algunos archivos requerirán reanálisis aunque sean accesibles después.</li>
+</ul>
+<h2 id="estado">Estado<a class="headerlink" href="#estado" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Tarea 1: auditoría inicial documentada en toolchains.md y windows-build-matrix.md. MSVC confirmado mediante enlace real del crate y sus pruebas. Build de Tauri aún no realizado; faltan comprobaciones detalladas de requisitos/versiones de los ports sin toolchain. No marcar la matriz desktop como terminada.</li>
+<li>Tarea 2: complete — 18 pruebas de reglas + 2 pruebas de contrato/schema = 20 PASS con <code>cargo test --workspace --locked</code>; <code>cargo clippy --workspace --all-targets -- -D warnings</code> y formato correctos. Sin commits: no hay repositorio inicializado.</li>
+<li>Tarea 3: complete en NTFS Windows local — validación de pares, rechazo de reparsepoints, guardas de directorio, información de volumen, SHA-256 por bloques, incidencias de acceso y fechas con nanosegundos. 11 tests de scanner + 3 de control. exFAT y desconexión física pendientes de validación específica.</li>
+<li>Tarea 4: complete — SQLite con identidad de aplicación, migraciones transaccionales v1→v2, perfiles, ejecuciones y base por perfil. 11 tests de persistencia con rollback mediante trigger de fallo inyectado.</li>
+<li>Tarea 5: en curso — preparación inmutable/revalidación read-only y primitiva de transferencia a stream temporal no publicado, sin ejecutor ni publicación. Faltan validación de rutas al escribir, apertura exclusiva del temporal real, memoria medida con archivo real, versiones, revalidación por archivo, espacio, pausa en transferencia real y todas las pruebas de executor. Tarea 6 (diario, exclusión y recuperación) debe integrarse antes de permitir publicación, no después.</li>
+<li>Tarea 5: complete en lo esencial — ejecutor con temporal exclusivo, verificación SHA-256 antes y después, publicación por renombrado en el mismo volumen, versiones retenidas, progreso por elemento, pausa/cancelación y registro durable por operación.</li>
+<li>Tarea 6: parcial — mutex Win32 entre procesos y journal SQLite v3 (intención → temporal verificado → publicado → finalizado con baseline en la misma transacción). Falta el reconciliador de recuperacion tras caida y el marcador comun entre las seis versiones.</li>
+<li>Tarea 7: parcial — app de escritorio Tauri operativa: selector de carpetas, analisis, dashboard con unidades/resumen/lista/progreso, copia verificada y cancelacion. Frontend estatico sin empaquetador (dist/ con HTML+CSS+JS). Falta instalador NSIS, tema oscuro y verificacion en alta resolucion.</li>
+<li>Tareas 8–14: pendientes; la bidireccional sigue bloqueada de forma explicita y las otras cinco versiones no existen.</li>
+<li>Última suite completa: 101 PASS (29 binarios de prueba, 0 fallos); formato y Clippy sin avisos. Comandos: <code>cargo fmt --all --check</code>, <code>cargo clippy --workspace --all-targets -- -D warnings</code>, <code>cargo test --workspace</code>. Tests con TEMP/TMP del proceso apuntando al directorio aprobado opencode; sin cambios globales.</li>
+<li>Ejecutable: <code>implementations/rust-tauri/target/release/folder-sync-lab.exe</code> (10,7 MB). Arranca y abre la ventana "Folder Sync Lab" verificado en esta sesion.</li>
+</ul>
+<h2 id="evidencia-y-revision-de-esta-entrega">Evidencia y revisión de esta entrega<a class="headerlink" href="#evidencia-y-revision-de-esta-entrega" title="Permanent link">&para;</a></h2>
+<ul>
+<li>RED inicial: 14/14 tests de reglas fallaron frente al planificador vacío; GREEN tras implementar reglas.</li>
+<li>RED adicional: 2 casos de padres inconsistentes/conflictivos fallaron; GREEN tras bloquear descendientes.</li>
+<li>Revisión independiente limitada al planificador encontró dos problemas: directorios implícitos con archivo padre en el otro lado y timestamp del schema fuera de i64.</li>
+<li>Corrección verificada: 2 pruebas de directorios implícitos y 1 de timestamp vieron RED; después toda la suite 20/20 PASS. La revisión no cubre una aplicación completa, pues no existe todavía.</li>
+<li>Clippy detectó un bucle de validación que siempre hacía panic en la primera iteración; reemplazado por colección de errores y aserción; lint y suite posteriores aprobados.</li>
+</ul>
+<h2 id="decisiones-adicionales">Decisiones adicionales<a class="headerlink" href="#decisiones-adicionales" title="Permanent link">&para;</a></h2>
+<p>Ruling: Ante cualquier incidencia del snapshot, bloquear todo el plan, no solo su ruta — simplifica seguridad mientras no existe reanálisis parcial. Coste: menor disponibilidad ante un solo archivo inaccesible.
+Ruling: Los escenarios TwoWay se guardan como planned y se valida su formato, pero no su comportamiento hasta tarea 8; el planificador devuelve incidencia y cero escrituras para TwoWay. Coste: bidireccional aún no utilizable, no se cuenta como implementado.
+Ruling: Las dependencias Rust locales se resuelven con Cargo y quedan fijadas en Cargo.lock; no se instalan toolchains ni aplicaciones globales. Coste: descarga normal de crates y caché administrada por Cargo.
+Ruling: jsonschema 0.33 se usa solo en pruebas, con características remotas deshabilitadas. Coste: dependencia de test conservadora; revisar actualización antes de distribución.</p>
+<h2 id="segunda-entrega-scanner-y-sqlite">Segunda entrega: scanner y SQLite<a class="headerlink" href="#segunda-entrega-scanner-y-sqlite" title="Permanent link">&para;</a></h2>
+<ul>
+<li>RED scanner: ocho casos fallaron ante stubs; el rechazo de junctions se completó junto al caso que permite raíces válidas. GREEN con lectura real de temporales NTFS.</li>
+<li>RED control: las tres pruebas fallaron ante el control vacío. GREEN con Mutex/Condvar; cancelar despierta trabajadores pausados y no se revierte al reanudar.</li>
+<li>RED SQLite: nueve casos de éxito/rollback fallaron antes de implementación. Los dos casos exclusivamente de rechazo ya pasaban contra el stub; se verificaron además sus caminos válidos en la suite. GREEN con SQLite real embebido.</li>
+<li>Revisión independiente de solo lectura de scanner, rutas, volumen, control y persistencia detectó dos hallazgos P2: nombre reservado aplicado a subcarpetas y pérdida de precisión subsegundo.</li>
+<li>Ambos se reprodujeron con nuevas pruebas fallidas y quedaron corregidos: la reserva solo afecta el primer componente y Entry añade <code>modified_time_subsec_nanos</code> (default 0 para fixtures anteriores, rango 0..999999999). Pruebas de schema y de rechazo de fracciones inválidas también vieron RED antes del GREEN.</li>
+<li>Verificación final: 47/47 tests aprobados. Sin aplicación gráfica, ejecutor o copia todavía. La revisión no cubre esos componentes inexistentes ni afirma seguridad global del producto terminado.</li>
+</ul>
+<p>Ruling: Store añade <code>begin_run(run_id, profile_id)</code> para resolver el perfil de <code>commit_verified</code> — la firma original del plan no explicaba esa relación. Coste: executor debe registrar cada ejecución antes de guardar resultados.
+Ruling: Cambiar rutas, volúmenes o modo de un perfil invalida sus ejecuciones/base antiguas dentro de una transacción — no reutilizar un historial bajo otro par. Coste: reanálisis completo; cuando exista recuperación, no permitir editar perfiles con operaciones pendientes.
+Ruling: SQLite usa biblioteca embebida rusqlite 0.37 y schema v2 con application_id 1179864130 — compila en el toolchain comprobado sin instalar servidor. Coste: revisar actualizaciones de SQLite/rusqlite antes de distribuir.
+Ruling: La carpeta interna de raíz se trata como colisión hasta tarea 6; no se adopta una carpeta sin marker verificado — todavía no hay propietario que reconocer. Coste: directorios con ese nombre en raíz requieren intervención, no se omiten silenciosamente.
+Ruling: Para tarea 5, <code>execute(&amp;SyncPlan, ...)</code> no basta: el plan solo contiene acciones/rutas y no incluye raíces, hashes de análisis ni perfil. Introducir un contexto preparado inmutable con perfil, raíces validadas, snapshots y plan; revalidarlo antes de escribir. Coste: ajustar la firma planificada y el puente Tauri futuro, sin cambiar reglas funcionales.</p>
+<h2 id="tercera-entrega-parcial-2026-11-17">Tercera entrega parcial — 2026-11-17<a class="headerlink" href="#tercera-entrega-parcial-2026-11-17" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Grafo indexado <code>C-Users-isidr-projects-folder-sync-lab</code>, modo fast, generación 2026-11-17T16:21:53Z; sin gaps registrados en los seis archivos consultados, pero cobertura reportó <code>metadata_changed</code>, por lo que se leyeron fuentes directamente.</li>
+<li>RED de <code>prepared.rs</code>: cinco pruebas fallaron frente al stub; tres pruebas solo negativas ya pasaban por bloqueo. GREEN con ocho pruebas sobre perfiles y árboles temporales reales. <code>PreparedSync</code> no escribe carpetas ni habilita publicación; revalidación completa requiere revalidación adicional por archivo y exclusión durante operaciones futuras.</li>
+<li>RED de <code>stream.rs</code>: tres pruebas fallaron ante stub, cuatro pruebas negativas pasaban con rechazo total. GREEN con siete pruebas usando streams en memoria. Copia por bloques, SHA-256 al leer y al releer temporal, progreso por fase y cancelación. No se han probado aún I/O de copia real, disco lleno, reemplazo, journal o recovery.</li>
+<li>Suite completa: 62/62 PASS, <code>cargo fmt --all --check</code> y <code>cargo clippy --workspace --all-targets --locked -- -D warnings</code> aprobaron. No se instalaron herramientas globales ni se escribió en carpetas personales de usuario.</li>
+<li>Ruling: unir tareas 5 y 6 antes de permitir cualquier publicación — publicar sin registro durable contradice seguridad del diseño; coste: la funcionalidad de copia completa se entrega más tarde.</li>
+<li>Ruling: <code>copy_to_unpublished</code> acepta un stream vacío creado por el futuro ejecutor y solo calcula/verifica contenido; no crea, publica, sincroniza ni limpia archivos. Coste: no es una API de sincronización segura por sí misma y no debe conectarse directamente a la interfaz.</li>
+</ul>
+<h2 id="quinta-entrega-ejecutor-y-app-de-escritorio">Quinta entrega — ejecutor y app de escritorio<a class="headerlink" href="#quinta-entrega-ejecutor-y-app-de-escritorio" title="Permanent link">&para;</a></h2>
+<ul>
+<li>RED del ejecutor: siete pruebas fallaron frente a la ausencia de ejecucion (copia, reemplazo con version, conservacion de exclusivos, origen modificado, cancelacion, area interna ajena, segunda ejecucion sin cambios). GREEN con ejecucion real sobre carpetas temporales NTFS.</li>
+<li>El bloqueo global se movio del motor a la capa de aplicacion: el motor no decide el alcance del bloqueo y las pruebas pueden ejecutarse en paralelo. Se anadio <code>acquire_lab_lock_waiting</code> para que la ventana informe "ocupado" en lugar de fallar de inmediato.</li>
+<li>El temporal del journal vive en <code>.folder-sync-lab/</code> y tiene su propia validacion (<code>valid_temporary_path</code>), porque la validacion de rutas de usuario rechaza ese nombre por diseno. El area interna se reconoce solo con su marcador de propiedad; una carpeta sin marcador bloquea la ejecucion.</li>
+<li>Verificacion manual del ejecutable: analisis con 5 archivos, 2 por copiar, 26 B, unidades NTFS con 475 GB totales y 12 GB disponibles; tras sincronizar, los hashes SHA-256 del destino coinciden con el origen, el archivo exclusivo del destino se conserva y el area interna queda creada.</li>
+<li>Defectos encontrados mirando la pantalla, no por lectura de codigo: (1) <code>display: flex</code> anulaba el atributo <code>hidden</code> y mostraba el resumen vacio; (2) faltaba <code>withGlobalTauri</code> en <code>tauri.conf.json</code>, por lo que <code>window.__TAURI__</code> no existia y ningun boton respondia; (3) faltaba crear el directorio de la base de datos y la primera sincronizacion fallaba al abrirla. Cada defecto tiene ahora una prueba que lo detecta.</li>
+<li>Pruebas nuevas: contrato frontend/Rust (los comandos invocados estan registrados), contrato de configuracion (puente global, frontendDist, permiso de dialogo), ubicacion de la base de datos, flujo de escritorio y reemplazo con version retenida.</li>
+<li>Suite completa: 101 PASS. <code>cargo fmt --all --check</code> y <code>cargo clippy --workspace --all-targets -- -D warnings</code> aprobados. El ejecutable de release arranca y muestra la ventana.</li>
+<li>Ruling: el frontend de la app es HTML/CSS/JS estatico servido desde <code>dist/</code>, sin empaquetador ni <code>node_modules</code> — reduce dependencias y hace que <code>cargo build</code> produzca el ejecutable directamente, a costa de perder componentizacion y tipado estatico. Los contratos se verifican con pruebas Rust sobre los archivos, no con un runner de JS.</li>
+<li>Ruling: <code>execute</code> recibe un contexto <code>Execution</code> en lugar de ocho argumentos posicionales — mantiene la firma legible; los ports deben adoptar la misma idea con su propio lenguaje.</li>
+<li>Ruling: el ejecutable se entrega como artefacto suelto en <code>target/release/</code> y no como instalador NSIS; el bundle se documenta como pendiente. Coste: el usuario debe copiar el <code>.exe</code> y sus dependencias de WebView2 ya presentes en Windows 11.</li>
+<li>Limitaciones honestas: la recuperacion tras caida a mitad de ejecucion sigue sin reconciliador (el diario permite detectarla pero no resolverla); la bidireccional esta bloqueada; no hay perfiles guardados ni historial en la interfaz; la validacion manual se hizo con carpetas sinteticas en NTFS local, no con exFAT ni con desconexion fisica.</li>
+</ul>
+<h2 id="sexta-entrega-readme-general-del-proyecto">Sexta entrega — README general del proyecto<a class="headerlink" href="#sexta-entrega-readme-general-del-proyecto" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Reescrito el <code>README.md</code> raiz: descripcion del proyecto, tabla de las seis versiones con su estado real, principios de seguridad, cuatro ejemplos de uso y una seccion de instalacion por version con comandos concretos.</li>
+<li>Versiones de herramientas verificadas en esta sesion contra las fuentes oficiales, no de memoria: .NET 10.0.404 (LTS) y canales 8.0/9.0/10.0/11.0; Wails v3.1.0 (estable, publicada el 2026-11-01) con <code>go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0</code> ejecutado de verdad en un GOBIN temporal y eliminado despues; PySide6 6.12.0 con rueda <code>cp310-abi3-win_amd64</code> y <code>requires-python &lt;3.16,&gt;=3.10</code>; gem <code>gtk3</code> 4.4.0; RubyInstaller 4.0.9-1 con DevKit; RAD Studio 13.2 / Delphi 13.2; Tauri 2.12.6 y tauri-plugin-dialog 2.8.4 en Cargo.lock.</li>
+<li><code>wails3 doctor</code> ejecutado en este equipo: WebView2 157.0.4341.46, Go WebView2Loader presente, "Your system is ready for Wails development"; marca NSIS, MSIX Packaging Tool y SignTool como no instalados, que solo hacen falta para empaquetar.</li>
+<li>El README indica que <code>winget</code> NO existe en este equipo (Windows 11 Home sin App Installer) y da la alternativa de descarga manual para cada instalador.</li>
+<li>Verificado con script que todas las rutas y enlaces internos del README existen, que la carpeta del ejecutable esta donde se indica, que los escenarios y documentos enlazados existen y que las carpetas de las cinco versiones pendientes siguen sin crearse.</li>
+<li>Ruling: el README describe como "planificada" toda version sin codigo y da sus comandos previstos en lugar de enlaces a una aplicacion inexistente. Coste: la guia no es un manual paso a paso de versiones que aun no existen; evita prometer ejecutables que no hay.</li>
+<li>Ruling: los requisitos se citan como "version comprobada" solo cuando se verificaron en este equipo o contra la fuente oficial en esta sesion; Delphi queda marcado como no verificado por falta de licencia. Coste: los numeros de .NET, Go, Python y Ruby habran de revisarse al implementar cada port.</li>
+<li>Limitacion: el README no documenta la recuperacion ni la bidireccional porque no existen; esa seccion queda en "pendiente" explicito.</li>
+</ul>
+<h2 id="septima-entrega-publicacion-en-github">Septima entrega — publicacion en GitHub<a class="headerlink" href="#septima-entrega-publicacion-en-github" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Repositorio remoto <code>https://github.com/isidrolv/folder-sync-lab</code>, rama <code>main</code>, visible al publico. El remoto solo tenia un commit "Initial commit" con la licencia GPL-3.0; el local estaba en <code>master</code> con un commit propio. Se renombro la rama a <code>main</code> y se integro <code>origin/main</code> con <code>--allow-unrelated-histories</code> para conservar la licencia sin perder la historia del proyecto.</li>
+<li>Defecto detectado antes de commitear: <code>.gitignore</code> excluia <code>**/dist/</code>, que es la carpeta del frontend escrito a mano de Tauri. Sin esos tres archivos <code>cargo build</code> no genera el <code>.exe</code>. Se corrigio con una excepcion explicita para <code>implementations/rust-tauri/dist/</code> y el frontend quedo versionado.</li>
+<li>Se declaro <code>license = "GPL-3.0-or-later"</code> en los dos crates para que coincidan con el LICENSE del repositorio, y se anadio <code>.gitattributes</code> con finales de linea LF para los archivos compartidos entre las seis versiones.</li>
+<li>El <code>.exe</code> y <code>target/</code> siguen fuera del repositorio por <code>.gitignore</code>: son artefactos de compilacion de 10,7 MB, no codigo fuente.</li>
+<li>Verificacion posterior al push: clon limpio desde GitHub, <code>cargo build --release --locked</code> desde cero (6 min 33 s), ejecutable generado de 10,7 MB, ventana "Folder Sync Lab" abierta correctamente y 101 pruebas aprobadas. El clon de verificacion se elimino despues.</li>
+<li>Ruling: se integro la historia remota en vez de forzar el push. Un <code>--force</code> habria sustituido el commit de la licencia GPL en el remoto. Coste: la historia tiene un commit de merge, sin cambios en el contenido final.</li>
+<li>Ruling: el <code>.exe</code> no se versiona. Quien quiera el binario lo compila con <code>cargo build --release -p folder-sync-lab-desktop</code> o usa un release de GitHub. Coste: el repositorio no sirve el binario listo para descargar.</li>
+<li>Limitacion: el push se hizo con la credencial de <code>gh</code> ya autenticada en este equipo; no se configuro ningun credencial nuevo ni se modifico la configuracion global de Git mas alla del repositorio local.</li>
+</ul>
+<h2 id="cuarta-entrega-parcial">Cuarta entrega parcial<a class="headerlink" href="#cuarta-entrega-parcial" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Exclusión: mutex Win32 <code>Global\\FolderSyncLab.Execution.v1</code>, con guardia ligada al hilo, detección de abandono si el objeto sigue existiendo, rechazo de adquisición recursiva y prueba de procesos separados. Si el último handle desaparece Windows destruye el mutex; por eso el futuro ejecutor debe comprobar siempre el journal/marker durable, nunca solo <code>was_abandoned</code>. Los permisos para otros usuarios y sesiones no se han validado.</li>
+<li>SQLite migrado a v3: journal de intenciones, transición secuencial, una intención pendiente por perfil, bloqueo de cambios del perfil mientras haya recuperación pendiente y finalización con actualización de baseline en una misma transacción. El journal aún no captura todos los datos necesarios para recuperar reemplazos y no permite concluir que recuperación esté terminada.</li>
+<li>Revisión independiente detectó cuatro problemas: carrera al modificar perfil, finalización no atómica, base actualizable durante recuperación / por ejecución antigua y alias de nombre temporal. Se movió la lectura del perfil a transacción inmediata; se exige finalizar y guardar baseline juntos; se bloquean runs/baseline obsoletos o pendientes; se rechaza alias con diferencia de mayúsculas/minúsculas. Las reglas completas de equivalencia de nombres Windows y la verificación de identidad del temporal siguen siendo trabajo del ejecutor y su revisión.</li>
+<li>RED visto en test de adquisición recursiva, cinco pruebas iniciales journal, transición sin baseline, alias y arranque con recuperación pendiente y run obsoleto. Las pruebas de bloqueo de baseline y rollback complementarias se añadieron después de la corrección, no se observó un RED aislado para ellas.</li>
+<li>Pruebas de integración: transferencia de un archivo de 3 MiB a un temporal sin publicar, cancelación y error de lectura preservando el destino de prueba. No comprueban aún renombrado, reemplazo, agotamiento real de disco ni recuperación por caída.</li>
+<li>Último comando completo <code>cargo test --workspace --locked</code>: 78 pruebas aprobadas; <code>cargo fmt --all --check</code> y <code>cargo clippy --workspace --all-targets --locked -- -D warnings</code> aprobados. No se han ejecutado las otras aplicaciones; ninguna existe todavía.</li>
+<li>RED→GREEN: <code>pending_recovery_blocks_a_new_preview_and_revalidation</code> impide análisis/revalidación si hay journal pendiente en la misma base. El marker entre implementaciones y la exclusión integrada siguen pendientes.</li>
+<li>Ruling: una sola intención pendiente por perfil y <code>begin_run</code> bloqueado mientras exista una — simplifica la recuperación y evita transacciones superpuestas, a costa de paralelismo. Journal no impone por sí solo exclusión entre perfiles o entre aplicaciones.</li>
+<li>Ruling: se prohíbe finalizar via <code>advance_intent</code>; <code>finalize_intent</code> incorpora la base de forma transaccional — evita perder el marcador tras una caída entre pasos, a costa de obligar al futuro ejecutor a suministrar evidencia verificada.</li>
+</ul>
+<h2 id="octava-entrega-verificacion-del-2026-12-31">Octava entrega — verificación del 2026-12-31<a class="headerlink" href="#octava-entrega-verificacion-del-2026-12-31" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Recuento corregido: la suite tiene <strong>99 pruebas</strong> (<code>cargo test --workspace --locked -- --list</code> lista 99). Las cifras anteriores de 101 incluían dos ejecuciones anidadas de <code>child_probe</code> lanzadas por la prueba de exclusión entre procesos; no son pruebas adicionales. Se actualizó la cifra en <code>README.md</code>, <code>docs/windows-build-matrix.md</code> y el plan.</li>
+<li><code>cargo fmt --all --check</code>: sin cambios pendientes.</li>
+<li><code>cargo clippy --workspace --all-targets --locked -- -D warnings</code>: sin avisos.</li>
+<li><code>cargo test --workspace --locked</code>: 99 aprobadas, 0 fallos, 0 ignoradas.</li>
+<li><code>cargo clean --release -p folder-sync-lab-desktop</code> y <code>cargo build --release --locked -p folder-sync-lab-desktop</code>: compilación limpia del paquete de escritorio en 1 min 11 s; <code>target/release/folder-sync-lab.exe</code> de 11 225 088 bytes (10,7 MB), SHA-256 <code>842A94DC97F9AD0CA4F86426C283B45D36500358CDE433AE3FB7857CBE1E2CE6</code>.</li>
+<li>Validación de arranque: el ejecutable inicia, abre la ventana "Folder Sync Lab" y se cierra de forma ordenada.</li>
+<li>Validación del README: todos los enlaces internos y rutas citadas existen; el frontend está en <code>implementations/rust-tauri/dist/</code> (tres archivos versionados) y las cinco versiones restantes siguen sin carpeta.</li>
+</ul>
+<h2 id="novena-entrega-sitio-de-documentacion-con-mkdocs-2026-12-31">Novena entrega — sitio de documentación con MkDocs (2026-12-31)<a class="headerlink" href="#novena-entrega-sitio-de-documentacion-con-mkdocs-2026-12-31" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Se añadió <code>mkdocs.yml</code> (tema Material for MkDocs 9.8.0, idioma español, paleta clara/oscura automática, búsqueda y validación <code>strict</code>) con navegación a la portada, la bitácora, las herramientas, la matriz de compilación, el diseño y el plan.</li>
+<li>Se creó <code>docs/index.md</code> como portada del sitio (resumen, tabla de versiones, principios de seguridad, capturas y estado verificado) y <code>requirements-docs.txt</code> con <code>mkdocs==1.6.1</code> y <code>mkdocs-material==9.8.0</code>.</li>
+<li><code>site/</code> se añadió a <code>.gitignore</code>; el README enlaza el sitio publicado y documenta <code>mkdocs build --strict</code> y <code>mkdocs gh-deploy</code>.</li>
+<li><code>mkdocs build --strict</code>: 7 páginas HTML generadas (incluida <code>404.html</code>), 99 enlaces internos comprobados y 0 roto.</li>
+<li>Publicación: <code>mkdocs gh-deploy</code> genera y empuja la rama <code>gh-pages</code>; GitHub Pages queda sirviendo el sitio en https://isidrolv.github.io/folder-sync-lab/.</li>
+<li>Aviso no bloqueante de Material for MkDocs: su fin de vida está anunciado para el 2027-05-05; Zensical se ofrece como sucesor. Se mantiene Material for MkDocs 9.8.0 mientras siga recibiendo correcciones.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href=".." class="md-footer__link md-footer__link--prev" aria-label="Anterior: Inicio">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Inicio
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../toolchains/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Herramientas detectadas">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Herramientas detectadas
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

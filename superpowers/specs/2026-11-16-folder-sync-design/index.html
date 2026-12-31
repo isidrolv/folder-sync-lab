@@ -1,0 +1,1257 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Sincronizador de carpetas para Windows construido en seis tecnologías.">
+      
+      
+      
+        <link rel="canonical" href="https://isidrolv.github.io/folder-sync-lab/superpowers/specs/2026-11-16-folder-sync-design/">
+      
+      
+        <link rel="prev" href="../../../windows-build-matrix/">
+      
+      
+        <link rel="next" href="../../plans/2026-11-16-folder-sync-implementation-plan/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Diseño - Folder Sync Lab</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#folder-sync-lab-diseno-comun-de-seis-aplicaciones-windows" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="Folder Sync Lab" class="md-header__button md-logo" aria-label="Folder Sync Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Folder Sync Lab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Diseño
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Seguir el tema del sistema"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Seguir el tema del sistema" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/isidrolv/folder-sync-lab" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    isidrolv/folder-sync-lab
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Folder Sync Lab" class="md-nav__button md-logo" aria-label="Folder Sync Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Folder Sync Lab
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/isidrolv/folder-sync-lab" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    isidrolv/folder-sync-lab
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proyecto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../progress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../toolchains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herramientas detectadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../windows-build-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de compilación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diseño
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-intencion-y-decisiones-confirmadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Intención y decisiones confirmadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-enfoques-considerados-y-recomendacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Enfoques considerados y recomendación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-alcance-y-limites-de-la-primera-version-completa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Alcance y límites de la primera versión completa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-seguridad-y-validacion-previa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Seguridad y validación previa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-deteccion-de-cambios-y-reglas-comunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Detección de cambios y reglas comunes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Detección de cambios y reglas comunes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comparacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unidireccional-a-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unidireccional A → B
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bidireccional-a-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bidireccional A ↔ B
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-ejecucion-pausa-y-recuperacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Ejecución, pausa y recuperación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-dashboard-contrato-funcional-no-diseno-visual-definitivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Dashboard: contrato funcional, no diseño visual definitivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-arquitectura-y-persistencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Arquitectura y persistencia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-entregas-y-criterios-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Entregas y criterios de aceptación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Entregas y criterios de aceptación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hito-0-validacion-de-herramientas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hito 0 — validación de herramientas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hito-1-rust-unidireccional-funcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hito 1 — Rust unidireccional funcional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hito-2-rust-con-alcance-completo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hito 2 — Rust con alcance completo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hitos-3-a-7-paridad-en-c-go-python-ruby-y-delphi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hitos 3 a 7 — paridad en C#, Go, Python, Ruby y Delphi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-que-queda-a-criterio-de-implementacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Qué queda a criterio de implementación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-aprobacion-y-pausa-solicitada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Aprobación y pausa solicitada
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plans/2026-11-16-folder-sync-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan de implementación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-intencion-y-decisiones-confirmadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Intención y decisiones confirmadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-enfoques-considerados-y-recomendacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Enfoques considerados y recomendación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-alcance-y-limites-de-la-primera-version-completa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Alcance y límites de la primera versión completa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-seguridad-y-validacion-previa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Seguridad y validación previa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-deteccion-de-cambios-y-reglas-comunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Detección de cambios y reglas comunes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Detección de cambios y reglas comunes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comparacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unidireccional-a-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unidireccional A → B
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bidireccional-a-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bidireccional A ↔ B
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-ejecucion-pausa-y-recuperacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Ejecución, pausa y recuperación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-dashboard-contrato-funcional-no-diseno-visual-definitivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Dashboard: contrato funcional, no diseño visual definitivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-arquitectura-y-persistencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Arquitectura y persistencia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-entregas-y-criterios-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Entregas y criterios de aceptación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Entregas y criterios de aceptación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hito-0-validacion-de-herramientas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hito 0 — validación de herramientas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hito-1-rust-unidireccional-funcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hito 1 — Rust unidireccional funcional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hito-2-rust-con-alcance-completo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hito 2 — Rust con alcance completo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hitos-3-a-7-paridad-en-c-go-python-ruby-y-delphi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hitos 3 a 7 — paridad en C#, Go, Python, Ruby y Delphi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-que-queda-a-criterio-de-implementacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Qué queda a criterio de implementación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-aprobacion-y-pausa-solicitada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Aprobación y pausa solicitada
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/isidrolv/folder-sync-lab/edit/main/docs/superpowers/specs/2026-11-16-folder-sync-design.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="folder-sync-lab-diseno-comun-de-seis-aplicaciones-windows">Folder Sync Lab — diseño común de seis aplicaciones Windows<a class="headerlink" href="#folder-sync-lab-diseno-comun-de-seis-aplicaciones-windows" title="Permanent link">&para;</a></h1>
+<p>Estado: diseño aprobado por el usuario el 2026-11-16. El usuario pidió guardar el plan para revisarlo por su cuenta antes de implementar.
+Fecha: 2026-11-16.
+Nombre de trabajo: Folder Sync Lab (modificable; no es una marca elegida por el usuario).</p>
+<h2 id="1-intencion-y-decisiones-confirmadas">1. Intención y decisiones confirmadas<a class="headerlink" href="#1-intencion-y-decisiones-confirmadas" title="Permanent link">&para;</a></h2>
+<p>Crear una aplicación de escritorio para sincronizar carpetas entre discos en Windows. El usuario quiere progreso visible y un dashboard minimalista y práctico, con unidades, capacidad total, espacio usado y libre, archivos y carpetas previstos, avance y estados.</p>
+<p>Implementar la misma solución en seis tecnologías. El usuario domina C#, Delphi, Python y Go y desea aprender Rust; también conoce JavaScript/TypeScript y tiene interés en Ruby. La conversación comenzó con Ruby y confirmó expresamente añadir Delphi con VCL a las otras cinco versiones.</p>
+<p>Versiones confirmadas:</p>
+<table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Motor</th>
+<th>Interfaz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rust</td>
+<td>Rust</td>
+<td>Tauri + TypeScript</td>
+</tr>
+<tr>
+<td>C#</td>
+<td>C# / .NET</td>
+<td>WPF</td>
+</tr>
+<tr>
+<td>Go</td>
+<td>Go</td>
+<td>Wails + TypeScript</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>Python</td>
+<td>PySide6</td>
+</tr>
+<tr>
+<td>Ruby</td>
+<td>Ruby</td>
+<td>GTK3 / Ruby-GNOME</td>
+</tr>
+<tr>
+<td>Delphi</td>
+<td>Object Pascal</td>
+<td>VCL</td>
+</tr>
+</tbody>
+</table>
+<p>Unidireccional por defecto y bidireccional habilitable. Windows es la única plataforma requerida por ahora. Las seis entregas forman parte del alcance; la secuencia no elimina ninguna.</p>
+<h2 id="2-enfoques-considerados-y-recomendacion">2. Enfoques considerados y recomendación<a class="headerlink" href="#2-enfoques-considerados-y-recomendacion" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Seis motores independientes con una especificación común (propuesta recomendada).</strong> Permite aprender cada ecosistema y comparar soluciones completas. Exige implementar y verificar seis veces las reglas de seguridad.</li>
+<li><strong>Motor Rust compartido y seis interfaces.</strong> Reduce duplicación, pero compara sobre todo interfaces y añade integración entre lenguajes; no cumple tan bien la intención de implementar la solución en cada lenguaje.</li>
+<li><strong>Seis aplicaciones simultáneas sin referencia previa.</strong> Acelera exploración inicial, pero multiplica decisiones incompatibles y errores; no recomendado.</li>
+</ol>
+<p>Se propone el primer enfoque y entregas sucesivas: Rust, C#, Go, Python, Ruby y Delphi. Es una propuesta del asistente, no una decisión ya aprobada por el usuario. Rust define la primera implementación de referencia; los escenarios compartidos, no su código, definen la conformidad.</p>
+<h2 id="3-alcance-y-limites-de-la-primera-version-completa">3. Alcance y límites de la primera versión completa<a class="headerlink" href="#3-alcance-y-limites-de-la-primera-version-completa" title="Permanent link">&para;</a></h2>
+<p>Incluye selección de carpetas, perfiles guardados, análisis sin modificaciones, vista previa, sincronización unidireccional y bidireccional, progreso real, pausa, cancelación, recuperación segura ante fallos y registro de ejecución.</p>
+<p>Primero se valida una entrega unidireccional; la versión completa incluye posteriormente bidireccional con estado persistente y conflictos. No se presentará la primera entrega como cumplimiento del alcance completo.</p>
+<p>Límites propuestos:</p>
+<ul>
+<li>Windows 11 x64 como objetivo inicial propuesto, coincidente con el equipo local comprobado (Windows 11 de 64 bits, build 26300). Windows 10, ARM64 y x86 no se prometen sin una matriz de compatibilidad adicional. Es una decisión técnica propuesta, no una restricción solicitada por el usuario.</li>
+<li>Carpetas locales en discos fijos o extraíbles de Windows, inicialmente NTFS y exFAT. Soporte para otras configuraciones solo tras pruebas específicas.</li>
+<li>Archivos regulares y directorios, incluidos archivos de cero bytes y directorios vacíos. Archivos ocultos y de sistema se incluyen si hay permisos; los inaccesibles se reportan, no se ignoran silenciosamente.</li>
+<li>Una ejecución activa por aplicación; varios perfiles, cada uno con un par de carpetas. No ejecutar distintas versiones sobre el mismo par a la vez: son implementaciones alternativas, no coordinadores distribuidos.</li>
+<li>Copia del contenido y conservación de la fecha de modificación cuando el sistema de archivos lo permita. No prometer equivalencia de ACL, propietarios, flujos alternativos NTFS, atributos especiales o metadatos extendidos.</li>
+<li>Sin propagación automática de eliminaciones en ninguna dirección. Un modo espejo destructivo queda fuera de esta versión.</li>
+<li>Sin sincronización en red, nube, programación automática, vigilancia en tiempo real, VSS, copia de bloques diferenciales o continuación de archivos parciales entre reinicios.</li>
+<li>No seguir enlaces simbólicos, junctions ni otros puntos de reanálisis; mostrarlos como no compatibles. Archivos EFS y placeholders de nube también quedan fuera. No habilitar privilegios administrativos automáticamente.</li>
+</ul>
+<p>El producto no es un sustituto de un respaldo independiente. Las versiones de seguridad ayudan a recuperar sobrescrituras, pero no protegen contra pérdida física del disco.</p>
+<h2 id="4-seguridad-y-validacion-previa">4. Seguridad y validación previa<a class="headerlink" href="#4-seguridad-y-validacion-previa" title="Permanent link">&para;</a></h2>
+<p>Rechazar origen y destino iguales o anidados entre sí tras normalización e identificación real de rutas. Verificar también enlaces y componentes de ruta que puedan redirigir el acceso. No confiar solo en comparar prefijos de texto ni en las letras de unidad.</p>
+<p>Guardar identidad de volumen y ruta para detectar una unidad extraíble distinta montada bajo la misma letra. Si cambia la identidad o no está disponible, bloquear la ejecución y pedir revisar el perfil; no reinicializar el historial automáticamente.</p>
+<p>El análisis solo lee y crea el plan en memoria/base de datos local de la aplicación: no modifica las carpetas seleccionadas. Antes de ejecutar se muestran copias, reemplazos, elementos no compatibles y errores.</p>
+<p>Comprobar espacio libre de cada destino. Las estimaciones consideran archivos temporales y versiones retenidas; se vuelve a consultar durante la operación. No prometer suficiencia absoluta porque otros procesos pueden consumir espacio.</p>
+<p>No truncar archivos de destino para copiarlos. Cada escritura usa un temporal único en el mismo volumen de destino. Antes de publicar el resultado se verifica su contenido y que el destino no haya cambiado desde el análisis. Si existía un archivo, conservar una versión anterior y usar una operación de reemplazo apropiada al sistema de archivos; nunca emular un reemplazo seguro borrando primero el original. Si el entorno no permite realizarlo con garantías, reportar error.</p>
+<p>Las áreas internas se reservan como <code>.folder-sync-lab</code> en las raíces que reciban escrituras, se excluyen del recorrido y se crean únicamente al ejecutar. Si ese nombre ya existe sin la identidad de la aplicación, bloquear en lugar de apropiarse del contenido. Alojan versiones y recuperación; los temporales de publicación se crean junto al destino con nombres exclusivos y se identifican en el registro de recuperación.</p>
+<p>No borrar automáticamente versiones retenidas en esta versión; mostrar su consumo y permitir abrir su ubicación. Los restos temporales se recuperan o limpian solo si el registro demuestra que pertenecen a la aplicación. No eliminar archivos desconocidos por coincidir con un patrón.</p>
+<h2 id="5-deteccion-de-cambios-y-reglas-comunes">5. Detección de cambios y reglas comunes<a class="headerlink" href="#5-deteccion-de-cambios-y-reglas-comunes" title="Permanent link">&para;</a></h2>
+<h3 id="comparacion">Comparación<a class="headerlink" href="#comparacion" title="Permanent link">&para;</a></h3>
+<p>SHA-256 por streaming como referencia de igualdad de contenido; tamaño y fechas ayudan a describir los archivos, pero una coincidencia de fecha y tamaño no prueba igualdad. Para esta primera versión se prioriza corrección y se calcula el hash de los archivos regulares necesarios para clasificar cambios, incluidos los de igual tamaño. No introducir cachés que puedan ocultar cambios hasta diseñar y probar sus garantías.</p>
+<p>El análisis puede tardar y leer ambas unidades completas. Mostrar esta fase explícitamente y permitir cancelarla. Comprobar metadatos antes y después de leer; si el archivo cambia, invalidar ese elemento y pedir reanálisis. Revalidar entradas antes de copiar y verificar el contenido copiado contra el hash esperado. Esto reduce carreras, pero no constituye una instantánea de archivos abiertos: no prometer consistencia de bases de datos o archivos modificados continuamente.</p>
+<h3 id="unidireccional-a-b">Unidireccional A → B<a class="headerlink" href="#unidireccional-a-b" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Solo en A: crear en B.</li>
+<li>Igual contenido: omitir y contabilizar como sin cambios.</li>
+<li>Diferente contenido en la misma ruta: proponer reemplazar B por A, aunque B tenga una fecha posterior; A es la autoridad elegida. Debe aparecer en la vista previa y conservar versión de B al ejecutar.</li>
+<li>Solo en B: conservar, sin borrar ni copiar de regreso.</li>
+<li>Colisión archivo/directorio, ruta no representable, colisión de nombres o archivo inaccesible: bloquear ese elemento y explicar la causa; no resolver destructivamente.</li>
+</ul>
+<h3 id="bidireccional-a-b">Bidireccional A ↔ B<a class="headerlink" href="#bidireccional-a-b" title="Permanent link">&para;</a></h3>
+<p>Usar un estado base persistente por perfil: ruta relativa, presencia y hashes de la última coincidencia confirmada en ambos lados. La fecha más reciente nunca resuelve un conflicto por sí sola.</p>
+<ul>
+<li>Primer análisis sin base: si solo existe en un lado, proponer copia al otro; si son iguales, registrar coincidencia al confirmar la ejecución; si difieren, conflicto.</li>
+<li>Con base: cambio en un solo lado y otro lado sin cambios, propagar el cambio.</li>
+<li>Cambios en ambos lados con el mismo resultado: registrar coincidencia, sin sobrescritura innecesaria.</li>
+<li>Cambios distintos en ambos lados: conflicto, dejar ambos originales intactos hasta elección explícita de A o B, o ignorar ese elemento. Elegir un lado implica conservar la versión reemplazada del otro.</li>
+<li>Desaparición de un archivo previamente sincronizado: estado «eliminado en un lado», sin propagar borrado ni restaurar automáticamente. Permitir restaurar desde el lado existente o dejar pendiente. Un archivo eliminado en ambos lados se registra como ausente sin efectuar escrituras.</li>
+<li>Renombrados se tratan como rutas nuevas y ausencias; no se infieren movimientos ni se elimina la ruta anterior automáticamente.</li>
+</ul>
+<p>Actualizar la base de una ruta solo cuando ambos lados hayan quedado iguales y verificados o se confirme su ausencia en ambos. Un error, cancelación o conflicto no debe convertir estados distintos en una base supuestamente sincronizada. Las decisiones manuales modifican el plan; revalidarlas antes de ejecutar.</p>
+<h2 id="6-ejecucion-pausa-y-recuperacion">6. Ejecución, pausa y recuperación<a class="headerlink" href="#6-ejecucion-pausa-y-recuperacion" title="Permanent link">&para;</a></h2>
+<p>Estados generales: inactivo → analizando → listo para confirmar → ejecutando → verificando/finalizando → completado, completado con incidencias, cancelado o fallido. La fase de verificación de cada archivo puede estar intercalada con las copias.</p>
+<p>Estados por elemento: pendiente, sin cambios, copiando, verificando, completado, conflicto, no compatible, error o cancelado. Directorios y elementos sin bytes transferibles tienen estados, no porcentajes ficticios.</p>
+<p>Motor fuera del hilo de interfaz; mensajes de progreso limitados en frecuencia y listas virtualizadas o paginadas. Copia por bloques con memoria acotada, sin cargar archivos completos. Una transferencia activa por defecto; optimizar concurrencia solo después de medir.</p>
+<p>Pausa cooperativa entre bloques de copia, sin publicar temporales incompletos. Si un archivo cambia durante la pausa o la transferencia, invalidar la copia y reportarlo. Cancelar deja los originales intactos, retira únicamente temporales propios cuando sea seguro y conserva resultados ya confirmados. Cancelación no significa deshacer toda la ejecución.</p>
+<p>Registrar por adelantado las operaciones de publicación/reemplazo y su avance. Tras una caída, reconciliar el registro, temporales, versiones y archivos finales antes de aceptar otra ejecución del perfil. No declarar éxito ni actualizar la base hasta confirmar el resultado. Una nueva ejecución reanaliza y reinicia archivos incompletos, no continúa desde un offset.</p>
+<p>Modelo de fallos propuesto: garantizar mediante pruebas la recuperación ante terminación del proceso y errores de E/S detectables, incluida desconexión en la medida en que el dispositivo siga siendo legible al reconectarse. Usar escrituras sincronizadas y flush apropiados antes de registrar confirmaciones, pero no prometer integridad absoluta ante corte de energía, cachés de hardware que ignoren flush, extracción física o corrupción del sistema de archivos. Ante un estado ambiguo tras reconexión, bloquear nuevas escrituras y mostrar recuperación requerida, conservando los artefactos disponibles. La persistencia se prueba con fallos inyectados; cortes físicos quedan como validación específica adicional, no como garantía implícita.</p>
+<p>Errores por permisos, bloqueo, desconexión, falta de espacio o contenido cambiante se reportan con ruta y causa. Continuar con elementos independientes cuando sea seguro; una desconexión o pérdida de validez del destino detiene la ejecución. No concluir «completado» si quedan errores o conflictos.</p>
+<h2 id="7-dashboard-contrato-funcional-no-diseno-visual-definitivo">7. Dashboard: contrato funcional, no diseño visual definitivo<a class="headerlink" href="#7-dashboard-contrato-funcional-no-diseno-visual-definitivo" title="Permanent link">&para;</a></h2>
+<p>Todas las interfaces presentan la misma jerarquía de información, adaptada al toolkit:</p>
+<ol>
+<li>Perfil, carpetas A/B y dirección claramente visible; A → B por defecto.</li>
+<li>Identidad de las unidades y espacio total, ocupado y libre; actualización periódica durante la ejecución.</li>
+<li>Resumen del análisis: nuevos, distintos, iguales, conflictos, errores y bytes previstos por dirección.</li>
+<li>Progreso global por bytes y contador de archivos por separado; velocidad y tiempo estimado solo cuando haya datos suficientes.</li>
+<li>Lista con ruta relativa, dirección, tamaño, acción, progreso individual, estado y detalle del error; filtros y agrupación por carpetas.</li>
+<li>Acciones analizar, confirmar/iniciar, pausar/reanudar y cancelar; controles deshabilitados cuando su acción no sea válida.</li>
+<li>Resumen final e historial consultable con incidencias, versiones retenidas y registro de la operación.</li>
+</ol>
+<p>Durante análisis se muestra actividad y conteos sin inventar un porcentaje. La copia tiene porcentaje por bytes previstos; la verificación/finalización se identifica aparte y el trabajo no aparece completado mientras siga pendiente. Para cero bytes se usa un estado explícito. Velocidad de copia excluye pausas; ETA es aproximada y no debe confundirse con una garantía sobre la verificación pendiente.</p>
+<p>Minimalismo significa datos relevantes y errores visibles, no eliminar información necesaria. No usar color como único indicador. Navegación con teclado, textos legibles y detalles desplegables. El aspecto visual y su boceto se revisarán antes de implementar la interfaz; este documento fija comportamiento, no una identidad estética todavía no elegida.</p>
+<h2 id="8-arquitectura-y-persistencia">8. Arquitectura y persistencia<a class="headerlink" href="#8-arquitectura-y-persistencia" title="Permanent link">&para;</a></h2>
+<p>Un repositorio propuesto con <code>spec/</code> y <code>fixtures/</code> compartidos y seis carpetas de implementaciones. El diseño vive en <code>docs/superpowers/specs/</code>. Las pruebas nunca utilizarán datos personales ni discos reales por defecto.</p>
+<p>Cada aplicación separa dominio/reglas, acceso a archivos, ejecución/recuperación, persistencia e interfaz. Los componentes gráficos no deciden qué archivo sobrescribir.</p>
+<p>SQLite local por implementación, debajo de <code>%LOCALAPPDATA%</code>, para perfiles, base bidireccional, ejecuciones y registro de recuperación. No compartir una base mutable entre seis procesos o lenguajes. Versionar esquema y definir contratos JSON de escenarios y resultados para pruebas equivalentes. Las seis aplicaciones deben poder satisfacer el contrato aunque difiera su arquitectura interna.</p>
+<p>Tauri y Wails usan TypeScript para presentación; las operaciones de archivos quedan en Rust y Go respectivamente. React u otro framework web no está confirmado: elegir uno ligero y justificado al planificar. No acceder arbitrariamente al disco desde el frontend ni exponer comandos de shell genéricos.</p>
+<p>Por simplicidad y seguridad, las seis versiones compartirán el mismo nombre de mutex de ejecución de Windows, con alcance de equipo y permisos mínimos adecuados. Solo se permite una operación activa de análisis/ejecución/recuperación del laboratorio a la vez, incluso si los perfiles son distintos; esto bloquea también raíces solapadas y evita coordinación compleja en la primera versión. Si no se puede abrir u obtener el mutex de forma segura, no ejecutar. Al abandonar un proceso el mutex se libera, pero la siguiente ejecución revisa la recuperación pendiente antes de escribir. La implementación que deja una operación incompleta registra un aviso de recuperación común en la raíz interna; otras versiones no adoptan su registro privado y bloquean hasta que la versión propietaria lo reconcilie. Revalidar archivos aun así, porque programas ajenos pueden modificarlos. Las pruebas comparativas ejecutan cada aplicación de manera secuencial.</p>
+<h2 id="9-entregas-y-criterios-de-aceptacion">9. Entregas y criterios de aceptación<a class="headerlink" href="#9-entregas-y-criterios-de-aceptacion" title="Permanent link">&para;</a></h2>
+<h3 id="hito-0-validacion-de-herramientas">Hito 0 — validación de herramientas<a class="headerlink" href="#hito-0-validacion-de-herramientas" title="Permanent link">&para;</a></h3>
+<p>Comprobar toolchains disponibles, compilación mínima y distribución Windows de cada toolkit antes de prometer instaladores. No instalar dependencias ni alterar configuraciones globales sin necesidad y autorización. Delphi requiere licencia y toolchain accesible; no asumir que está instalado. Validar especialmente Ruby/GTK. Si un entorno falta, distinguir código escrito, pruebas ejecutadas y compilación no verificada; no presentar un scaffold como aplicación terminada.</p>
+<h3 id="hito-1-rust-unidireccional-funcional">Hito 1 — Rust unidireccional funcional<a class="headerlink" href="#hito-1-rust-unidireccional-funcional" title="Permanent link">&para;</a></h3>
+<p>Selección de carpetas, unidades/espacio, análisis, vista previa, copia segura, versiones previas, progreso real, pausa/cancelación e informe final. Ejecutable de escritorio probado con carpetas temporales.</p>
+<h3 id="hito-2-rust-con-alcance-completo">Hito 2 — Rust con alcance completo<a class="headerlink" href="#hito-2-rust-con-alcance-completo" title="Permanent link">&para;</a></h3>
+<p>Perfiles e historial persistentes, sincronización bidireccional con base, conflictos y recuperación tras interrupciones. Esta versión fija la referencia de comportamiento para las demás.</p>
+<h3 id="hitos-3-a-7-paridad-en-c-go-python-ruby-y-delphi">Hitos 3 a 7 — paridad en C#, Go, Python, Ruby y Delphi<a class="headerlink" href="#hitos-3-a-7-paridad-en-c-go-python-ruby-y-delphi" title="Permanent link">&para;</a></h3>
+<p>Cada implementación alcanza el mismo contrato y supera los escenarios compartidos. No sustituir la copia real por simulaciones de progreso ni limitar las últimas versiones a una interfaz vacía.</p>
+<p>Pruebas requeridas: archivos pequeños y grandes, cero bytes, directorios vacíos, Unicode y espacios, nombres/rutas largos con manejo explícito de límites, ocultos, permisos, archivos bloqueados o cambiantes, rutas iguales/anidadas, junctions, colisiones, cambios con igual tamaño/fecha, desconexión simulada, falta de espacio, pausa, cancelación y fallos inyectados antes/durante/después del reemplazo y antes de guardar la base.</p>
+<p>Casos bidireccionales cubren primera ejecución, cambios de un lado, de ambos, cambios iguales, conflictos diferentes, eliminaciones de uno/ambos lados y renombrados. Verificar hashes finales, preservación de originales ante fallos, base consistente y ausencia de eliminaciones no solicitadas. NTFS/exFAT y escenarios físicos no disponibles quedan identificados como pendientes, no como aprobados.</p>
+<p>Comparar rendimiento solo con builds de distribución y el mismo conjunto de datos, equipo, discos, política de hashes y condiciones de caché declaradas. Medir análisis, copia, verificación, memoria, CPU y respuesta de la UI por separado; no atribuir al lenguaje diferencias causadas por políticas distintas.</p>
+<h2 id="10-que-queda-a-criterio-de-implementacion">10. Qué queda a criterio de implementación<a class="headerlink" href="#10-que-queda-a-criterio-de-implementacion" title="Permanent link">&para;</a></h2>
+<p>Elegir versiones estables compatibles al iniciar, bibliotecas mantenidas, tamaño de bloques, frecuencia de eventos, esquema físico SQLite, infraestructura de pruebas y empaquetador según herramientas disponibles. Documentar todas esas elecciones.</p>
+<p>Toda desviación de las reglas de seguridad, alcance, política de conflictos o eliminación requiere revisar este diseño. No sustituir Delphi, Ruby u otra tecnología porque sea más difícil de compilar sin consultar al usuario.</p>
+<h2 id="11-aprobacion-y-pausa-solicitada">11. Aprobación y pausa solicitada<a class="headerlink" href="#11-aprobacion-y-pausa-solicitada" title="Permanent link">&para;</a></h2>
+<p>El usuario aprobó este diseño el 2026-11-16 y pidió guardar el plan para revisarlo posteriormente por su cuenta. La aprobación cubre seis motores independientes, Rust primero y las políticas descritas. Elaborar y guardar el plan; no iniciar implementación, instalar herramientas ni crear código de producto hasta que el usuario solicite continuar.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../../../windows-build-matrix/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Matriz de compilación">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Matriz de compilación
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../plans/2026-11-16-folder-sync-implementation-plan/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Plan de implementación">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Plan de implementación
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>
