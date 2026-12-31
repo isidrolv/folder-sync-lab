@@ -4,7 +4,7 @@ Fecha de auditoría: 2026-11-16. Esta matriz distingue prerrequisitos, pruebas y
 
 | Versión | Entorno | Pruebas | Build desktop / distribución | Próxima acción |
 | --- | --- | --- | --- | --- |
-| Rust + Tauri | Prerrequisitos detectados y enlace MSVC/SQLite comprobado; ejecutable de release generado y arrancado | 101 pruebas aprobadas; formato y Clippy correctos | Ejecutable funcional verificado a mano (análisis + copia real). Instalador NSIS y tema oscuro no implementados | Recuperación tras caída, perfiles/historial, después los otros ports |
+| Rust + Tauri | Prerrequisitos detectados y enlace MSVC/SQLite comprobado; ejecutable de release generado y arrancado | 99 pruebas aprobadas; formato y Clippy correctos | Ejecutable funcional verificado a mano (análisis + copia real). Instalador NSIS y tema oscuro no implementados | Recuperación tras caída, perfiles/historial, después los otros ports |
 | C# + WPF | .NET no encontrado en alcance revisado | No ejecutadas | Bloqueado | Autorizar/proporcionar SDK .NET |
 | Go + Wails | Go listo, Wails no encontrado | No ejecutadas | Bloqueado | Dependencia Wails local o instalación autorizada |
 | Python + PySide6 | Python listo, PySide6 ausente | No ejecutadas | Bloqueado | Validar wheel compatible en entorno virtual |

@@ -114,15 +114,15 @@ Compilar y ejecutar:
 cd implementations/rust-tauri
 
 # El ejecutable de escritorio
-cargo build --release -p folder-sync-lab-desktop
+cargo build --release --locked -p folder-sync-lab-desktop
 .\target\release\folder-sync-lab.exe
 
 # Modo desarrollo, con recarga del frontend
 cargo tauri dev
 
 # Pruebas
-cargo test --workspace
-cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace --locked
+cargo clippy --workspace --all-targets --locked -- -D warnings
 ```
 
 El frontend es HTML, CSS y JavaScript estático en `implementations/rust-tauri/dist/`; no necesita Node ni empaquetador. `cargo build` produce el `.exe` directamente.
@@ -306,11 +306,12 @@ folder-sync-lab/
 ```powershell
 cd implementations/rust-tauri
 cargo fmt --all --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+cargo build --release --locked -p folder-sync-lab-desktop
 ```
 
-Estado actual: **101 pruebas aprobadas**, formato y Clippy sin avisos.
+Estado verificado el 2026-12-31: **99 pruebas aprobadas** (la prueba de exclusión entre procesos lanza procesos hijos que ejecutan `child_probe`; esas ejecuciones anidadas no son pruebas adicionales), formato y Clippy sin avisos. El ejecutable de release (`implementations/rust-tauri/target/release/folder-sync-lab.exe`, 10,7 MB) se compiló desde cero tras limpiar el paquete de escritorio, arranca y abre la ventana **Folder Sync Lab**.
 
 ## Estado del proyecto
 

@@ -10,7 +10,7 @@
 
 **Spec:** `../specs/2026-11-16-folder-sync-design.md` (leer completo antes de ejecutar).
 
-**Estado:** ejecución activa. Tareas 2–5 implementadas y 7 parcialmente: existe una app de escritorio Windows con análisis, dashboard y copia verificada; 101 pruebas aprobadas. Tarea 6 parcial (journal y mutex listos, falta el reconciliador), tareas 8–14 pendientes. Consultar `../../progress.md` para evidencia, limitaciones y decisiones. Las rutas de tareas posteriores siguen siendo propuestas.
+**Estado:** ejecución activa. Tareas 2–5 implementadas y 7 parcialmente: existe una app de escritorio Windows con análisis, dashboard y copia verificada; 99 pruebas aprobadas. Tarea 6 parcial (journal y mutex listos, falta el reconciliador), tareas 8–14 pendientes. Consultar `../../progress.md` para evidencia, limitaciones y decisiones. Las rutas de tareas posteriores siguen siendo propuestas.
 
 ## Global Constraints
 

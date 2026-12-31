@@ -118,5 +118,15 @@ Ruling: Para tarea 5, `execute(&SyncPlan, ...)` no basta: el plan solo contiene 
 - Ruling: una sola intención pendiente por perfil y `begin_run` bloqueado mientras exista una — simplifica la recuperación y evita transacciones superpuestas, a costa de paralelismo. Journal no impone por sí solo exclusión entre perfiles o entre aplicaciones.
 - Ruling: se prohíbe finalizar via `advance_intent`; `finalize_intent` incorpora la base de forma transaccional — evita perder el marcador tras una caída entre pasos, a costa de obligar al futuro ejecutor a suministrar evidencia verificada.
 
+## Octava entrega — verificación del 2026-12-31
+
+- Recuento corregido: la suite tiene **99 pruebas** (`cargo test --workspace --locked -- --list` lista 99). Las cifras anteriores de 101 incluían dos ejecuciones anidadas de `child_probe` lanzadas por la prueba de exclusión entre procesos; no son pruebas adicionales. Se actualizó la cifra en `README.md`, `docs/windows-build-matrix.md` y el plan.
+- `cargo fmt --all --check`: sin cambios pendientes.
+- `cargo clippy --workspace --all-targets --locked -- -D warnings`: sin avisos.
+- `cargo test --workspace --locked`: 99 aprobadas, 0 fallos, 0 ignoradas.
+- `cargo clean --release -p folder-sync-lab-desktop` y `cargo build --release --locked -p folder-sync-lab-desktop`: compilación limpia del paquete de escritorio en 1 min 11 s; `target/release/folder-sync-lab.exe` de 11 225 088 bytes (10,7 MB), SHA-256 `842A94DC97F9AD0CA4F86426C283B45D36500358CDE433AE3FB7857CBE1E2CE6`.
+- Validación de arranque: el ejecutable inicia, abre la ventana "Folder Sync Lab" y se cierra de forma ordenada.
+- Validación del README: todos los enlaces internos y rutas citadas existen; el frontend está en `implementations/rust-tauri/dist/` (tres archivos versionados) y las cinco versiones restantes siguen sin carpeta.
+
 
 
