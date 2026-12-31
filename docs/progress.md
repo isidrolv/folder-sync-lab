@@ -128,5 +128,14 @@ Ruling: Para tarea 5, `execute(&SyncPlan, ...)` no basta: el plan solo contiene 
 - Validación de arranque: el ejecutable inicia, abre la ventana "Folder Sync Lab" y se cierra de forma ordenada.
 - Validación del README: todos los enlaces internos y rutas citadas existen; el frontend está en `implementations/rust-tauri/dist/` (tres archivos versionados) y las cinco versiones restantes siguen sin carpeta.
 
+## Novena entrega — sitio de documentación con MkDocs (2026-12-31)
+
+- Se añadió `mkdocs.yml` (tema Material for MkDocs 9.8.0, idioma español, paleta clara/oscura automática, búsqueda y validación `strict`) con navegación a la portada, la bitácora, las herramientas, la matriz de compilación, el diseño y el plan.
+- Se creó `docs/index.md` como portada del sitio (resumen, tabla de versiones, principios de seguridad, capturas y estado verificado) y `requirements-docs.txt` con `mkdocs==1.6.1` y `mkdocs-material==9.8.0`.
+- `site/` se añadió a `.gitignore`; el README enlaza el sitio publicado y documenta `mkdocs build --strict` y `mkdocs gh-deploy`.
+- `mkdocs build --strict`: 7 páginas HTML generadas (incluida `404.html`), 99 enlaces internos comprobados y 0 roto.
+- Publicación: `mkdocs gh-deploy` genera y empuja la rama `gh-pages`; GitHub Pages queda sirviendo el sitio en https://isidrolv.github.io/folder-sync-lab/.
+- Aviso no bloqueante de Material for MkDocs: su fin de vida está anunciado para el 2027-05-05; Zensical se ofrece como sucesor. Se mantiene Material for MkDocs 9.8.0 mientras siga recibiendo correcciones.
+
 
 

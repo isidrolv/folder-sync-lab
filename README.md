@@ -283,7 +283,10 @@ Estado: **planificada**. La carpeta todavía no existe.
 
 ```
 folder-sync-lab/
+├── mkdocs.yml                  Configuración del sitio (Material for MkDocs)
+├── requirements-docs.txt       Dependencias de documentación con versión fija
 ├── docs/
+│   ├── index.md                Portada del sitio publicado
 │   ├── superpowers/specs/      Diseño aprobado (contrato funcional)
 │   ├── superpowers/plans/      Plan de implementación por tareas
 │   ├── progress.md             Bitácora: decisiones, rulings y evidencia
@@ -323,8 +326,18 @@ Estado verificado el 2026-12-31: **99 pruebas aprobadas** (la prueba de exclusi�
 
 ## Documentación relacionada
 
+Sitio publicado: **https://isidrolv.github.io/folder-sync-lab/**
+
 - [Diseño aprobado](docs/superpowers/specs/2026-11-16-folder-sync-design.md)
 - [Plan de implementación](docs/superpowers/plans/2026-11-16-folder-sync-implementation-plan.md)
 - [Bitácora y decisiones](docs/progress.md)
 - [Herramientas detectadas](docs/toolchains.md)
 - [Matriz de compilación](docs/windows-build-matrix.md)
+
+El sitio se genera con MkDocs y el tema Material a partir de `mkdocs.yml` y la carpeta `docs/` (ignorada la salida `site/`):
+
+```powershell
+pip install -r requirements-docs.txt
+mkdocs build --strict
+mkdocs gh-deploy
+```

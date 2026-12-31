@@ -1,5 +1,6 @@
 # Build artifacts and local environments
 **/target/
+site/
 **/node_modules/
 **/.venv/
 **/__pycache__/
