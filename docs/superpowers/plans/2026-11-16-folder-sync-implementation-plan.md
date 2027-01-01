@@ -10,7 +10,7 @@
 
 **Spec:** `../specs/2026-11-16-folder-sync-design.md` (leer completo antes de ejecutar).
 
-**Estado:** ejecución activa. Tareas 2–5 implementadas y 7 parcialmente: existe una app de escritorio Windows con análisis, dashboard y copia verificada; 99 pruebas aprobadas. Tarea 6 parcial (journal y mutex listos, falta el reconciliador), tareas 8–14 pendientes. Consultar `../../progress.md` para evidencia, limitaciones y decisiones. Las rutas de tareas posteriores siguen siendo propuestas.
+**Estado (2026-12-31):** ejecución activa. Tareas 2–5 implementadas y 7 parcialmente en Rust: app de escritorio Windows con análisis, dashboard y copia verificada; 99 pruebas aprobadas. Tarea 6 parcial (journal y mutex listos, falta el reconciliador); tarea 8 (bidireccional) pendiente. Tareas 10 (Go), 11 (Python) y 12 (Ruby) parcialmente entregadas: motor unidireccional + CLI + SQLite + journal + bloqueo + pruebas (Python además UI PySide6 headless); UI Wails, UI GTK3, bidireccional y reconciliación siguen pendientes. Tareas 9 (C#) y 13 (Delphi) tienen plan escrito y están bloqueadas por toolchain ausente; tarea 14 pendiente. Consultar `../../progress.md` para evidencia, limitaciones y decisiones.
 
 ## Global Constraints
 

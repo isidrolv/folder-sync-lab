@@ -7,13 +7,15 @@ El producto de un vistazo: eliges una carpeta de origen y otra de destino, la ap
 | | Versión | Lenguaje | Interfaz | Estado |
 | --- | --- | --- | --- | --- |
 | 1 | **Rust** | Rust 1.99 | Tauri 2 + WebView2 | **Funcional** — ejecutable entregado |
-| 2 | C# | .NET 10 / C# 14 | WPF | Planificada |
-| 3 | Go | Go 1.26 | Wails 3 + WebView2 | Planificada |
-| 4 | Python | Python 3.10–3.15 | PySide6 / Qt 6 | Planificada |
-| 5 | Ruby | Ruby 4.x (RubyInstaller) | GTK3 / Ruby-GNOME | Planificada |
-| 6 | Delphi | Object Pascal | VCL | Planificada |
+| 2 | C# | .NET 10 / C# 14 | WPF | **Planificada** — bloqueada: falta .NET SDK 10 |
+| 3 | Go | Go 1.26 | Wails 3 + WebView2 | **Parcial** — motor + CLI probados; UI Wails pendiente (`wails3` ausente) |
+| 4 | Python | Python 3.10–3.15 | PySide6 / Qt 6 | **Parcial** — motor + CLI + UI PySide6 (headless) verificados; sin empaquetar |
+| 5 | Ruby | Ruby 4.x (RubyInstaller) | GTK3 / Ruby-GNOME | **Parcial** — motor + CLI probados; UI GTK3 bloqueada (`gtk3` ausente) |
+| 6 | Delphi | Object Pascal | VCL | **Planificada** — bloqueada: falta RAD Studio/licencia |
 
 Las seis versiones comparten la misma especificación funcional, los mismos escenarios de prueba en JSON (`spec/scenarios/`) y las mismas reglas de seguridad. Ninguna comparte código con las demás: cada una implementa el motor por completo, para poder comparar de verdad.
+
+> **Alcance real a 2026-12-31:** solo Rust es una aplicación de escritorio completa y verificada. Go, Python y Ruby tienen motor unidireccional, SQLite, journal, bloqueo Win32 y CLI probados con carpetas temporales NTFS; Python además tiene UI PySide6 validada en modo headless. Ninguno implementa aún bidireccional ni reconciliación automática tras caída, y C# y Delphi siguen bloqueados por toolchain. El detalle está en la sección [Estado del proyecto](#estado-del-proyecto).
 
 ---
 
@@ -139,7 +141,7 @@ winget install Microsoft.DotNet.SDK.10
 dotnet --list-sdks
 ```
 
-El proyecto usará `net10.0-windows` con `<UseWPF>true</UseWPF>`, que incluye el runtime de Windows Desktop. Comandos previstos:
+El proyecto usará `net10.0-windows` con `<UseWPF>true</UseWPF>`, que incluye el runtime de Windows Desktop. Comandos previstos (no ejecutados):
 
 ```powershell
 cd implementations/csharp-wpf
@@ -149,104 +151,84 @@ dotnet test
 dotnet publish -c Release -r win-x64 --self-contained true
 ```
 
-Estado: **planificada**. La carpeta todavía no existe.
+Estado: **planificada y bloqueada**. El plan específico está en [docs/superpowers/plans/csharp-wpf-implementation-plan.md](docs/superpowers/plans/csharp-wpf-implementation-plan.md); no hay código ni carpeta `implementations/csharp-wpf/` porque el 2026-12-31 no hay `dotnet` en PATH ni SDK en `C:\Program Files\dotnet`.
 
 ---
 
 ### 3. Go + Wails 3
 
-Requiere: **Go 1.26+** y el **CLI de Wails v3**.
+Requiere: **Go 1.26+**; la UI Wails requiere además el **CLI de Wails v3**, que no está instalado en este equipo.
 
-| Requisito | Versión comprobada |
+| Requisito | Estado comprobado (2026-12-31) |
 | --- | --- |
-| Go | 1.26.5 (el módulo de Wails 3.1.0 pide `go 1.26.0`) |
-| Wails CLI | v3.1.0 |
+| Go | 1.26.5 windows/amd64, disponible |
+| Wails CLI | Ausente en PATH y en `%USERPROFILE%\go\bin`; no se instaló |
 | WebView2 | 157.0.4341.46 |
+| SQLite | `modernc.org/sqlite v1.64.0` (Go puro, sin CGO) |
+| Win32 | `golang.org/x/sys v0.51.0` |
 
-```powershell
-winget install GoLang.Go
-# sin winget: instalador en https://go.dev/dl/
-
-# El CLI se instala desde el propio módulo (no hay release npm)
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
-
-# Comprobar el entorno
-wails3 doctor
-```
-
-`wails3 doctor` en este equipo informa: WebView2 157.0.4341.46 y `Go WebView2Loader true`, sin problemas. Marca como **no instalados** NSIS y las herramientas de empaquetado MSIX; solo hacen falta para generar instaladores, no para compilar.
+Lo implementado y verificado es el **motor unidireccional + CLI** (sin UI):
 
 ```powershell
 cd implementations/go-wails
-wails3 dev
-wails3 build
-go test ./...
+
+go vet ./...
+go test ./... -count=1
+go build -o bin/folder-sync-lab.exe ./cmd/folder-sync-lab
+
+.\bin\folder-sync-lab.exe --version
+.\bin\folder-sync-lab.exe analyze C:\ruta\A C:\ruta\B [--json]
+.\bin\folder-sync-lab.exe sync C:\ruta\A C:\ruta\B [--db C:\ruta\state.db]
 ```
 
-Estado: **planificada**. La carpeta todavía no existe.
+Estado: **parcial verificado**. Suite Go: **124 pruebas** en 10 paquetes (planner 30, model 3, control 4, paths 5, scanner 12, backup 7, store 23, executor 22, lock 4, cmd 14), `go vet` limpio y binario de 10 949 632 bytes. La UI Wails/TypeScript no existe todavía (`wails3` ausente). Plan: [docs/superpowers/plans/go-wails-implementation-plan.md](docs/superpowers/plans/go-wails-implementation-plan.md); detalle en [implementations/go-wails/README.md](implementations/go-wails/README.md).
 
 ---
 
 ### 4. Python + PySide6
 
-Requiere: **Python 3.10 a 3.15** y **PySide6 6.12**.
+Requiere: **Python 3.11+** (probado con 3.15.2). El motor y la CLI usan solo la biblioteca estándar; la UI requiere **PySide6 6.12.0**.
 
 ```powershell
-winget install Python.Python.3.12
-# sin winget: instalador en https://www.python.org/downloads/windows/
-
-# Entorno virtual con la versión exacta de las dependencias
 cd implementations/python-pyside
+
+# Entorno virtual local con UI y pruebas (ya creado en este equipo como .venv, ignorado por git)
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -e ".[ui,test]"
 
-# Ejecutar
+# CLI
+python -m folder_sync --version
+python -m folder_sync analyze C:\ruta\A C:\ruta\B [--json]
+python -m folder_sync sync C:\ruta\A C:\ruta\B
+
+# UI PySide6
 python -m folder_sync.ui
 
 # Pruebas
 python -m pytest
 ```
 
-Sobre PySide6 6.12: la rueda de Windows es `cp310-abi3`, o sea una sola rueda compatible con Python 3.10 hasta 3.15, y el paquete declara `requires-python <3.16,>=3.10`. El Python 3.15.2 de este equipo encaja.
-
-Para distribuir un `.exe` se usará PyInstaller:
-
-```powershell
-pip install pyinstaller
-pyinstaller --noconfirm --windowed --name FolderSyncLab --collect-all PySide6 src/folder_sync/ui/__main__.py
-```
-
-Estado: **planificada**. La carpeta todavía no existe.
+Estado: **parcial verificado**. Motor unidireccional, CLI, SQLite, journal, bloqueo Win32 y UI PySide6 mínima implementados. Suite final en `.venv` con `QT_QPA_PLATFORM=offscreen`: **98 passed, 0 skipped** (con la instancia Rust abierta en el escritorio la corrida previa dio 97 passed, 1 skipped: la prueba del mutex global `Global\FolderSyncLab.Execution.v1`). La UI se validó en modo headless, no manualmente en pantalla. Pendiente: bidireccional, reconciliador automático tras caída, prueba manual de la ventana y empaquetado PyInstaller (no ejecutado). Plan: [docs/superpowers/plans/python-pyside-implementation-plan.md](docs/superpowers/plans/python-pyside-implementation-plan.md); detalle en [implementations/python-pyside/README.md](implementations/python-pyside/README.md).
 
 ---
 
 ### 5. Ruby + GTK3
 
-Requiere: **Ruby 4.x con DevKit** (RubyInstaller) y **GTK3** vía MSYS2.
-
-```powershell
-# RubyInstaller con DevKit (incluye MSYS2/MinGW)
-winget install RubyInstallerTeam.RubyInstallerWithDevkit
-# sin winget: instalador "with Devkit" en
-# https://rubyinstaller.org/downloads/
-
-# GTK3 y dependencias desde la terminal MSYS2 (mingw64)
-pacman -S --needed mingw-w64-x86_64-gtk3
-```
-
-Para el terminal MSYS2 de Ruby: abre *MSYS2 MINGW64* desde el menú Inicio o usa `ridk exec pacman -S mingw-w64-x86_64-gtk3`.
+Requiere: **Ruby 4.x** con Bundler y el gem `sqlite3` para el motor/CLI; la UI requiere además **GTK3** y el gem `gtk3`, ausentes en este equipo.
 
 ```powershell
 cd implementations/ruby-gtk
-bundle install
+
+bundle install --local   # o bundle install si hace falta resolver gems
 bundle exec rake test
-bundle exec ruby -Ilib bin/folder-sync-lab
+
+ruby bin/folder-sync-lab --version
+ruby bin/folder-sync-lab analyze C:\ruta\A C:\ruta\B [--json]
+ruby bin/folder-sync-lab sync C:\ruta\A C:\ruta\B
 ```
 
-El gem `gtk3` publicado va en la versión **4.4.0** (1 de noviembre de 2026), compatible con Ruby 4.0.9-1.
-
-Estado: **planificada**. La carpeta todavía no existe.
+Estado: **parcial verificado**. Motor unidireccional, CLI, SQLite, journal, bloqueo Win32 y pruebas Minitest implementados: **97 runs, 567 assertions, 0 failures, 0 errors, 0 skips** con `bundle exec rake test` (Ruby 4.0.6 x64-mingw-ucrt, `sqlite3` 2.9.6, `minitest` 6.0.6). La UI GTK3 está **bloqueada/no ejecutada**: el gem `gtk3` y el runtime GTK3 no están instalados; no se sustituyó por otra UI. Pendiente: UI GTK3, bidireccional, reconciliador automático, distribución e instalador. Plan: [docs/superpowers/plans/ruby-gtk-implementation-plan.md](docs/superpowers/plans/ruby-gtk-implementation-plan.md); detalle en [implementations/ruby-gtk/README.md](implementations/ruby-gtk/README.md).
 
 ---
 
@@ -259,7 +241,7 @@ Requiere: **RAD Studio 13.2** o superior con la edición de escritorio que inclu
 // Project > Options > Delphi Compiler > Target platform = Win64
 ```
 
-Compilación desde la línea de comandos con `msbuild` o `dcc64`:
+Compilación desde la línea de comandos con `msbuild` o `dcc64` (no ejecutada):
 
 ```powershell
 # Con Visual Studio Build Tools y el generador de RAD Studio
@@ -273,9 +255,9 @@ Pruebas con DUnitX desde el IDE, o con el runner de consola:
 implementations\delphi-vcl\bin\Win64\Release\FolderSyncLab.Tests.exe
 ```
 
-Notas: VCL y el compilador son **comerciales**; hace falta licencia. Embarcadero publica RAD Studio 13.2 / Delphi 13.2, y la descarga se pide en https://www.embarcadero.com/products/delphi. La instalación de RAD Studio no se ha verificado en este equipo: no hay compilador ni licencia disponibles.
+Notas: VCL y el compilador son **comerciales**; hace falta licencia. El 2026-12-31 no hay `dcc64`, `dcc32`, `bds` ni `msbuild` disponibles en este equipo.
 
-Estado: **planificada**. La carpeta todavía no existe.
+Estado: **planificada y bloqueada**. El plan específico está en [docs/superpowers/plans/delphi-vcl-implementation-plan.md](docs/superpowers/plans/delphi-vcl-implementation-plan.md); no hay código ni carpeta `implementations/delphi-vcl/` porque falta el toolchain y la licencia.
 
 ---
 
@@ -298,13 +280,18 @@ folder-sync-lab/
 │   └── scenarios/              Escenarios compartidos por las seis versiones
 ├── fixtures/                   Generadores de datos sintéticos
 └── implementations/
-    └── rust-tauri/             Versión funcional
-        ├── crates/sync-core/   Motor: reglas, escáner, ejecutor, persistencia
-        ├── desktop/            Aplicación Tauri (comandos Rust)
-        └── dist/               Frontend HTML/CSS/JS
+    ├── rust-tauri/             Versión funcional de escritorio (Rust + Tauri)
+    │   ├── crates/sync-core/   Motor: reglas, escáner, ejecutor, persistencia
+    │   ├── desktop/            Aplicación Tauri (comandos Rust)
+    │   └── dist/               Frontend HTML/CSS/JS
+    ├── go-wails/               Port Go: motor + CLI probados (UI Wails pendiente)
+    ├── python-pyside/          Port Python: motor + CLI + UI PySide6 (headless)
+    └── ruby-gtk/               Port Ruby: motor + CLI probados (UI GTK3 bloqueada)
 ```
 
 ## Comandos de verificación
+
+### Rust (referencia)
 
 ```powershell
 cd implementations/rust-tauri
@@ -316,20 +303,66 @@ cargo build --release --locked -p folder-sync-lab-desktop
 
 Estado verificado el 2026-12-31: **99 pruebas aprobadas** (la prueba de exclusión entre procesos lanza procesos hijos que ejecutan `child_probe`; esas ejecuciones anidadas no son pruebas adicionales), formato y Clippy sin avisos. El ejecutable de release (`implementations/rust-tauri/target/release/folder-sync-lab.exe`, 10,7 MB) se compiló desde cero tras limpiar el paquete de escritorio, arranca y abre la ventana **Folder Sync Lab**.
 
+### Go
+
+```powershell
+cd implementations/go-wails
+go vet ./...
+go test ./... -count=1
+go build -o bin/folder-sync-lab.exe ./cmd/folder-sync-lab
+```
+
+**124 pruebas** en 10 paquetes, `go vet` sin avisos y build correcto (10 949 632 bytes) el 2026-12-31. La ejecución completa quedó registrada en verde; en una sesión posterior del mismo día el equipo dejó de arrancar ejecutables Go nuevos (procesos bloqueados al inicio, 0 CPU, incluso para paquetes sin relación con los cambios), por lo que no se pudo repetir la suite en esta sesión. El binario ya compilado (`bin/folder-sync-lab.exe`) funcionó con `--version`/`--help` antes de ese incidente.
+
+### Python
+
+```powershell
+cd implementations/python-pyside
+$env:QT_QPA_PLATFORM = "offscreen"
+.\.venv\Scripts\python.exe -m pytest
+```
+
+**98 passed, 0 skipped** en `.venv` con PySide6 6.12.0 (con la instancia Rust abierta en el escritorio la corrida previa dio 97 passed, 1 skipped por el mutex global). Con el Python global sin PySide6: 95 passed, 2 skipped (UI omitida).
+
+### Ruby
+
+```powershell
+cd implementations/ruby-gtk
+bundle exec rake test
+```
+
+**97 runs, 567 assertions, 0 failures, 0 errors, 0 skips** (Ruby 4.0.6, `sqlite3` 2.9.6, `minitest` 6.0.6).
+
+### C# y Delphi
+
+Sin suite ejecutada: no hay `dotnet` ni RAD Studio/Delphi en el equipo. Sus planes están escritos y ambos ports quedan bloqueados por toolchain.
+
 ## Estado del proyecto
 
-**Listo:** planificador unidireccional, escáner de carpetas Windows con SHA-256, información de unidades, control de pausa y cancelación, ejecutor con versiones y verificación, registro durable, dashboard de escritorio.
+**Listo y verificado (2026-12-31):**
 
-**Pendiente:** sincronización bidireccional, reconciliación tras una caída a mitad de ejecución, perfiles guardados e historial en la interfaz, instaladores, y las cinco versiones restantes.
+- **Rust + Tauri:** aplicación de escritorio completa para el flujo unidireccional (análisis, dashboard, copia verificada, versiones, journal, pausa/cancelación, bloqueo).
+- **Go:** motor unidireccional, SQLite, journal, bloqueo Win32 y CLI, con 124 pruebas y binario compilado; UI Wails pendiente.
+- **Python:** motor unidireccional, SQLite, journal, bloqueo Win32, CLI y UI PySide6 mínima validada en modo headless; sin empaquetar.
+- **Ruby:** motor unidireccional, SQLite, journal, bloqueo Win32 y CLI, con 97 pruebas; UI GTK3 bloqueada.
 
-**Sin verificar:** exFAT, desconexión física durante una operación, corte de energía, equipo limpio sin Visual Studio, alta resolución y tema oscuro.
+**Pendiente:** sincronización bidireccional en todas las implementaciones, reconciliación automática tras una caída, perfiles guardados e historial persistente en interfaces, UI Wails, UI GTK3, empaquetado/instaladores (PyInstaller, NSIS, etc.), implementaciones C# y Delphi, y benchmarks comparativos.
+
+**Bloqueado por toolchain:** C# (falta .NET SDK 10), Delphi (falta RAD Studio/Delphi y licencia), UI Wails (falta `wails3`), UI GTK3 (faltan gem `gtk3` y runtime GTK3).
+
+**Sin verificar:** exFAT físico, desconexión física durante una operación, corte de energía, disco realmente lleno, rutas > MAX_PATH, equipo limpio sin Visual Studio, alta resolución y tema oscuro.
 
 ## Documentación relacionada
 
 Sitio publicado: **https://isidrolv.github.io/folder-sync-lab/**
 
 - [Diseño aprobado](docs/superpowers/specs/2026-11-16-folder-sync-design.md)
-- [Plan de implementación](docs/superpowers/plans/2026-11-16-folder-sync-implementation-plan.md)
+- [Plan maestro](docs/superpowers/plans/2026-11-16-folder-sync-implementation-plan.md)
+- [Plan C# + WPF](docs/superpowers/plans/csharp-wpf-implementation-plan.md)
+- [Plan Go + Wails](docs/superpowers/plans/go-wails-implementation-plan.md)
+- [Plan Python + PySide6](docs/superpowers/plans/python-pyside-implementation-plan.md)
+- [Plan Ruby + GTK3](docs/superpowers/plans/ruby-gtk-implementation-plan.md)
+- [Plan Delphi + VCL](docs/superpowers/plans/delphi-vcl-implementation-plan.md)
 - [Bitácora y decisiones](docs/progress.md)
 - [Herramientas detectadas](docs/toolchains.md)
 - [Matriz de compilación](docs/windows-build-matrix.md)

@@ -45,7 +45,13 @@ nav:
       - Herramientas detectadas: toolchains.md
       - Matriz de compilación: windows-build-matrix.md
   - Diseño: superpowers/specs/2026-11-16-folder-sync-design.md
-  - Plan de implementación: superpowers/plans/2026-11-16-folder-sync-implementation-plan.md
+  - Planes:
+      - Plan maestro: superpowers/plans/2026-11-16-folder-sync-implementation-plan.md
+      - C# + WPF: superpowers/plans/csharp-wpf-implementation-plan.md
+      - Go + Wails: superpowers/plans/go-wails-implementation-plan.md
+      - Python + PySide6: superpowers/plans/python-pyside-implementation-plan.md
+      - Ruby + GTK3: superpowers/plans/ruby-gtk-implementation-plan.md
+      - Delphi + VCL: superpowers/plans/delphi-vcl-implementation-plan.md
 
 markdown_extensions:
   - admonition

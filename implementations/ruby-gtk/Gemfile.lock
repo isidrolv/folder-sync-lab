@@ -1,0 +1,42 @@
+PATH
+  remote: .
+  specs:
+    folder_sync_lab (0.1.0)
+      fiddle (~> 1.1)
+      json (~> 2.18)
+      sqlite3 (~> 2.9)
+
+GEM
+  remote: https://rubygems.org/
+  specs:
+    drb (2.2.3)
+    fiddle (1.1.8)
+    json (2.21.2)
+    minitest (6.0.6)
+      drb (~> 2.0)
+      prism (~> 1.5)
+    prism (1.9.0)
+    rake (13.4.2)
+    sqlite3 (2.9.6-x64-mingw-ucrt)
+
+PLATFORMS
+  x64-mingw-ucrt
+
+DEPENDENCIES
+  folder_sync_lab!
+  minitest (~> 6.0)
+  rake (~> 13.0)
+
+CHECKSUMS
+  bundler (4.1.1) sha256=7a76aebebc2e476cbc1e11314200d7fe83c7398d6930f1d048e4d3dd2d0e93e3
+  drb (2.2.3)
+  fiddle (1.1.8)
+  folder_sync_lab (0.1.0)
+  json (2.21.2)
+  minitest (6.0.6)
+  prism (1.9.0)
+  rake (13.4.2)
+  sqlite3 (2.9.6-x64-mingw-ucrt)
+
+BUNDLED WITH
+  4.1.1
