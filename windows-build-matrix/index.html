@@ -467,10 +467,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#comandos-de-verificacion-previstos" class="md-nav__link">
+  <a href="#notas-de-evidencia" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comandos de verificación previstos
+        Notas de evidencia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comandos-reproducibles-por-implementacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comandos reproducibles por implementación
       
     </span>
   </a>
@@ -537,6 +548,58 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Planes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../superpowers/plans/2026-11-16-folder-sync-implementation-plan/" class="md-nav__link">
         
@@ -545,7 +608,7 @@
   <span class="md-ellipsis">
     
   
-    Plan de implementación
+    Plan maestro
   
 
     
@@ -554,6 +617,154 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../superpowers/plans/csharp-wpf-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C# + WPF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../superpowers/plans/go-wails-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Go + Wails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../superpowers/plans/python-pyside-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python + PySide6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../superpowers/plans/ruby-gtk-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ruby + GTK3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../superpowers/plans/delphi-vcl-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delphi + VCL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -585,10 +796,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#comandos-de-verificacion-previstos" class="md-nav__link">
+  <a href="#notas-de-evidencia" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comandos de verificación previstos
+        Notas de evidencia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comandos-reproducibles-por-implementacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comandos reproducibles por implementación
       
     </span>
   </a>
@@ -632,67 +854,91 @@
 
 
 <h1 id="matriz-de-compilacion-windows-11-x64">Matriz de compilación Windows 11 x64<a class="headerlink" href="#matriz-de-compilacion-windows-11-x64" title="Permanent link">&para;</a></h1>
-<p>Fecha de auditoría: 2026-11-16. Esta matriz distingue prerrequisitos, pruebas y aplicaciones completas.</p>
+<p>Última actualización: <strong>2026-12-31</strong>. Distingue prerrequisitos, pruebas ejecutadas, artefactos y bloqueos reales. Los escenarios físicos (exFAT, desconexión, corte de energía) siguen sin verificar en todas las implementaciones.</p>
 <table>
 <thead>
 <tr>
 <th>Versión</th>
 <th>Entorno</th>
 <th>Pruebas</th>
-<th>Build desktop / distribución</th>
-<th>Próxima acción</th>
+<th>Build / distribución</th>
+<th>Pendiente o bloqueo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Rust + Tauri</td>
-<td>Prerrequisitos detectados y enlace MSVC/SQLite comprobado; ejecutable de release generado y arrancado</td>
-<td>99 pruebas aprobadas; formato y Clippy correctos</td>
-<td>Ejecutable funcional verificado a mano (análisis + copia real). Instalador NSIS y tema oscuro no implementados</td>
-<td>Recuperación tras caída, perfiles/historial, después los otros ports</td>
+<td>Rust 1.99.1, MSVC, WebView2; completo</td>
+<td><strong>99 pruebas</strong> pasadas; <code>cargo fmt</code> y <code>cargo clippy --locked -D warnings</code> sin avisos</td>
+<td>Ejecutable release de 10,7 MB en <code>target/release/folder-sync-lab.exe</code>; arranca y abre ventana; validado a mano (análisis + copia real)</td>
+<td>Bidireccional, reconciliador de recuperación, perfiles/historial en UI, instalador NSIS y tema oscuro</td>
 </tr>
 <tr>
 <td>C# + WPF</td>
-<td>.NET no encontrado en alcance revisado</td>
+<td><strong>Bloqueado:</strong> sin <code>dotnet</code> en PATH ni SDK en <code>C:\Program Files\dotnet</code></td>
 <td>No ejecutadas</td>
-<td>Bloqueado</td>
-<td>Autorizar/proporcionar SDK .NET</td>
+<td>No compilado; sin carpeta de código</td>
+<td>Plan escrito en <code>docs/superpowers/plans/csharp-wpf-implementation-plan.md</code>; falta .NET SDK 10</td>
 </tr>
 <tr>
 <td>Go + Wails</td>
-<td>Go listo, Wails no encontrado</td>
-<td>No ejecutadas</td>
-<td>Bloqueado</td>
-<td>Dependencia Wails local o instalación autorizada</td>
+<td>Go 1.26.5 y módulos <code>x/sys v0.51.0</code> + <code>modernc.org/sqlite v1.64.0</code>; <code>wails3</code> <strong>ausente</strong></td>
+<td><strong>124 pruebas</strong> en 10 paquetes (<code>go test ./... -count=1</code>), <code>gofmt</code> y <code>go vet</code> limpios</td>
+<td>Motor + CLI compilados: <code>implementations/go-wails/bin/folder-sync-lab.exe</code> (10 949 632 bytes, ignorado por git)</td>
+<td>UI Wails/TypeScript sin implementar (<code>wails3</code> ausente), bidireccional, reconciliador, empaquetado</td>
 </tr>
 <tr>
 <td>Python + PySide6</td>
-<td>Python listo, PySide6 ausente</td>
-<td>No ejecutadas</td>
-<td>Bloqueado</td>
-<td>Validar wheel compatible en entorno virtual</td>
+<td>Python 3.15.2; PySide6 6.12.0 solo en <code>.venv</code> local (ignorado por git); pytest 9.2.0</td>
+<td><strong>98 passed, 0 skipped</strong> en <code>.venv</code> con <code>QT_QPA_PLATFORM=offscreen</code> (con la app Rust abierta: 97 passed, 1 skipped por el mutex global); 95 passed, 2 skipped con Python global sin PySide6</td>
+<td>Motor + CLI verificados con smoke real; UI PySide6 validada headless; <strong>sin ejecutable PyInstaller</strong></td>
+<td>Bidireccional, reconciliador automático, prueba manual de UI, PyInstaller/instalador</td>
 </tr>
 <tr>
 <td>Ruby + GTK3</td>
-<td>Ruby/GTK no encontrados</td>
-<td>No ejecutadas</td>
-<td>Bloqueado</td>
-<td>Proporcionar/autorizar RubyInstaller y GTK</td>
+<td>Ruby 4.0.6 x64-mingw-ucrt (scoop), Bundler 4.1.1, sqlite3 2.9.6, minitest 6.0.6; <code>gtk3</code> y GTK3 <strong>ausentes</strong></td>
+<td><strong>97 runs, 567 assertions, 0 failures, 0 errors, 0 skips</strong> (<code>bundle exec rake test</code>)</td>
+<td>Motor + CLI verificados con smoke real; UI GTK3 bloqueada/no ejecutada</td>
+<td>UI GTK3 (gem y runtime ausentes), bidireccional, reconciliador, distribución</td>
 </tr>
 <tr>
 <td>Delphi + VCL</td>
-<td>Compilador no encontrado</td>
+<td><strong>Bloqueado:</strong> sin <code>dcc64</code>, <code>dcc32</code>, <code>bds</code> ni <code>msbuild</code>; sin RAD Studio/licencia</td>
 <td>No ejecutadas</td>
-<td>Bloqueado</td>
-<td>Indicar toolchain Delphi y licencia disponible</td>
+<td>No compilado; sin carpeta de código</td>
+<td>Plan escrito en <code>docs/superpowers/plans/delphi-vcl-implementation-plan.md</code>; falta RAD Studio 13.2 Win64 y licencia</td>
 </tr>
 </tbody>
 </table>
-<h2 id="comandos-de-verificacion-previstos">Comandos de verificación previstos<a class="headerlink" href="#comandos-de-verificacion-previstos" title="Permanent link">&para;</a></h2>
-<p>Desde <code>implementations/rust-tauri</code>: <code>cargo test --workspace</code>, <code>cargo fmt --check</code>, <code>cargo clippy --workspace --all-targets -- -D warnings</code>; con frontend creado, <code>npm test -- --run</code>, <code>npm run build</code> y CLI Tauri local mediante script npm.</p>
-<p>Los comandos definitivos de los otros ports se fijan tras validar su toolchain: <code>dotnet test</code>, <code>go test ./...</code>, <code>python -m pytest</code>, <code>bundle exec rake test</code>, runner DUnitX Win64. No son evidencia de ejecución.</p>
+<h2 id="notas-de-evidencia">Notas de evidencia<a class="headerlink" href="#notas-de-evidencia" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Rust:</strong> verificado el 2026-12-31 con compilación limpia del paquete de escritorio y arranque real de la ventana.</li>
+<li><strong>Go:</strong> la suite completa y el build quedaron registrados en verde el 2026-12-31 (23:23–23:24). Minutos después, el entorno de este equipo dejó de arrancar ejecutables Go nuevos (procesos bloqueados al inicio, 1 hilo, 0 CPU, incluso para paquetes sin cambios), por lo que no se pudo repetir la suite en la sesión de cierre; el incidente es del entorno, no del código.</li>
+<li><strong>Python:</strong> UI y pruebas ejecutadas en <code>.venv</code> local. Durante la validación inicial la instancia Rust abierta en el escritorio mantenía el mutex global y <code>test_shared_lab_mutex_blocks_other_processes</code> quedó omitida (97 passed, 1 skipped); al cerrarse esa instancia se repitió la suite completa: <strong>98 passed, 0 skipped</strong>.</li>
+<li><strong>Ruby:</strong> suite completa en verde y smoke real del CLI con mutex de prueba aislado mientras la instancia Rust mantenía el mutex común; el fallo cerrado con el mutex común también se verificó.</li>
+<li><strong>C# y Delphi:</strong> solo se redactaron los planes específicos exigidos por el plan maestro; no hay código ni compilación que declarar.</li>
+</ul>
+<h2 id="comandos-reproducibles-por-implementacion">Comandos reproducibles por implementación<a class="headerlink" href="#comandos-reproducibles-por-implementacion" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c"># Rust</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd </span><span class="n">implementations</span><span class="p">/</span><span class="n">rust-tauri</span><span class="p">;</span> <span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-workspace</span> <span class="p">-</span><span class="n">-locked</span><span class="p">;</span> <span class="n">cargo</span> <span class="n">clippy</span> <span class="p">-</span><span class="n">-workspace</span> <span class="p">-</span><span class="n">-all-targets</span> <span class="p">-</span><span class="n">-locked</span> <span class="p">--</span> <span class="n">-D</span> <span class="n">warnings</span><span class="p">;</span> <span class="n">cargo</span> <span class="n">build</span> <span class="p">-</span><span class="n">-release</span> <span class="p">-</span><span class="n">-locked</span> <span class="n">-p</span> <span class="n">folder-sync-lab-desktop</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c"># Go (motor + CLI)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">cd </span><span class="n">implementations</span><span class="p">/</span><span class="n">go-wails</span><span class="p">;</span> <span class="n">go</span> <span class="n">vet</span> <span class="p">./...;</span> <span class="n">go</span> <span class="n">test</span> <span class="p">./...</span> <span class="n">-count</span><span class="p">=</span><span class="n">1</span><span class="p">;</span> <span class="n">go</span> <span class="n">build</span> <span class="n">-o</span> <span class="n">bin</span><span class="p">/</span><span class="n">folder-sync-lab</span><span class="p">.</span><span class="n">exe</span> <span class="p">./</span><span class="n">cmd</span><span class="p">/</span><span class="n">folder-sync-lab</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c"># Python</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">cd </span><span class="n">implementations</span><span class="p">/</span><span class="n">python-pyside</span><span class="p">;</span> <span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c"># Ruby (motor + CLI)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">cd </span><span class="n">implementations</span><span class="p">/</span><span class="n">ruby-gtk</span><span class="p">;</span> <span class="n">bundle</span> <span class="n">exec</span> <span class="n">rake</span> <span class="n">test</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c"># C# (previsto, no ejecutado)</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">cd </span><span class="n">implementations</span><span class="p">/</span><span class="n">csharp-wpf</span><span class="p">;</span> <span class="n">dotnet</span> <span class="n">test</span><span class="p">;</span> <span class="n">dotnet</span> <span class="n">publish</span> <span class="n">-c</span> <span class="n">Release</span> <span class="n">-r</span> <span class="n">win-x64</span> <span class="p">-</span><span class="n">-self-contained</span> <span class="n">true</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="c"># Delphi (previsto, no ejecutado)</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">msbuild</span> <span class="n">implementations</span><span class="p">\</span><span class="n">delphi-vcl</span><span class="p">\</span><span class="n">FolderSyncLab</span><span class="p">.</span><span class="n">dproj</span> <span class="p">/</span><span class="n">p</span><span class="p">:</span><span class="n">Configuration</span><span class="p">=</span><span class="n">Release</span> <span class="p">/</span><span class="n">p</span><span class="p">:</span><span class="n">Platform</span><span class="p">=</span><span class="n">Win64</span>
+</code></pre></div>
 <h2 id="limites">Límites<a class="headerlink" href="#limites" title="Permanent link">&para;</a></h2>
-<p>No se instaló software ni se alteró PATH/registro. No se ha ensayado exFAT, extracción física, equipo limpio, firma de instaladores ni build de las seis aplicaciones. Las dependencias locales del proyecto se resolverán mediante gestores normales solo al crear el componente que las necesita; no equivalen a instalar toolchains globales.</p>
+<p>No se instaló software global ni se alteró PATH/registro. Las dependencias locales de cada port quedaron en la caché del gestor correspondiente (Cargo, Go modules, <code>.venv</code> de Python ignorado por git y gems ya instaladas para Ruby). No se ha ensayado exFAT físico, extracción física, equipo limpio, firma de instaladores ni build de las seis aplicaciones de escritorio.</p>
 
 
 

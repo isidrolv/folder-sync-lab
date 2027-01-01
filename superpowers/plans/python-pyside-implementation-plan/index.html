@@ -1,0 +1,1312 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Sincronizador de carpetas para Windows construido en seis tecnologías.">
+      
+      
+      
+        <link rel="canonical" href="https://isidrolv.github.io/folder-sync-lab/superpowers/plans/python-pyside-implementation-plan/">
+      
+      
+        <link rel="prev" href="../go-wails-implementation-plan/">
+      
+      
+        <link rel="next" href="../ruby-gtk-implementation-plan/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Python + PySide6 - Folder Sync Lab</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#python-pyside6-plan-de-implementacion-del-port" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="Folder Sync Lab" class="md-header__button md-logo" aria-label="Folder Sync Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Folder Sync Lab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Python + PySide6
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Seguir el tema del sistema"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Seguir el tema del sistema" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/isidrolv/folder-sync-lab" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    isidrolv/folder-sync-lab
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Folder Sync Lab" class="md-nav__button md-logo" aria-label="Folder Sync Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Folder Sync Lab
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/isidrolv/folder-sync-lab" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    isidrolv/folder-sync-lab
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proyecto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../progress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../toolchains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herramientas detectadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../windows-build-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de compilación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specs/2026-11-16-folder-sync-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Planes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-11-16-folder-sync-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan maestro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../csharp-wpf-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C# + WPF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../go-wails-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Go + Wails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python + PySide6
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python + PySide6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dependencias-y-entorno-comprobado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencias y entorno comprobado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comandos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estructura-y-arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura y arquitectura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tareas-redgreen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tareas RED/GREEN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-focus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review Focus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#matriz-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matriz de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisiones-y-limites-registrados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisiones y límites registrados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criterio-de-salida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criterio de salida
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ruby-gtk-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ruby + GTK3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delphi-vcl-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delphi + VCL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dependencias-y-entorno-comprobado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencias y entorno comprobado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comandos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estructura-y-arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura y arquitectura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tareas-redgreen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tareas RED/GREEN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-focus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review Focus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#matriz-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matriz de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisiones-y-limites-registrados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisiones y límites registrados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criterio-de-salida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criterio de salida
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/isidrolv/folder-sync-lab/edit/main/docs/superpowers/plans/python-pyside-implementation-plan.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="python-pyside6-plan-de-implementacion-del-port">Python + PySide6 — Plan de implementación del port<a class="headerlink" href="#python-pyside6-plan-de-implementacion-del-port" title="Permanent link">&para;</a></h1>
+<p><strong>Tarea del plan maestro:</strong> 11 — Python.
+<strong>Estado:</strong> <strong>PARCIAL VERIFICADO (2026-12-31).</strong> Motor unidireccional, CLI, persistencia SQLite, journal durable, bloqueo Win32, pruebas pytest y dashboard PySide6 mínimo implementados y ejecutados con evidencia. <strong>No</strong> es paridad completa: faltan bidireccional (bloqueado explícitamente), reconciliación automática de recuperación tras caída, empaquetado PyInstaller, pruebas físicas exFAT/desconexión y prueba manual de la ventana en pantalla real. Ver matriz de aceptación y <code>implementations/python-pyside/README.md</code>.</p>
+<p><strong>Objetivo:</strong> aplicación Windows autónoma funcionalmente equivalente a la referencia Rust en el alcance unidireccional, sin invocar su motor ni compartir código, cumpliendo el diseño <code>../specs/2026-11-16-folder-sync-design.md</code>.</p>
+<p><strong>Stack:</strong> Python 3.15.2 (mínimo declarado <code>&gt;=3.11</code>), solo biblioteca estándar para motor/CLI (<code>sqlite3</code>, <code>hashlib</code>, <code>ctypes</code>, <code>shutil</code>, <code>threading</code>), PySide6 6.12.0 opcional para la UI, pytest 9.2.0 + jsonschema 4.26.0 para pruebas.</p>
+<h2 id="dependencias-y-entorno-comprobado">Dependencias y entorno comprobado<a class="headerlink" href="#dependencias-y-entorno-comprobado" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Versión / estado comprobado (2026-12-31)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>3.15.2 en <code>C:\Users\isidr\AppData\Local\Python\pythoncore-3.15-64\python.exe</code></td>
+</tr>
+<tr>
+<td>pytest</td>
+<td>9.2.0 (global y <code>.venv</code> local)</td>
+</tr>
+<tr>
+<td>jsonschema</td>
+<td>4.26.0 (global y <code>.venv</code> local)</td>
+</tr>
+<tr>
+<td>PySide6</td>
+<td>6.12.0 instalado <strong>solo</strong> en <code>implementations/python-pyside/.venv</code> (con shiboken6 6.12.0, PySide6_Essentials/Addons 6.12.0, PySide6_WebEngine/Pdf 6.12.0.140); ausente en Python global</td>
+</tr>
+<tr>
+<td>PyInstaller</td>
+<td>Ausente / no instalado; empaquetado no verificado</td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td><code>sqlite3</code> de stdlib (compilado con Python 3.15.2)</td>
+</tr>
+<tr>
+<td>Win32</td>
+<td><code>ctypes</code> contra <code>kernel32</code> (CreateFileW, GetVolumePathNameW, GetVolumeNameForVolumeMountPointW, GetVolumeInformationW, CreateMutexW, WaitForSingleObject, ReleaseMutex)</td>
+</tr>
+</tbody>
+</table>
+<p>No se instaló software global ni se cambió configuración global. <code>.venv</code> local está ignorado por <code>.gitignore</code>.</p>
+<h2 id="comandos">Comandos<a class="headerlink" href="#comandos" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd </span><span class="n">implementations</span><span class="p">/</span><span class="n">python-pyside</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">$env:PYTHONPATH</span> <span class="p">=</span> <span class="s2">"src"</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c"># Suite con Python global (tests de UI omitidos por falta de PySide6)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c"># Suite completa con UI en el .venv local</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nv">$env:QT_QPA_PLATFORM</span> <span class="p">=</span> <span class="s2">"offscreen"</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">tests</span><span class="p">/</span><span class="n">test_ui</span><span class="p">.</span><span class="n">py</span> <span class="n">-v</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="c"># CLI</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">python</span> <span class="n">-m</span> <span class="n">folder_sync</span> <span class="p">-</span><span class="n">-version</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">python</span> <span class="n">-m</span> <span class="n">folder_sync</span> <span class="p">-</span><span class="n">-help</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">python</span> <span class="n">-m</span> <span class="n">folder_sync</span> <span class="n">analyze</span> <span class="p">&lt;</span><span class="n">left</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">right</span><span class="p">&gt;</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">python</span> <span class="n">-m</span> <span class="n">folder_sync</span> <span class="n">analyze</span> <span class="p">&lt;</span><span class="n">left</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">right</span><span class="p">&gt;</span> <span class="p">-</span><span class="n">-json</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">python</span> <span class="n">-m</span> <span class="n">folder_sync</span> <span class="n">sync</span> <span class="p">&lt;</span><span class="n">left</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">right</span><span class="p">&gt;</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c"># UI PySide6 (requiere el .venv con PySide6)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">folder_sync</span><span class="p">.</span><span class="n">ui</span>
+</code></pre></div>
+<p>Resultados registrados:</p>
+<ul>
+<li><code>python -m pytest</code> (global): <strong>95 passed, 2 skipped</strong> (módulo <code>tests/test_ui.py</code> omitido por PySide6 ausente; 1 test de mutex compartido omitido porque un proceso externo <code>folder-sync-lab.exe</code> de la referencia Rust mantenía <code>Global\FolderSyncLab.Execution.v1</code> durante la corrida).</li>
+<li><code>.venv\Scripts\python.exe -m pytest</code> (con PySide6, <code>QT_QPA_PLATFORM=offscreen</code>): <strong>98 passed, 0 skipped</strong> en la corrida final, una vez cerrada la instancia Rust que ocupaba el mutex global (corrida previa con la app abierta: 97 passed, 1 skipped por el mismo test de mutex compartido).</li>
+<li>Smoke real de CLI con carpetas temporales (mutex aislado de pruebas): análisis JSON, sincronización, hashes SHA-256 iguales, solo-destino conservado, versión anterior retenida, directorio vacío y archivo de cero bytes creados, segunda ejecución sin cambios (<code>copied_bytes=0</code>). Con el nombre de mutex compartido por defecto el análisis devolvió <code>error: Another synchronization is active</code> mientras el proceso Rust externo mantenía el mutex.</li>
+</ul>
+<h2 id="estructura-y-arquitectura">Estructura y arquitectura<a class="headerlink" href="#estructura-y-arquitectura" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>implementations/python-pyside/
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>├── pyproject.toml                    metadatos, extras ui/test, scripts, pytest
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>├── README.md                         estado real, comandos, decisiones y límites
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>├── .gitignore
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>├── src/folder_sync/
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>│   ├── __init__.py, __main__.py, cli.py
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>│   ├── core/
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>│   │   ├── model.py                  Entry, Issue, Snapshot, Baseline, Operation, SyncPlan, enums
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>│   │   ├── planner.py                plan(), valid_path(), valid_temporary_for()
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>│   │   ├── errors.py                 SyncError y subclases
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>│   │   ├── control.py                RunControl (pausa/cancelación cooperativa)
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>│   │   ├── scanner.py                escaneo Windows, SHA-256 streaming, incidencias
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>│   │   ├── paths.py                  validate_pair(), reparse points, anidamiento
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>│   │   ├── volume.py                 VolumeInfo (identidad Win32 + shutil.disk_usage)
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>│   │   ├── fsmeta.py                 atributos Windows, timestamps, apertura sin reparse
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>│   │   ├── store.py                  Store, Profile, VerifiedEntry (SQLite)
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>│   │   ├── journal.py                JournalStage, JournalIntent
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>│   │   ├── stream.py                 copy_to_unpublished(), hash_regular_file()
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>│   │   ├── backup.py                 Versions (.folder-sync-lab/versions + owner.json)
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>│   │   ├── executor.py               Execution, execute(), RunSummary, ProgressEvent
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>│   │   ├── lock.py                   LabGuard, acquire_lab_lock(), mutex común
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>│   │   ├── preview.py                analyze_folders(), analyze_pair()
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>│   │   ├── appstate.py               base en %LOCALAPPDATA% e id de perfil
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>│   │   └── __init__.py
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>│   ├── windows/
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>│   │   ├── native.py                 bindings ctypes Win32
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>│   │   └── __init__.py
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>│   └── ui/
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>│       ├── __init__.py, __main__.py, main_window.py
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>└── tests/
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>    ├── conftest.py, _lock_child.py
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>    ├── test_planner.py (22 pruebas)
+<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>    ├── test_scenarios.py (5)
+<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>    ├── test_scanner.py (15)
+<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>    ├── test_store.py (12)
+<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>    ├── test_journal.py (11)
+<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>    ├── test_executor.py (20)
+<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>    ├── test_lock.py (4)
+<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>    ├── test_cli.py (8)
+<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>    └── test_ui.py (2, solo con PySide6)
+</code></pre></div>
+<p>Separación: <code>core</code> no importa Qt ni Rust; <code>windows/native.py</code> concentra las llamadas Win32 por ctypes; la UI solo presenta y traduce acciones a workers <code>QThread</code>; ninguna decisión de sobrescritura vive en la UI. El motor no usa subprocess ni invoca binarios Rust.</p>
+<p>Interfaces idiomáticas:</p>
+<ul>
+<li><code>plan(left: Snapshot, right: Snapshot, baseline: Baseline | None, mode: SyncMode) -&gt; SyncPlan</code></li>
+<li><code>parse</code> estricto en <code>Entry/Issue/Snapshot/Baseline/Operation/SyncPlan.from_dict()</code> y <code>to_dict()</code> (metadatos internos de análisis excluidos de JSON)</li>
+<li><code>validate_pair(left, right) -&gt; ValidatedPair</code>; <code>ValidatedRoot.verify_identity(expected)</code></li>
+<li><code>scan(root: ValidatedRoot, control: RunControl) -&gt; Snapshot</code></li>
+<li><code>Store.open(path)</code>, <code>save_profile</code>, <code>load_profile</code>, <code>begin_run</code>, <code>load_baseline</code>, <code>commit_verified</code>, <code>record_intent</code>, <code>advance_intent</code>, <code>abort_intent</code>, <code>pending_intents</code>, <code>finalize_intent</code></li>
+<li><code>execute(execution: Execution, emit=None) -&gt; RunSummary</code></li>
+<li><code>acquire_lab_lock(timeout=0.0, *, name=LOCK_NAME) -&gt; LabGuard</code></li>
+<li><code>analyze_folders(left, right, control=None) -&gt; Preview</code></li>
+<li><code>MainWindow(db_path=None, lock_name=None)</code> en <code>folder_sync.ui.main_window</code></li>
+</ul>
+<h2 id="tareas-redgreen">Tareas RED/GREEN<a class="headerlink" href="#tareas-redgreen" title="Permanent link">&para;</a></h2>
+<p>Nota de honestidad: en esta ejecución el motor se escribió antes que la suite completa; la primera corrida completa obtuvo 80 aprobadas y 13 fallos, todos de arnés/expectativas (stdin inválido del entorno al lanzar subprocesos, expectativas de conteo de directorios, helper que no aceptaba un <code>SyncPlan</code> directo y contención del mutex global por un proceso externo). Tras corregir el arnés y aislar el nombre de mutex en pruebas, no quedaron fallos de comportamiento. Las tareas se marcan según evidencia verificada, no como si se hubiera observado un RED de comportamiento ausente.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T11.1 Contrato, proyecto y escenarios:</strong> <code>pyproject.toml</code>, pytest configurado con <code>pythonpath = ["src"]</code>, parser estricto y pruebas que validan <code>spec/schemas/scenario-v1.schema.json</code> con jsonschema, rechazan propiedades desconocidas/timestamps fuera de rango/hashes inválidos y comparan los 3 escenarios activos; los 2 escenarios <code>two_way</code> planificados verifican bloqueo explícito con incidencia y cero operaciones.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T11.2 Modelo y planificador:</strong> <code>one_way_retains_destination_only</code>, <code>one_way_source_wins</code>, <code>same_size_time_different_hash_is_changed</code>, <code>identical_content_is_unchanged_despite_timestamp</code>, <code>new_file_counts_bytes</code>, <code>empty_directory_is_created</code>, <code>existing_directory_is_unchanged</code>, <code>file_directory_collision_is_conflict</code>, <code>unsafe_or_reserved_paths_block_plan</code>, <code>case_collision_within_snapshot_blocks_plan</code>, <code>windows_case_match_is_not_a_second_file</code>, <code>invalid_timestamp_fraction_blocks_plan</code>, <code>missing_hash_blocks_plan</code>, <code>scanner_issue_blocks_writes</code>, <code>two_way_is_explicitly_blocked</code>, padres conflictivos y <code>implicit_source/destination</code>, snapshot inconsistente, overflow de bytes y serialización con solo 4 claves por operación.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T11.3 Escáner, rutas y volumen Windows real:</strong> <code>reject_same_or_nested_root</code>, <code>sibling_prefix_is_not_nested</code>, <code>reject_junction_alias</code> (junction real con <code>mklink /J</code>), <code>volume_identity_change_blocks</code>, <code>includes_empty_unicode_hidden</code> (atributo oculto real vía Win32), <code>inaccessible_is_issue</code> (archivo abierto con <code>share_mode=0</code>), <code>hash_detects_equal_metadata_change</code>, <code>internal_name_collision_is_reported_without_writes</code>, <code>owned_internal_area_is_excluded</code>, <code>foreign_internal_marker_is_reported</code>, <code>nested_junction_is_not_followed</code>, <code>internal_name_below_root_is_user_data</code>, <code>modified_time_preserves_ntfs_fraction</code>, <code>cancelled_scan_stops_without_writes</code>, hash SHA-256 por streaming de archivo &gt; 1 MiB. Apertura con <code>CreateFileW(..., FILE_SHARE_READ, FILE_FLAG_OPEN_REPARSE_POINT)</code> vía ctypes.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T11.4 Persistencia SQLite:</strong> <code>profile_roundtrip</code>, <code>new_profile_defaults_one_way</code>, <code>schema_version_and_owner_are_recorded</code>, <code>failed_entry_never_updates_baseline</code>, <code>commit_verified_is_scoped_to_run_profile</code>, <code>schema_upgrade_preserves_profile</code>, <code>two_stores_do_not_share_mutable_database</code>, <code>transaction_failure_rolls_back_all_entries</code> (trigger SQLite inyectado + reintento posterior), <code>profile_change_invalidates_old_run_and_baseline</code>, <code>future_or_foreign_schema_is_not_adopted</code>, <code>unverified_or_unsafe_entry_is_rejected</code>, <code>verified_absence_is_saved_without_file_operations</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T11.5 Ejecutor seguro:</strong> <code>copies_new_file_and_verifies_destination</code>, <code>replace_keeps_previous_version</code>, <code>destination_only_files_are_never_deleted</code>, <code>changed_source_size_keeps_destination_untouched</code>, <code>changed_source_same_size_keeps_destination_untouched</code>, <code>destination_changes_blocks_replace</code>, <code>cancellation_keeps_already_published_files</code>, <code>pause_does_not_publish_incomplete_temporary</code> (pausa real entre bloques en hilo), <code>second_run_reports_no_changes</code>, <code>plan_with_issues_copies_nothing</code>, <code>internal_folder_without_marker_blocks_execution</code> (marker ausente y ajeno), <code>zero_byte_file_completes_without_division</code>, <code>replace_with_zero_bytes_retains_previous</code>, <code>creates_empty_directory_and_implicit_parents</code>, <code>preserves_modified_time</code>, <code>unicode_and_spaces_are_copied_and_right_only_kept</code>, <code>large_file_streams_across_blocks</code>, <code>injected_failure_mid_copy_cleans_temp_and_keeps_destination</code>, <code>injected_failure_before_publish_cleans_temp_and_aborts_intent</code>, <code>injected_failure_after_publish_keeps_pending_and_blocks_run</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T11.6 Journal, bloqueo y límites de recuperación:</strong> journal durable probado (<code>intent_survives_restart_before_any_write</code>, transiciones ordenadas y durables, un solo intento pendiente por perfil, perfil inmutable con recuperación pendiente, runs obsoletos bloqueados, finalización fallida conserva pendiente y baseline previa, intenciones inválidas/duplicadas rechazadas, <code>abort_intent</code> solo antes de publicar). Mutex Win32 con <code>CreateMutexW</code>/<code>WaitForSingleObject</code>/<code>ReleaseMutex</code>: <code>cross_process_exclusion_release_and_abandoned_state</code> con proceso hijo real, <code>waiting_acquire_times_out_and_release_is_thread_owned</code>. <strong>Recovery/reconciliador automático y limpieza de temporales tras caída: no implementados</strong> (pendiente).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T11.7 Dashboard PySide6 (mínimo, headless):</strong> <code>ui_analyze_then_sync_smoke</code> (analizar, resumen, tabla, sincronizar en hilo, historial, reanálisis sin cambios, solo-destino conservado) y <code>ui_blocks_sync_when_analysis_has_issues</code>, ejecutadas con <code>QT_QPA_PLATFORM=offscreen</code> y PySide6 6.12.0. No probado en pantalla real, escalado, teclado ni diálogos nativos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>T11.8 Bidireccional e historial persistente:</strong> no implementado en este port; <code>two_way</code> bloqueado explícitamente. La UI mantiene historial solo en memoria de la sesión; SQLite guarda perfiles/runs/baseline/journal, sin historial detallado de resultados.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T11.9 CLI y smoke de aceptación unidireccional:</strong> <code>python -m folder_sync analyze/sync/--json/--help/--version</code> probado con subprocesos reales (<code>test_cli.py</code>) y smoke manual con carpetas temporales (hashes iguales, solo-destino conservado, versión retenida, segunda ejecución sin cambios, bloqueo con carpeta interna ajena y mutex ocupado).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>T11.10 Distribución y validación física:</strong> sin PyInstaller instalado no hay empaquetado/ ejecutable de distribución verificado; sin volumen exFAT físico ni prueba de desconexión; sin prueba manual en display real.</li>
+</ul>
+<h2 id="review-focus">Review Focus<a class="headerlink" href="#review-focus" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Alias de volumen/junction:</strong> rechazado antes de escribir comprobando cada componente con <code>lstat</code> + atributo reparse, canonicalizando con <code>realpath</code> y comparando con <code>samefile</code>/normalización; prueba con junction real (<code>mklink /J</code>) y raíces anidadas.</li>
+<li><strong>Archivo que cambia entre análisis y publicación:</strong> el plan lleva hash esperado de origen y estado esperado del destino (metadatos internos no serializados); el ejecutor revalida tamaño/hash del origen durante la copia, metadatos antes/después, y presencia/hash del destino antes de retener/publicar; si algo cambió conserva el destino y reporta fallo.</li>
+<li><strong>Destino lleno al conservar una versión:</strong> <code>Versions.retain</code> copia con <code>xb</code> exclusivo, <code>fsync</code> y limpia el parcial si falla; el fallo deja el original intacto, elimina el temporal propio y aborta la intención; probado con fallos inyectados (no se llenó un disco real). No se probó un disco realmente lleno.</li>
+<li><strong>Caída después de publicar y antes de actualizar SQLite:</strong> el journal registra <code>published</code> antes de verificar/finalizar; un fallo posterior deja la intención pendiente y bloquea nuevas ejecuciones del perfil. <strong>No existe reconciliación automática</strong>, por lo que este punto queda parcialmente cubierto (detección/bloqueo sí; recuperación automática no).</li>
+<li><strong>Otra implementación con recuperación pendiente / marcador ajeno:</strong> <code>.folder-sync-lab</code> sin <code>owner.json</code> o con contenido distinto bloquea escaneo y ejecución; el mutex común impide operaciones concurrentes entre implementaciones (verificado en el nombre aislado y observado con proceso Rust externo ocupando el nombre global).</li>
+</ul>
+<h2 id="matriz-de-aceptacion">Matriz de aceptación<a class="headerlink" href="#matriz-de-aceptacion" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Requisito / caso</th>
+<th>Evidencia</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escenarios compartidos válidos contra schema; activos coinciden con <code>plan</code></td>
+<td><code>tests/test_scenarios.py</code> (5 pruebas)</td>
+<td>Verificado</td>
+</tr>
+<tr>
+<td>Unidireccional: solo A copia/crea, igual hash unchanged, distinto replace aunque B más reciente, solo B retenido, conflictos y rutas peligrosas bloquean, <code>two_way</code> bloqueado</td>
+<td><code>tests/test_planner.py</code> (22 pruebas)</td>
+<td>Verificado</td>
+</tr>
+<tr>
+<td>Escáner Windows real: streaming SHA-256, vacíos, cero bytes, Unicode/espacios, ocultos, junction/reparse no seguido, acceso denegado como incidencia, volumen</td>
+<td><code>tests/test_scanner.py</code> (15 pruebas)</td>
+<td>Verificado (solo NTFS temporal)</td>
+</tr>
+<tr>
+<td>SQLite: perfiles, baseline, migraciones 1→3, rollback con fallo inyectado, rechazo de esquema ajeno/futuro</td>
+<td><code>tests/test_store.py</code> (12) y <code>test_journal.py</code> (11)</td>
+<td>Verificado</td>
+</tr>
+<tr>
+<td>Copia segura, versiones, marcador propio, solo-destino, origen/destino cambiados, pausa/cancelación, fallos antes/después de publicar, cero bytes</td>
+<td><code>tests/test_executor.py</code> (20)</td>
+<td>Verificado con fallos inyectados; disco lleno real no probado</td>
+</tr>
+<tr>
+<td>Bloqueo entre procesos: exclusión, liberación y estado abandonado</td>
+<td><code>tests/test_lock.py</code> con nombre aislado + proceso hijo</td>
+<td>Verificado en nombre aislado; test de nombre compartido omitido por proceso externo</td>
+</tr>
+<tr>
+<td>CLI: help/version, analyze humana/JSON sin escrituras, sync real, segunda pasada, bloqueo por incidencias y mutex</td>
+<td><code>tests/test_cli.py</code> (8) + smoke manual temporal</td>
+<td>Verificado</td>
+</tr>
+<tr>
+<td>UI PySide6: análisis, resumen, tabla, sync en hilo, bloqueo por incidencias</td>
+<td><code>tests/test_ui.py</code> en <code>.venv</code>, <code>QT_QPA_PLATFORM=offscreen</code></td>
+<td>Verificado headless; display real no probado</td>
+</tr>
+<tr>
+<td>Recuperación automática tras caída / reconciliación journal-temporal-versión</td>
+<td>Journal durable y bloqueo por pendiente probados; no hay reconciliador</td>
+<td><strong>Pendiente</strong></td>
+</tr>
+<tr>
+<td>Bidireccional y conflictos</td>
+<td>Bloqueado explícitamente; sin implementar</td>
+<td><strong>Pendiente / bloqueado por alcance</strong></td>
+</tr>
+<tr>
+<td>exFAT físico y desconexión de unidad</td>
+<td>Código acepta NTFS/exFAT; sin volumen físico autorizado</td>
+<td><strong>Pendiente</strong></td>
+</tr>
+<tr>
+<td>Rutas &gt; MAX_PATH</td>
+<td>Sin prueba específica</td>
+<td><strong>Pendiente</strong></td>
+</tr>
+<tr>
+<td>Empaquetado PyInstaller / instalador</td>
+<td>Sin PyInstaller ni build ejecutado</td>
+<td><strong>Pendiente</strong></td>
+</tr>
+<tr>
+<td>Prueba manual de escritorio en pantalla real</td>
+<td>Solo offscreen automatizado</td>
+<td><strong>Pendiente</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="decisiones-y-limites-registrados">Decisiones y límites registrados<a class="headerlink" href="#decisiones-y-limites-registrados" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Esquema SQLite propio por archivo con <code>application_id = 1179864130</code> y <code>user_version = 3</code> (misma forma de tablas que la referencia: <code>profiles</code>, <code>runs</code>, <code>baseline</code>, <code>journal</code>); nunca adopta bases ajenas o de versión futura.</li>
+<li>Temporales de publicación hermanos del destino (<code>.folder-sync-lab.tmp-&lt;32hex&gt;</code>), coherentes con el requisito de temporal en el mismo directorio; el journal valida que el temporal esté en el mismo directorio relativo que el destino.</li>
+<li><code>abort_intent</code> es una adición deliberada para fallos/cancelaciones limpios antes de publicar: elimina el temporal propio y borra la intención para no bloquear el perfil; tras publicar nunca se aborta.</li>
+<li>Se conserva la fecha de modificación del origen al publicar (mejor esfuerzo con <code>os.utime</code>); no se replican ACL, propietarios, flujos NTFS, atributos especiales ni EFS.</li>
+<li><code>FOLDER_SYNC_LAB_TEST_LOCK_NAME</code> y el parámetro <code>name</code> del mutex existen solo para aislar pruebas automatizadas en una máquina donde otras implementaciones pueden estar ejecutándose; el valor por defecto en producción es siempre <code>Global\FolderSyncLab.Execution.v1</code>.</li>
+<li>No se implementó recuperación automática; un perfil con intención pendiente queda bloqueado y requiere intervención/reconciliación futura.</li>
+<li>La UI no tiene historial persistente detallado ni paginación virtualizada; no se probó con listas enormes ni en display real.</li>
+</ul>
+<h2 id="criterio-de-salida">Criterio de salida<a class="headerlink" href="#criterio-de-salida" title="Permanent link">&para;</a></h2>
+<p>Este port no se declara con paridad completa. Para cerrarlo harían falta: reconciliador de recuperación con pruebas de caída, bidireccional con base y conflictos, empaquetado PyInstaller verificado con Qt, pruebas físicas exFAT/desconexión/rutas largas y prueba manual de la UI en Windows real. El alcance unidireccional del motor, CLI, SQLite, journal, mutex y dashboard mínimo está implementado y verificado según la matriz anterior.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../go-wails-implementation-plan/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Go + Wails">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Go + Wails
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ruby-gtk-implementation-plan/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Ruby + GTK3">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Ruby + GTK3
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

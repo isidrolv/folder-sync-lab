@@ -2,26 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://isidrolv.github.io/folder-sync-lab/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://isidrolv.github.io/folder-sync-lab/progress/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://isidrolv.github.io/folder-sync-lab/toolchains/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://isidrolv.github.io/folder-sync-lab/windows-build-matrix/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://isidrolv.github.io/folder-sync-lab/superpowers/plans/2026-11-16-folder-sync-implementation-plan/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://isidrolv.github.io/folder-sync-lab/superpowers/plans/csharp-wpf-implementation-plan/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://isidrolv.github.io/folder-sync-lab/superpowers/plans/delphi-vcl-implementation-plan/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://isidrolv.github.io/folder-sync-lab/superpowers/plans/go-wails-implementation-plan/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://isidrolv.github.io/folder-sync-lab/superpowers/plans/python-pyside-implementation-plan/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://isidrolv.github.io/folder-sync-lab/superpowers/plans/ruby-gtk-implementation-plan/</loc>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://isidrolv.github.io/folder-sync-lab/superpowers/specs/2026-11-16-folder-sync-design/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
 </urlset>

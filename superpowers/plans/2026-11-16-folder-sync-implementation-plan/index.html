@@ -16,6 +16,8 @@
         <link rel="prev" href="../../specs/2026-11-16-folder-sync-design/">
       
       
+        <link rel="next" href="../csharp-wpf-implementation-plan/">
+      
       
         
       
@@ -25,7 +27,7 @@
     
     
       
-        <title>Plan de implementación - Folder Sync Lab</title>
+        <title>Plan maestro - Folder Sync Lab</title>
       
     
     
@@ -112,7 +114,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Plan de implementación
+              Plan maestro
             
           </span>
         </div>
@@ -466,6 +468,60 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Planes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
     <li class="md-nav__item md-nav__item--active">
       
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
@@ -481,7 +537,7 @@
   <span class="md-ellipsis">
     
   
-    Plan de implementación
+    Plan maestro
   
 
     
@@ -499,7 +555,7 @@
   <span class="md-ellipsis">
     
   
-    Plan de implementación
+    Plan maestro
   
 
     
@@ -703,6 +759,154 @@
     </ul>
   
 </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../csharp-wpf-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C# + WPF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../go-wails-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Go + Wails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-pyside-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python + PySide6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ruby-gtk-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ruby + GTK3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delphi-vcl-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delphi + VCL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -943,7 +1147,7 @@
 <p><strong>Architecture:</strong> Seis motores independientes sujetos a escenarios compartidos. Separar reglas puras, acceso al sistema de archivos, persistencia/recuperación y presentación. Completar y validar Rust antes de replicar su comportamiento en los otros cinco lenguajes.</p>
 <p><strong>Tech Stack:</strong> Rust/Tauri/TypeScript, C#/.NET/WPF, Go/Wails/TypeScript, Python/PySide6, Ruby/GTK3 y Object Pascal/Delphi/VCL; SQLite por implementación; SHA-256 para contenido.</p>
 <p><strong>Spec:</strong> <code>../specs/2026-11-16-folder-sync-design.md</code> (leer completo antes de ejecutar).</p>
-<p><strong>Estado:</strong> ejecución activa. Tareas 2–5 implementadas y 7 parcialmente: existe una app de escritorio Windows con análisis, dashboard y copia verificada; 99 pruebas aprobadas. Tarea 6 parcial (journal y mutex listos, falta el reconciliador), tareas 8–14 pendientes. Consultar <code>../../progress.md</code> para evidencia, limitaciones y decisiones. Las rutas de tareas posteriores siguen siendo propuestas.</p>
+<p><strong>Estado (2026-12-31):</strong> ejecución activa. Tareas 2–5 implementadas y 7 parcialmente en Rust: app de escritorio Windows con análisis, dashboard y copia verificada; 99 pruebas aprobadas. Tarea 6 parcial (journal y mutex listos, falta el reconciliador); tarea 8 (bidireccional) pendiente. Tareas 10 (Go), 11 (Python) y 12 (Ruby) parcialmente entregadas: motor unidireccional + CLI + SQLite + journal + bloqueo + pruebas (Python además UI PySide6 headless); UI Wails, UI GTK3, bidireccional y reconciliación siguen pendientes. Tareas 9 (C#) y 13 (Delphi) tienen plan escrito y están bloqueadas por toolchain ausente; tarea 14 pendiente. Consultar <code>../../progress.md</code> para evidencia, limitaciones y decisiones.</p>
 <h2 id="global-constraints">Global Constraints<a class="headerlink" href="#global-constraints" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Windows 11 x64 como objetivo inicial.</li>
@@ -1193,6 +1397,22 @@
             </div>
           </a>
         
+        
+          
+          <a href="../csharp-wpf-implementation-plan/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: C# + WPF">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                C# + WPF
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
         
       </nav>
     

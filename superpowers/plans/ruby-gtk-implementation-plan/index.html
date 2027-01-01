@@ -1,0 +1,1496 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Sincronizador de carpetas para Windows construido en seis tecnologías.">
+      
+      
+      
+        <link rel="canonical" href="https://isidrolv.github.io/folder-sync-lab/superpowers/plans/ruby-gtk-implementation-plan/">
+      
+      
+        <link rel="prev" href="../python-pyside-implementation-plan/">
+      
+      
+        <link rel="next" href="../delphi-vcl-implementation-plan/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Ruby + GTK3 - Folder Sync Lab</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#folder-sync-lab-ruby-gtk3-implementation-plan" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="Folder Sync Lab" class="md-header__button md-logo" aria-label="Folder Sync Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Folder Sync Lab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ruby + GTK3
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Seguir el tema del sistema"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Seguir el tema del sistema" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/isidrolv/folder-sync-lab" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    isidrolv/folder-sync-lab
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Folder Sync Lab" class="md-nav__button md-logo" aria-label="Folder Sync Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Folder Sync Lab
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/isidrolv/folder-sync-lab" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    isidrolv/folder-sync-lab
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proyecto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../progress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../toolchains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herramientas detectadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../windows-build-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de compilación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specs/2026-11-16-folder-sync-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Planes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-11-16-folder-sync-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan maestro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../csharp-wpf-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C# + WPF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../go-wails-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Go + Wails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-pyside-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python + PySide6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ruby + GTK3
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ruby + GTK3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#global-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Global Constraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-focus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review Focus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#entorno-validado-y-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entorno validado y comandos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tareas-redgreen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tareas RED/GREEN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tareas RED/GREEN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tarea-1-contrato-de-escenarios-modelo-y-planificador-puro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 1 — Contrato de escenarios, modelo y planificador puro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-2-control-cooperativo-de-pausa-y-cancelacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 2 — Control cooperativo de pausa y cancelación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-3-rutas-volumen-y-escaner-windows-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 3 — Rutas, volumen y escáner Windows real
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-4-persistencia-sqlite-local-y-journal-durable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 4 — Persistencia SQLite local y journal durable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-5-versiones-publicacion-segura-y-ejecutor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 5 — Versiones, publicación segura y ejecutor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-6-bloqueo-entre-procesos-win32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 6 — Bloqueo entre procesos Win32
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-7-cli-y-smoke-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 7 — CLI y smoke real
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-8-ui-gtk3-bloqueada-no-ejecutada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 8 — UI GTK3 (BLOQUEADA, no ejecutada)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-9-documentacion-y-aceptacion-del-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 9 — Documentación y aceptación del port
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#matriz-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matriz de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resultados-de-verificacion-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultados de verificación (2026-12-31)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencias-y-decisiones-de-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencias y decisiones de entorno
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delphi-vcl-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delphi + VCL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#global-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Global Constraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-focus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review Focus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#entorno-validado-y-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entorno validado y comandos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tareas-redgreen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tareas RED/GREEN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tareas RED/GREEN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tarea-1-contrato-de-escenarios-modelo-y-planificador-puro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 1 — Contrato de escenarios, modelo y planificador puro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-2-control-cooperativo-de-pausa-y-cancelacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 2 — Control cooperativo de pausa y cancelación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-3-rutas-volumen-y-escaner-windows-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 3 — Rutas, volumen y escáner Windows real
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-4-persistencia-sqlite-local-y-journal-durable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 4 — Persistencia SQLite local y journal durable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-5-versiones-publicacion-segura-y-ejecutor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 5 — Versiones, publicación segura y ejecutor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-6-bloqueo-entre-procesos-win32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 6 — Bloqueo entre procesos Win32
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-7-cli-y-smoke-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 7 — CLI y smoke real
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-8-ui-gtk3-bloqueada-no-ejecutada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 8 — UI GTK3 (BLOQUEADA, no ejecutada)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarea-9-documentacion-y-aceptacion-del-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarea 9 — Documentación y aceptación del port
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#matriz-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matriz de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resultados-de-verificacion-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultados de verificación (2026-12-31)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencias-y-decisiones-de-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencias y decisiones de entorno
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/isidrolv/folder-sync-lab/edit/main/docs/superpowers/plans/ruby-gtk-implementation-plan.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="folder-sync-lab-ruby-gtk3-implementation-plan">Folder Sync Lab — Ruby GTK3 Implementation Plan<a class="headerlink" href="#folder-sync-lab-ruby-gtk3-implementation-plan" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>For agentic workers:</strong> REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (<code>- [ ]</code>) syntax for tracking.</p>
+</blockquote>
+<p><strong>Goal:</strong> Entregar el port Ruby del motor Folder Sync Lab (planificador, escáner Windows, SQLite, ejecutor seguro, bloqueo entre procesos y CLI) con pruebas Minitest y smoke real en carpetas temporales; la UI GTK3 queda explícitamente bloqueada si el gem/runtime no están disponibles.</p>
+<p><strong>Architecture:</strong> <code>lib/folder_sync/core/</code> concentra reglas puras, control cooperativo, modelo, escenarios, SQLite/journal, versiones, ejecutor y CLI. <code>lib/folder_sync/windows/</code> aísla Fiddle/Win32 (atributos, volúmenes, rutas, escáner, publicación y mutex). <code>lib/folder_sync/ui/</code> contiene solo el punto de entrada GTK3 marcado como no ejecutado. Las pruebas viven en <code>test/</code> con Minitest y <code>Dir.mktmpdir</code>.</p>
+<p><strong>Tech Stack:</strong> Ruby 4.0.6 x64-mingw-ucrt, Bundler 4.1.1, SQLite vía gem <code>sqlite3</code> 2.9.6, Minitest 6.0.6, Rake 13.4.2, Fiddle 1.1.8 (Win32), JSON/Digest/FileUtils/SecureRandom de stdlib. GTK3/Ruby-GNOME planificado (<code>gtk3</code> 4.4.0) pero ausente en el entorno.</p>
+<p><strong>Spec:</strong> <code>../specs/2026-11-16-folder-sync-design.md</code> (leer completo antes de ejecutar).</p>
+<p><strong>Estado:</strong> motor + CLI + pruebas implementados y ejecutados en NTFS temporal; suite completa 97 runs / 567 assertions PASS (<code>bundle exec rake test</code>). UI GTK3 <strong>bloqueada/no verificada</strong> (gem <code>gtk3</code> y runtime GTK3 ausentes, no instalados); bidireccional bloqueada explícitamente; reconciliador de recuperación tras caída no implementado. El mutex común estuvo ocupado por un proceso Rust externo durante la sesión: el contrato de nombre compartido y el fallo cerrado se verificaron contra él, y la mecánica completa de exclusión entre procesos/abandono con un nombre de prueba aislado. Consultar <code>implementations/ruby-gtk/README.md</code> para detalle de decisiones y límites.</p>
+<h2 id="global-constraints">Global Constraints<a class="headerlink" href="#global-constraints" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Windows 11 x64 como objetivo inicial.</li>
+<li>Unidireccional por defecto; bidireccional habilitable (en este port queda bloqueada con incidencia explícita y cero escrituras).</li>
+<li>Sin propagación automática de eliminaciones en ninguna dirección; archivos solo-destino se conservan.</li>
+<li>Conservar versiones anteriores al reemplazar; nunca truncar el destino ni borrar primero el original.</li>
+<li>SHA-256 por streaming; no asumir igualdad por tamaño y fecha.</li>
+<li>No seguir enlaces simbólicos, junctions, puntos de reanálisis, EFS, offline o placeholders de nube.</li>
+<li>Una operación activa del laboratorio mediante el mutex común <code>Global\FolderSyncLab.Execution.v1</code> entre las seis versiones.</li>
+<li>Copia, verificación, persistencia y recuperación fuera del hilo de interfaz (el motor no depende de GTK; la UI queda pendiente).</li>
+<li>Pruebas con carpetas temporales (<code>Dir.mktmpdir</code>); nunca operar sobre datos personales.</li>
+<li>No instalar software ni cambiar configuración global sin autorización.</li>
+<li>No declarar UI ni funcionalidad terminada si solo hay código sin ejecutar; UI GTK3 no verificada.</li>
+<li>No prometer durabilidad absoluta ante fallos físicos; aplicar el modelo de fallos del diseño.</li>
+</ul>
+<h2 id="review-focus">Review Focus<a class="headerlink" href="#review-focus" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Misma ruta mediante alias de volumen o junction</strong>: rechazar antes de escribir. Evidencia: <code>test_reject_same_or_nested_root</code>, <code>test_reject_unc_and_non_local_roots</code>, <code>test_reject_junction_alias</code>, <code>test_nested_junction_is_not_followed</code>.</li>
+<li><strong>Archivo que cambia entre análisis y publicación</strong>: conservar destino y reportar incidencia. Evidencia: <code>test_changed_source_keeps_destination_untouched_on_new_file</code>, <code>test_changed_source_same_size_after_analysis_keeps_destination_untouched</code>, <code>test_destination_changed_since_analysis_blocks_replace</code>, <code>test_locked_source_fails_without_publishing_or_leaving_pending_intent</code>.</li>
+<li><strong>Destino lleno al conservar una versión</strong>: mantener original y no marcar éxito. Implementado limpiando parciales propios y sin tocar destino; no se llenó un disco real (pendiente de validación física). Rollback SQLite verificado con trigger inyectado.</li>
+<li><strong>Caída después de publicar pero antes de actualizar SQLite</strong>: reconciliar sin duplicar ni perder versiones. Journal durable deja la intención pendiente y bloquea nuevas ejecuciones; <strong>reconciliador automático pendiente</strong>; no se declara éxito ni se actualiza baseline en ese caso.</li>
+<li><strong>Otra implementación con recuperación pendiente / área interna ajena</strong>: bloquear, no apropiarse de registro privado ni de <code>.folder-sync-lab</code>. Evidencia: <code>test_internal_folder_without_marker_blocks_execution</code>, <code>test_internal_folder_with_foreign_marker_blocks_execution</code>, <code>test_profile_cannot_change_while_recovery_is_pending</code>, <code>test_internal_name_collision_is_reported_without_writes</code>, mutex común compartido.</li>
+</ul>
+<h2 id="entorno-validado-y-comandos">Entorno validado y comandos<a class="headerlink" href="#entorno-validado-y-comandos" title="Permanent link">&para;</a></h2>
+<p>Comprobaciones del 2026-12-31 en este equipo (sin instalar nada global):</p>
+<ul>
+<li><code>ruby --version</code> → <code>ruby 4.0.6 (2026-07-14 revision 03b6d3f889) +PRISM [x64-mingw-ucrt]</code>.</li>
+<li><code>gem list --local</code> → <code>sqlite3 2.9.6 x64-mingw-ucrt</code>, <code>minitest 6.0.6</code>, <code>rake 13.4.2</code>, <code>fiddle 1.1.8</code>, <code>json 2.21.2 (default 2.18.0)</code>, <code>bundler 4.1.1</code>; <strong>sin <code>gtk3</code></strong>.</li>
+<li><code>bundle install --local</code> → <code>Bundle complete! 3 Gemfile dependencies, 6 gems now installed</code> (solo gems locales; generó <code>Gemfile.lock</code>; sin descargas de red).</li>
+<li>Volumen temporal de prueba: NTFS (<code>GetVolumeInformationW</code>), espacio leído con <code>GetDiskFreeSpaceExW</code>.</li>
+</ul>
+<p>Comandos desde <code>implementations/ruby-gtk</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">bundle</span> <span class="n">exec</span> <span class="n">rake</span> <span class="n">test</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">ruby</span> <span class="n">-Ilib</span> <span class="n">-Itest</span> <span class="n">test</span><span class="p">/</span><span class="n">planner_test</span><span class="p">.</span><span class="n">rb</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">ruby</span> <span class="n">-Ilib</span> <span class="n">-Itest</span> <span class="n">test</span><span class="p">/</span><span class="n">scenarios_test</span><span class="p">.</span><span class="n">rb</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">ruby</span> <span class="n">-Ilib</span> <span class="n">-Itest</span> <span class="n">test</span><span class="p">/</span><span class="n">control_test</span><span class="p">.</span><span class="n">rb</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">ruby</span> <span class="n">-Ilib</span> <span class="n">-Itest</span> <span class="n">test</span><span class="p">/</span><span class="n">scanner_test</span><span class="p">.</span><span class="n">rb</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">ruby</span> <span class="n">-Ilib</span> <span class="n">-Itest</span> <span class="n">test</span><span class="p">/</span><span class="n">store_test</span><span class="p">.</span><span class="n">rb</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">ruby</span> <span class="n">-Ilib</span> <span class="n">-Itest</span> <span class="n">test</span><span class="p">/</span><span class="n">journal_test</span><span class="p">.</span><span class="n">rb</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">ruby</span> <span class="n">-Ilib</span> <span class="n">-Itest</span> <span class="n">test</span><span class="p">/</span><span class="n">executor_test</span><span class="p">.</span><span class="n">rb</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">ruby</span> <span class="n">-Ilib</span> <span class="n">-Itest</span> <span class="n">test</span><span class="p">/</span><span class="n">lock_test</span><span class="p">.</span><span class="n">rb</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">ruby</span> <span class="n">-Ilib</span> <span class="n">-Itest</span> <span class="n">test</span><span class="p">/</span><span class="n">cli_test</span><span class="p">.</span><span class="n">rb</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">ruby</span> <span class="n">bin</span><span class="p">/</span><span class="n">folder-sync-lab</span> <span class="p">-</span><span class="n">-help</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">ruby</span> <span class="n">bin</span><span class="p">/</span><span class="n">folder-sync-lab</span> <span class="p">-</span><span class="n">-version</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">ruby</span> <span class="n">bin</span><span class="p">/</span><span class="n">folder-sync-lab</span> <span class="n">analyze</span> <span class="p">&lt;</span><span class="n">left</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">right</span><span class="p">&gt;</span> <span class="p">-</span><span class="n">-json</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">ruby</span> <span class="n">bin</span><span class="p">/</span><span class="n">folder-sync-lab</span> <span class="n">sync</span> <span class="p">&lt;</span><span class="n">left</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">right</span><span class="p">&gt;</span> <span class="p">-</span><span class="n">-db</span> <span class="p">&lt;</span><span class="n">temp</span><span class="p">&gt;\</span><span class="n">state</span><span class="p">.</span><span class="n">db</span> <span class="p">-</span><span class="n">-json</span>
+</code></pre></div>
+<h2 id="tareas-redgreen">Tareas RED/GREEN<a class="headerlink" href="#tareas-redgreen" title="Permanent link">&para;</a></h2>
+<h3 id="tarea-1-contrato-de-escenarios-modelo-y-planificador-puro">Tarea 1 — Contrato de escenarios, modelo y planificador puro<a class="headerlink" href="#tarea-1-contrato-de-escenarios-modelo-y-planificador-puro" title="Permanent link">&para;</a></h3>
+<p><strong>Files:</strong> <code>lib/folder_sync/core/{model,planner,scenario}.rb</code>, <code>test/{planner,scenarios}_test.rb</code>, <code>test/support/schema_validator.rb</code>.</p>
+<p><strong>Interfaces:</strong> <code>Planner.plan(left, right, baseline: nil, mode: :one_way) -&gt; SyncPlan</code>; <code>Scenario.load_file(path) -&gt; Suite</code>; <code>SyncPlan#to_h</code>/<code>from_h</code> con claves del schema <code>scenario-v1</code>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Validar <code>spec/scenarios/unidirectional.json</code> y <code>bidirectional.json</code> contra <code>spec/schemas/scenario-v1.schema.json</code> con un validador local del subconjunto JSON Schema usado (sin gems nuevas) y casos negativos de timestamp/nanos/propiedad desconocida/hash mayúscula.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> RED/GREEN: 21 casos de planificador (solo A, solo B retenido, igual hash, distinto hash con B más reciente, directorios, conflictos archivo/directorio, padres implícitos, rutas peligrosas/reservadas, duplicados case-insensitive, hash inválido, nanos inválidos, issues bloquean escrituras, TwoWay bloqueado, overflow u64). Evidencia: <code>test/planner_test.rb</code> 21 runs / 156 assertions PASS; <code>test/scenarios_test.rb</code> 5 runs / 28 assertions PASS. (No se capturó un RED separado del planificador; tests y código se añadieron en la misma iteración.)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> GREEN: los 3 escenarios activos unidireccionales coinciden exactamente; los 2 <code>planned</code> bidireccionales se validan de formato y el planificador TwoWay devuelve incidencia y operaciones vacías.</li>
+</ul>
+<h3 id="tarea-2-control-cooperativo-de-pausa-y-cancelacion">Tarea 2 — Control cooperativo de pausa y cancelación<a class="headerlink" href="#tarea-2-control-cooperativo-de-pausa-y-cancelacion" title="Permanent link">&para;</a></h3>
+<p><strong>Files:</strong> <code>lib/folder_sync/core/control.rb</code>, <code>test/control_test.rb</code>.</p>
+<p><strong>Interfaces:</strong> <code>RunControl#pause</code>, <code>#resume</code>, <code>#cancel</code>, <code>#checkpoint</code> (bloquea en pausa hasta reanudar/cancelar; cancelación pegajosa; <code>Cancelled</code>).</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> RED/GREEN: 4 tests con hilos (pausa bloquea, cancelar despierta pausa, cancelar es pegajoso, checkpoint por defecto). Evidencia: 4 runs / 8 assertions PASS.</li>
+</ul>
+<h3 id="tarea-3-rutas-volumen-y-escaner-windows-real">Tarea 3 — Rutas, volumen y escáner Windows real<a class="headerlink" href="#tarea-3-rutas-volumen-y-escaner-windows-real" title="Permanent link">&para;</a></h3>
+<p><strong>Files:</strong> <code>lib/folder_sync/windows/{native,volume,paths,scanner}.rb</code>, <code>test/scanner_test.rb</code>, <code>test/support/win32_helpers.rb</code>.</p>
+<p><strong>Interfaces:</strong> <code>Paths.validate_pair(left, right) -&gt; ValidatedPair</code>; <code>ValidatedRoot#verify_identity</code>; <code>Volume.for_path(path)</code> / <code>Volume.info(root)</code>; <code>Scanner.scan(validated_root, control) -&gt; Snapshot</code>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> RED observado: 12 tests de escáner fallaron/erraron contra stubs (<code>NotImplementedError</code>, <code>root validation is not implemented</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Implementar Fiddle Win32: <code>GetFileAttributesW</code>/<code>SetFileAttributesW</code>, <code>GetVolumePathNameW</code>, <code>GetDriveTypeW</code>, <code>GetVolumeNameForVolumeMountPointW</code>, <code>GetVolumeInformationW</code>, <code>GetDiskFreeSpaceExW</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> GREEN: 14 runs / 69 assertions PASS con carpetas temporales: raíces iguales/anidadas/UNC, alias con junction (<code>mklink /J</code>), identidad de volumen, Unicode/espacios/ocultos/directorios vacíos, archivo bloqueado con <code>CreateFileW</code> share 0 como incidencia, cambio con mismo tamaño/fecha detectado por SHA-256, fracción de tiempo NTFS preservada, <code>.folder-sync-lab</code> raíz sin marcador reportado, <code>.folder-sync-lab</code> anidado como dato de usuario, área propia omitida, junction anidado no seguido, cancelación sin escrituras.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> exFAT físico y desconexión real: pendientes de validación específica (el código acepta NTFS/exFAT; solo se probó NTFS temporal).</li>
+</ul>
+<h3 id="tarea-4-persistencia-sqlite-local-y-journal-durable">Tarea 4 — Persistencia SQLite local y journal durable<a class="headerlink" href="#tarea-4-persistencia-sqlite-local-y-journal-durable" title="Permanent link">&para;</a></h3>
+<p><strong>Files:</strong> <code>lib/folder_sync/core/store.rb</code>, <code>test/{store,journal}_test.rb</code>.</p>
+<p><strong>Interfaces:</strong> <code>Store.open(path)</code>, <code>save_profile</code>, <code>load_profile</code>, <code>begin_run</code>, <code>load_baseline</code>, <code>commit_verified</code>, <code>record_intent</code>, <code>advance_intent</code>, <code>pending_intents</code>, <code>finalize_intent</code>, <code>discard_intent</code>; schema v3 con <code>application_id = 1179864130</code>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> RED observado: 12 tests de store y 11 de journal fallaron contra el stub (<code>SQLite store is not implemented</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Implementar migraciones transaccionales v1/v2→v3, WAL + <code>synchronous FULL</code>, <code>foreign_keys ON</code>, transacciones <code>IMMEDIATE</code>, validación de perfiles/rutas/hashes, invalidación de runs/baseline al cambiar perfil, bloqueo por journal pendiente.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> GREEN: store 13 runs / 39 assertions PASS (roundtrip, default one-way, perfil inválido, baseline solo verificado, upgrade v1, bases separadas, rollback con trigger inyectado, cambio de perfil invalida runs/base, schema ajeno/futuro rechazado, entradas inseguras rechazadas, ausencia verificada, runs duplicados). Journal 11 runs / 49 assertions PASS (migración v2, persistencia tras reinicio, transiciones ordenadas, perfil bloqueado con recuperación pendiente, una intención pendiente, runs obsoletos/pendientes no actualizan base, finalización fallida conserva registro/base previa, intenciones inválidas/duplicadas rechazadas, descarte seguro solo antes de publicar).</li>
+</ul>
+<h3 id="tarea-5-versiones-publicacion-segura-y-ejecutor">Tarea 5 — Versiones, publicación segura y ejecutor<a class="headerlink" href="#tarea-5-versiones-publicacion-segura-y-ejecutor" title="Permanent link">&para;</a></h3>
+<p><strong>Files:</strong> <code>lib/folder_sync/core/{versions,executor}.rb</code>, <code>lib/folder_sync/windows/publish.rb</code>, <code>test/executor_test.rb</code>.</p>
+<p><strong>Interfaces:</strong> <code>Execution</code> (plan, store, run_id, profile_id, left, right, control, snapshots opcionales); <code>Executor.execute(execution) { |ProgressEvent| } -&gt; RunSummary</code>; <code>Versions.open</code>, <code>retain</code>, <code>used_bytes</code>; <code>Publish.publish(temp, dest, replace:)</code>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> RED observado: 17 tests de ejecutor fallaron contra el stub (<code>executor is not implemented</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Implementar temporal exclusivo hermano <code>.fsl-tmp-&lt;pid&gt;-&lt;16 hex&gt;</code>, copia por bloques 1 MiB, SHA-256 antes/durante/después, revalidación de origen y destino contra snapshots/estado, <code>MoveFileExW</code> con <code>WRITE_THROUGH</code> (solo <code>replace</code> con <code>REPLACE_EXISTING</code>), retención de versión previa, marcador <code>owner.json</code>, pausa/cancelación, mtime best-effort, journal y baseline transaccionales.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> GREEN: 20 runs / 141 assertions PASS (copia nueva verificada, directorios Unicode/espacios, reemplazo conserva versión anterior, solo-destino preservado, origen cambiado en copia nueva y en reemplazo mismo tamaño, destino cambiado/aparecido tras análisis, destino-only conservado, cancelación conserva publicados, cancelación entre bloques descarta temporal y no toca destino, pausa no publica hasta reanudar, plan con issues no copia, carpeta interna sin marcador/ajena bloquea, segunda ejecución sin cambios, cero bytes sin división, archivo &gt; buffer verificado, origen bloqueado no publica ni deja intención pendiente, mtime preservado, ruta de operación insegura rechazada).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Disco lleno real, fallo de energía, desconexión física y reconciliador de caída: pendientes; journal deja pendiente y bloquea, sin recuperación automática.</li>
+</ul>
+<h3 id="tarea-6-bloqueo-entre-procesos-win32">Tarea 6 — Bloqueo entre procesos Win32<a class="headerlink" href="#tarea-6-bloqueo-entre-procesos-win32" title="Permanent link">&para;</a></h3>
+<p><strong>Files:</strong> <code>lib/folder_sync/windows/lock.rb</code>, <code>test/lock_test.rb</code>, <code>test/support/lock_child.rb</code>.</p>
+<p><strong>Interfaces:</strong> <code>Lock.acquire(timeout_ms = 0) -&gt; Guard</code>; <code>Guard#was_abandoned?</code>, <code>#release</code>, <code>#released?</code>; <code>Lock.with_lock(timeout_ms) { |guard| }</code>; nombre <code>Global\FolderSyncLab.Execution.v1</code>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> RED observado: 3 tests fallaron contra el stub (<code>lab lock is not implemented</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Implementar Fiddle <code>CreateMutexW</code>/<code>WaitForSingleObject</code>/<code>ReleaseMutex</code>/<code>CloseHandle</code>, guardia ligada al hilo, adquisición recursiva bloqueada, timeout → <code>Changed("Another synchronization is active")</code>, <code>WAIT_ABANDONED</code> expuesto.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> GREEN: <code>test/lock_test.rb</code> 4 runs / 18 assertions PASS. El test del nombre compartido comprueba <code>Global\FolderSyncLab.Execution.v1</code> y, si el mutex está libre, adquiere/libera; si otro proceso lo posee, exige <code>Changed("Another synchronization is active")</code>. La mecánica completa entre procesos (hijo bloqueado, hijo adquiere al liberar, abandono con <code>WAIT_ABANDONED</code>, guardia ligada al hilo) se ejecutó con un nombre de prueba aislado porque durante toda la sesión un <code>folder-sync-lab.exe</code> Rust externo (PID 21732, lanzado desde explorer, lectura activa de ~35 GB) mantuvo el mutex común. Cuando el proceso externo libere el mutex, el mismo test usa automáticamente el nombre compartido real.</li>
+</ul>
+<h3 id="tarea-7-cli-y-smoke-real">Tarea 7 — CLI y smoke real<a class="headerlink" href="#tarea-7-cli-y-smoke-real" title="Permanent link">&para;</a></h3>
+<p><strong>Files:</strong> <code>bin/folder-sync-lab</code>, <code>lib/folder_sync/core/cli.rb</code>, <code>test/cli_test.rb</code>.</p>
+<p><strong>Interfaces:</strong> <code>folder-sync-lab analyze &lt;left&gt; &lt;right&gt; [--json]</code>; <code>folder-sync-lab sync &lt;left&gt; &lt;right&gt; [--db PATH] [--json]</code>; <code>--help</code>; <code>--version</code>; lock común; cancelación con Ctrl+C.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <code>--help</code> y <code>--version</code> verificados con el binario real: <code>test/cli_test.rb</code> 5 runs / 59 assertions PASS (<code>folder-sync-lab 0.1.0 (Ruby 4.0.6)</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <code>test_real_bin_fails_closed_while_shared_mutex_is_held</code>: el binario real <code>ruby bin/folder-sync-lab analyze ...</code> devolvió exit 1 y <code>error: Another synchronization is active</code> mientras el mutex común estaba ocupado (verificado contra el proceso Rust externo y también con guardia propia cuando el mutex está libre).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Smoke con carpetas temporales: <code>analyze --json</code> (sin crear <code>.folder-sync-lab</code>), <code>sync --db &lt;temp&gt;</code>, hashes SHA-256 iguales en origen/destino, <code>solo-destino.txt</code> conservado, marcador <code>owner.json</code>, segunda ejecución <code>transfer_bytes=0</code> y todo <code>unchanged</code>. En la sesión se ejecutó con el mismo código CLI en un subproceso usando un nombre de mutex de prueba aislado (<code>test/support/cli_runner.rb</code>) porque el proceso Rust externo retenía el mutex común; el binario real sin aislamiento queda pendiente de repetir cuando el mutex esté libre (mismo comando <code>ruby bin/folder-sync-lab ...</code>).</li>
+</ul>
+<h3 id="tarea-8-ui-gtk3-bloqueada-no-ejecutada">Tarea 8 — UI GTK3 (BLOQUEADA, no ejecutada)<a class="headerlink" href="#tarea-8-ui-gtk3-bloqueada-no-ejecutada" title="Permanent link">&para;</a></h3>
+<p><strong>Files:</strong> <code>lib/folder_sync/ui/gtk_app.rb</code>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Verificar toolchain GTK3: <strong>ausente</strong> (<code>gem list</code> sin <code>gtk3</code>; runtime GTK3 no disponible). No se instaló MSYS2/GTK ni se cambió configuración global.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> No se sustituyó por otra UI. El archivo solo declara <code>GtkApp.available?</code>/<code>GtkApp.run</code> y lanza <code>GtkUnavailable</code>; no es interfaz funcional y no se incluye como prueba pasada.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dashboard, selector de carpetas, progreso, perfiles/historial y distribución GTK: pendientes de autorización/instalación de GTK3 y verificación real.</li>
+</ul>
+<h3 id="tarea-9-documentacion-y-aceptacion-del-port">Tarea 9 — Documentación y aceptación del port<a class="headerlink" href="#tarea-9-documentacion-y-aceptacion-del-port" title="Permanent link">&para;</a></h3>
+<p><strong>Files:</strong> <code>implementations/ruby-gtk/README.md</code>, este plan.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Documentar estado real, comandos, decisiones, dependencias/versiones y límites honestos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Registrar que no se descargaron dependencias (<code>bundle install --local</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> No hacer commits ni push; no tocar Rust, README raíz, <code>docs/progress.md</code>, <code>docs/windows-build-matrix.md</code> ni <code>mkdocs.yml</code>.</li>
+</ul>
+<h2 id="matriz-de-aceptacion">Matriz de aceptación<a class="headerlink" href="#matriz-de-aceptacion" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Estado</th>
+<th>Evidencia / límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escenarios compartidos válidos contra schema y activos coinciden</td>
+<td>Verificado</td>
+<td><code>test/scenarios_test.rb</code></td>
+</tr>
+<tr>
+<td>Planificador unidireccional (≥15 casos)</td>
+<td>Verificado</td>
+<td><code>test/planner_test.rb</code> (21 casos)</td>
+</tr>
+<tr>
+<td>TwoWay bloqueado explícitamente</td>
+<td>Verificado</td>
+<td><code>test/planner_test.rb</code>, <code>test/scenarios_test.rb</code></td>
+</tr>
+<tr>
+<td>Escáner NTFS temporal (SHA-256, Unicode, ocultos, junctions, bloqueos, volumen)</td>
+<td>Verificado</td>
+<td><code>test/scanner_test.rb</code></td>
+</tr>
+<tr>
+<td>Raíces iguales/anidadas/alias junction/UNC rechazadas</td>
+<td>Verificado</td>
+<td><code>test/scanner_test.rb</code></td>
+</tr>
+<tr>
+<td>SQLite schema v3, migraciones, roundtrip, rollback inyectado</td>
+<td>Verificado</td>
+<td><code>test/store_test.rb</code></td>
+</tr>
+<tr>
+<td>Journal durable y bloqueo por recuperación pendiente</td>
+<td>Verificado</td>
+<td><code>test/journal_test.rb</code></td>
+</tr>
+<tr>
+<td>Ejecutor: copia segura, versión previa, solo-destino, cero bytes, pausa/cancelación, issues, carpeta ajena</td>
+<td>Verificado</td>
+<td><code>test/executor_test.rb</code></td>
+</tr>
+<tr>
+<td>Origen/destino revalidados y sin tocar destino ante cambio</td>
+<td>Verificado</td>
+<td><code>test/executor_test.rb</code></td>
+</tr>
+<tr>
+<td>Bloqueo mutex común entre procesos</td>
+<td>Verificado (mecánica y fail-closed real); nombre compartido ocupado por Rust externo</td>
+<td><code>test/lock_test.rb</code> 4/18 PASS; adquisición real → <code>Changed</code>; mecánica completa con nombre aislado</td>
+</tr>
+<tr>
+<td>CLI analyze/sync smoke con hashes iguales y solo-destino conservado</td>
+<td>Verificado con runner aislado; binario real fail-closed verificado; smoke del binario real pendiente de mutex libre</td>
+<td><code>test/cli_test.rb</code> 5/59 PASS y smoke manual</td>
+</tr>
+<tr>
+<td>UI GTK3 funcional</td>
+<td><strong>Bloqueado / no verificado</strong></td>
+<td><code>gtk3</code> y GTK3 ausentes; sin sustitución</td>
+</tr>
+<tr>
+<td>Bidireccional</td>
+<td><strong>Bloqueado</strong></td>
+<td>Incidencia explícita; escenarios <code>planned</code> solo formato</td>
+</tr>
+<tr>
+<td>Recuperación automática tras caída</td>
+<td><strong>Pendiente</strong></td>
+<td>Journal bloquea; sin reconciliador</td>
+</tr>
+<tr>
+<td>exFAT físico, desconexión física, disco lleno real</td>
+<td><strong>Pendiente</strong></td>
+<td>No disponibles / no simulados</td>
+</tr>
+<tr>
+<td>Instalador / build de escritorio</td>
+<td><strong>Pendiente</strong></td>
+<td>Sin empaquetado GTK</td>
+</tr>
+</tbody>
+</table>
+<h2 id="resultados-de-verificacion-2026-12-31">Resultados de verificación (2026-12-31)<a class="headerlink" href="#resultados-de-verificacion-2026-12-31" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>bundle install --local</code> → <code>Bundle complete! 3 Gemfile dependencies, 8 gems now installed</code> (fiddle 1.1.8 y json 2.21.2 declarados en gemspec; sin red).</li>
+<li><code>bundle check</code> → <code>The Gemfile's dependencies are satisfied</code>.</li>
+<li><code>bundle exec rake test</code> → <code>97 runs, 567 assertions, 0 failures, 0 errors, 0 skips</code>.</li>
+<li><code>ruby -Ilib -Itest -e 'Dir["test/*_test.rb"].sort.each { |f| require File.expand_path(f) }'</code> → <code>97 runs, 567 assertions, 0 failures, 0 errors, 0 skips</code>.</li>
+<li>Desglose: planner 21/156, scenarios 5/28, control 4/8, scanner 14/69, store 13/39, journal 11/49, executor 20/141, lock 4/18, cli 5/59.</li>
+<li>Smoke manual (runner CLI aislado por mutex externo): <code>analyze --json</code> → <code>copy_new</code> para <code>notas.txt</code> y <code>sub carpeta/ñandú.txt</code>, <code>create_directory</code> para <code>sub carpeta</code>, <code>unchanged</code> para <code>same.txt</code> y <code>solo-destino.txt</code>, <code>transfer_bytes=7</code>, sin <code>.folder-sync-lab</code>; <code>sync</code> → <code>completed=3 failed=0 skipped=2 copied_bytes=7 cancelled=false</code>; hashes iguales (<code>notas.txt</code> <code>b221d9db…</code>, <code>ñandú.txt</code> <code>ba7816bf…</code>, <code>same.txt</code> <code>af5d4bb6…</code>), <code>solo-destino.txt</code> conservado, <code>owner.json="folder-sync-lab"</code>; segundo <code>analyze</code> → <code>transfer_bytes=0</code>, todo <code>unchanged</code>.</li>
+<li>Binario real: <code>ruby bin/folder-sync-lab analyze ... --json</code> → exit 1, <code>error: Another synchronization is active</code> (mutex común retenido por <code>folder-sync-lab.exe</code> Rust PID 21732).</li>
+<li>UI GTK3: no ejecutada; <code>GtkApp.run</code> lanza <code>GtkUnavailable</code>; sin pruebas de UI.</li>
+</ul>
+<h2 id="dependencias-y-decisiones-de-entorno">Dependencias y decisiones de entorno<a class="headerlink" href="#dependencias-y-decisiones-de-entorno" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Sin descargas: todas las gems usadas ya estaban instaladas; <code>bundle install --local</code> generó <code>Gemfile.lock</code> local.</li>
+<li>No se instaló GTK3/MSYS2 ni se modificó PATH/registro; UI bloqueada.</li>
+<li>SQLite con <code>sqlite3</code> 2.9.6 preinstalado (extensión nativa x64-mingw-ucrt), <code>application_id</code> 1179864130 y schema v3 privados del port.</li>
+<li>Fiddle directo contra <code>kernel32.dll</code> para atributos, volúmenes, publicación y mutex; sin comandos shell en el motor (solo los tests crean junctions con <code>cmd.exe /D /C mklink /J</code> usando ruta absoluta a <code>System32\cmd.exe</code>).</li>
+<li>Rutas JSON con <code>/</code>; adaptación a <code>\</code> solo en la capa Win32/Fiddle.</li>
+<li>Temporal del ejecutor hermano del destino (<code>.fsl-tmp-&lt;pid&gt;-&lt;16hex&gt;</code>) en lugar de dentro de <code>.folder-sync-lab</code>: cumple "temporal único junto al destino" y el journal privado valida ese patrón.</li>
+<li>El journal descarta una intención solo si la operación falló antes de publicar, el temporal propio se eliminó y la etapa es <code>intent</code>/<code>temporary_verified</code>; una caída no ejecuta esa limpieza y deja la intención pendiente bloqueando.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../python-pyside-implementation-plan/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Python + PySide6">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Python + PySide6
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../delphi-vcl-implementation-plan/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Delphi + VCL">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Delphi + VCL
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

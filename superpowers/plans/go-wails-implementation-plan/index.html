@@ -1,0 +1,1234 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Sincronizador de carpetas para Windows construido en seis tecnologías.">
+      
+      
+      
+        <link rel="canonical" href="https://isidrolv.github.io/folder-sync-lab/superpowers/plans/go-wails-implementation-plan/">
+      
+      
+        <link rel="prev" href="../csharp-wpf-implementation-plan/">
+      
+      
+        <link rel="next" href="../python-pyside-implementation-plan/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Go + Wails - Folder Sync Lab</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#go-wails-plan-de-implementacion-del-port" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="Folder Sync Lab" class="md-header__button md-logo" aria-label="Folder Sync Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Folder Sync Lab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Go + Wails
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Seguir el tema del sistema"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Seguir el tema del sistema" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/isidrolv/folder-sync-lab" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    isidrolv/folder-sync-lab
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Folder Sync Lab" class="md-nav__button md-logo" aria-label="Folder Sync Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Folder Sync Lab
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/isidrolv/folder-sync-lab" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    isidrolv/folder-sync-lab
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proyecto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../progress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../toolchains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herramientas detectadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../windows-build-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de compilación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specs/2026-11-16-folder-sync-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Planes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-11-16-folder-sync-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan maestro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../csharp-wpf-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C# + WPF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Go + Wails
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Go + Wails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos-y-verificacion-previa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos y verificación previa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estructura-y-arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura y arquitectura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tareas-redgreen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tareas RED/GREEN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-focus-riesgos-del-plan-maestro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review Focus (riesgos del plan maestro)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#matriz-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matriz de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#riesgos-y-criterio-de-salida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riesgos y criterio de salida
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-pyside-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python + PySide6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ruby-gtk-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ruby + GTK3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delphi-vcl-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delphi + VCL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos-y-verificacion-previa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos y verificación previa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estructura-y-arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura y arquitectura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tareas-redgreen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tareas RED/GREEN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-focus-riesgos-del-plan-maestro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review Focus (riesgos del plan maestro)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#matriz-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matriz de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#riesgos-y-criterio-de-salida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riesgos y criterio de salida
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/isidrolv/folder-sync-lab/edit/main/docs/superpowers/plans/go-wails-implementation-plan.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="go-wails-plan-de-implementacion-del-port">Go + Wails — Plan de implementación del port<a class="headerlink" href="#go-wails-plan-de-implementacion-del-port" title="Permanent link">&para;</a></h1>
+<p><strong>Tarea del plan maestro:</strong> 10 — Go.
+<strong>Estado a 2026-12-31:</strong> <strong>parcial verificado — motor + CLI unidireccional implementados, compilados y probados; UI Wails, bidireccional y reconciliación automática NO implementados.</strong> El binario <code>implementations/go-wails/bin/folder-sync-lab.exe</code> compila y la suite <code>go test ./...</code> pasa. <code>wails3</code> no está instalado en este equipo; no se instaló ni se generó frontend. No se declara terminada la aplicación de escritorio.</p>
+<p><strong>Objetivo:</strong> port autónomo en Go del diseño <code>../specs/2026-11-16-folder-sync-design.md</code>, consumiendo los escenarios JSON compartidos y sin invocar el motor Rust. Esta entrega cubre el motor seguro unidireccional A → B, persistencia SQLite local, bloqueo entre procesos y CLI; la capa Wails/TypeScript queda bloqueada por toolchain y fuera de lo verificado.</p>
+<p><strong>Stack y versiones elegidas:</strong> Go 1.26 (<code>go.mod</code> con <code>go 1.26.0</code>; toolchain comprobada <code>go1.26.5 windows/amd64</code>), <code>golang.org/x/sys v0.51.0</code> para Win32, <code>modernc.org/sqlite v1.64.0</code> (SQLite real en Go puro, sin CGO), CLI estándar en <code>cmd/folder-sync-lab</code>. Frontend previsto para una fase posterior: Wails v3.1.0 + TypeScript + React + Vite (aún no creado).</p>
+<h2 id="requisitos-y-verificacion-previa">Requisitos y verificación previa<a class="headerlink" href="#requisitos-y-verificacion-previa" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Comprobado el 2026-12-31</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Go 1.26</td>
+<td>Disponible: <code>go version go1.26.5 windows/amd64</code></td>
+</tr>
+<tr>
+<td>Wails CLI <code>wails3</code></td>
+<td>Ausente en PATH; no se instaló en <code>.tools/</code> (entrega bloqueada en UI)</td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td>Resuelto con <code>modernc.org/sqlite v1.64.0</code> descargado a la caché local de Go; SQLite real verificado por pruebas</td>
+</tr>
+<tr>
+<td>Win32 / NTFS local</td>
+<td>Disponible en Windows 11 x64; escáner, volumen, junction y mutex probados en <code>t.TempDir()</code> NTFS</td>
+</tr>
+<tr>
+<td>exFAT físico, desconexión, corte de energía</td>
+<td>No disponibles / no verificados</td>
+</tr>
+</tbody>
+</table>
+<p>Comandos ejecutados (desde <code>implementations/go-wails</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">go</span> <span class="n">test</span> <span class="p">./...</span> <span class="n">-count</span><span class="p">=</span><span class="n">1</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">go</span> <span class="n">vet</span> <span class="p">./...</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">go</span> <span class="n">build</span> <span class="n">-o</span> <span class="n">bin</span><span class="p">/</span><span class="n">folder-sync-lab</span><span class="p">.</span><span class="n">exe</span> <span class="p">./</span><span class="n">cmd</span><span class="p">/</span><span class="n">folder-sync-lab</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">.\</span><span class="n">bin</span><span class="p">\</span><span class="n">folder-sync-lab</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-help</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">.\</span><span class="n">bin</span><span class="p">\</span><span class="n">folder-sync-lab</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-version</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">.\</span><span class="n">bin</span><span class="p">\</span><span class="n">folder-sync-lab</span><span class="p">.</span><span class="n">exe</span> <span class="n">analyze</span> <span class="p">&lt;</span><span class="n">left</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">right</span><span class="p">&gt;</span> <span class="p">[-</span><span class="n">-json</span><span class="p">]</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">.\</span><span class="n">bin</span><span class="p">\</span><span class="n">folder-sync-lab</span><span class="p">.</span><span class="n">exe</span> <span class="n">sync</span> <span class="p">&lt;</span><span class="n">left</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">right</span><span class="p">&gt;</span> <span class="p">[-</span><span class="n">-db</span> <span class="p">&lt;</span><span class="n">archivo</span><span class="p">&gt;]</span>
+</code></pre></div>
+<p>Comandos previstos para la UI cuando exista toolchain autorizado (no ejecutados):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c"># GOBIN temporal bajo implementations/go-wails/.tools (no versionado)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">go</span> <span class="n">install</span> <span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">wailsapp</span><span class="p">/</span><span class="n">wails</span><span class="p">/</span><span class="n">v3</span><span class="p">/</span><span class="n">cmd</span><span class="p">/</span><span class="n">wails3</span><span class="nv">@v3</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">0</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">wails3</span> <span class="n">build</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">npm</span> <span class="n">test</span> <span class="p">--</span> <span class="p">-</span><span class="n">-run</span>
+</code></pre></div>
+<h2 id="estructura-y-arquitectura">Estructura y arquitectura<a class="headerlink" href="#estructura-y-arquitectura" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>implementations/go-wails/
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>├── go.mod, go.sum, README.md
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>├── bin/folder-sync-lab.exe          (generado, ignorado por .gitignore raíz)
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>├── cmd/folder-sync-lab/main.go      CLI + main_test.go
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>└── internal/
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    ├── syncerr/                     errores tipados
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    ├── model/                       contratos JSON + validador scenario-v1
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    ├── planner/                     reglas puras + tests de escenarios compartidos
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    ├── control/                     RunControl (pausa/cancelación cooperativa)
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    ├── winfs/                       Win32: CreateFile/ReadFile/SetFileTime/handles
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    ├── volume/                      identidad GUID+serial, NTFS/exFAT, espacio
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    ├── paths/                       ValidatedPair, componentes reales, reparse points
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    ├── scanner/                     Scan con SHA-256 streaming
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    ├── backup/                      .folder-sync-lab, owner.json, versions
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    ├── publish/                     MoveFileExW atómico
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    ├── stream/                      copia por bloques + verificación del temporal
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    ├── store/                       SQLite: profiles, runs, baseline, journal
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    ├── executor/                    Execute seguro + revalidación + journal
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    ├── lock/                        mutex Global\FolderSyncLab.Execution.v1
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    └── engine/                      Analyze() y Sync() para la CLI
+</code></pre></div>
+<p>Separación estricta: <code>model</code>/<code>planner</code> no hacen E/S; <code>scanner</code> solo lee; <code>store</code> solo persiste; <code>executor</code> decide y ejecuta copias; <code>cmd</code> no decide qué sobrescribir. El motor no invoca Rust ni comparte su base de datos (<code>application_id</code> Go <code>1179864131</code> frente al Rust <code>1179864130</code>).</p>
+<p>Interfaces idiomáticas implementadas:</p>
+<ul>
+<li><code>planner.Plan(left, right model.Snapshot, baseline *model.Baseline, mode model.SyncMode) model.SyncPlan</code></li>
+<li><code>model.ParseSuite(data []byte) (*model.Suite, error)</code> + <code>model.ValidateSuiteJSON(data []byte) error</code></li>
+<li><code>paths.ValidatePair(left, right string) (paths.ValidatedPair, error)</code>; <code>ValidatedRoot.VerifyIdentity(expected string) error</code></li>
+<li><code>volume.ForPath(path string) (volume.Info, error)</code></li>
+<li><code>scanner.Scan(root *paths.ValidatedRoot, ctrl *control.RunControl) (model.Snapshot, error)</code></li>
+<li><code>store.Open(path string) (*Store, error)</code>; <code>SaveProfile</code>, <code>LoadProfile</code>, <code>BeginRun</code>, <code>LoadBaseline</code>, <code>CommitVerified</code>, <code>RecordIntent</code>, <code>AdvanceIntent</code>, <code>PendingIntents</code>, <code>FinalizeIntent</code>, <code>AbandonIntent</code></li>
+<li><code>executor.Execute(ex executor.Execution) (executor.RunSummary, error)</code> con <code>ExpectedLeft</code>/<code>ExpectedRight</code></li>
+<li><code>lock.Acquire() (*lock.Guard, error)</code>; <code>AcquireWaiting(timeout)</code>; <code>Guard.Release()</code>; <code>Guard.WasAbandoned()</code></li>
+<li><code>engine.Analyze(left, right, ctrl)</code>; <code>engine.Sync(engine.SyncOptions)</code></li>
+</ul>
+<h2 id="tareas-redgreen">Tareas RED/GREEN<a class="headerlink" href="#tareas-redgreen" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T10.1 Contrato y módulo:</strong> <code>go.mod</code> propio (<code>folder-sync-lab/go-wails</code>, Go 1.26), estructura <code>internal/...</code>, CLI base. Pruebas <code>TestSharedScenariosValidateAndMatchActiveCases</code>, <code>TestScenarioValidatorRejectsStructuralViolations</code>, <code>TestScenarioValidatorAcceptsPreciseFractionAndRejectsOutOfRange</code>, <code>TestScenarioValidatorAcceptsValidNullHashesAndBaselines</code> cargan <code>spec/scenarios/{unidirectional,bidirectional}.json</code> y validan el contrato <code>scenario-v1</code> (incluidas mutaciones inválidas). RED inicial: <code>go build ./...</code> falló por paquetes/tipos inexistentes antes de implementar; GREEN: pruebas de planner/modelo en verde.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T10.2 Planificador:</strong> 26 pruebas de reglas en <code>planner_test.go</code>: <code>TestOneWayRetainsDestinationOnly</code>, <code>TestOneWaySourceWins</code>, <code>TestSameSizeTimeDifferentHashIsChanged</code>, <code>TestIdenticalContentUnchangedDespiteTimestamp</code>, <code>TestNewFileCountsBytes</code>, <code>TestEmptyDirectoryIsCreated</code>, <code>TestDirectoryDirectoryIsUnchanged</code>, <code>TestFileDirectoryCollisionIsConflict</code>, <code>TestUnsafeOrReservedPathsBlockPlan</code>, <code>TestCaseCollisionWithinSnapshotBlocksPlan</code>, <code>TestWindowsCaseMatchIsNotASecondFile</code>, <code>TestInvalidTimestampFractionBlocksPlan</code>, <code>TestMissingHashBlocksPlan</code>, <code>TestDirectoryMetadataMustBeEmpty</code>, <code>TestScannerIssueBlocksWrites</code>, <code>TestUnfinishedTwoWayNeverFallsBackToOneWay</code>, <code>TestConflictingParentNeverPlansChildWrite</code>, <code>TestImplicitSourceDirectoryConflictsWithDestinationFile</code>, <code>TestSourceFileConflictsWithImplicitDestinationDirectory</code>, <code>TestInconsistentSnapshotBlocksWrites</code>, <code>TestByteTotalOverflowBlocksWrites</code>, <code>TestOperationsAreOrderedCaseInsensitivelyAndDirectoryBeforeChild</code>, <code>TestValidPathAcceptReject</code>, <code>TestValidTemporaryPath</code>, <code>TestPlanOutputValidatesAgainstScenarioSchema</code>, <code>TestEmptyPlanSerializesArraysNotNull</code>; más 4 pruebas de contrato/escenarios en <code>scenarios_test.go</code> (30 en el paquete <code>internal/planner</code>). Los 3 escenarios activos coinciden literalmente; los 2 <code>planned</code> bidireccionales se omiten y se verifica que quedan bloqueados con issue explícito. RED observado durante el desarrollo: <code>TestValidPathAcceptReject</code> falló al asumir <code>"..."</code> como ruta válida (la regla correcta la rechaza por punto final); corregida la expectativa. GREEN: <code>go test ./internal/planner</code> ok.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T10.3 Escáner, rutas y volumen:</strong> <code>TestRejectSameOrNestedRoot</code>, <code>TestRejectJunctionAlias</code>, <code>TestVolumeIdentityChangeBlocks</code>, <code>TestIncludesEmptyUnicodeHidden</code>, <code>TestInaccessibleIsIssue</code>, <code>TestHashDetectsEqualMetadataChange</code>, <code>TestInternalNameCollisionIsReportedWithoutWrites</code>, <code>TestOwnedInternalAreaIsSkipped</code>, <code>TestNestedJunctionIsNotFollowed</code>, <code>TestInternalNameBelowRootIsUserData</code>, <code>TestModifiedTimePreservesNtfsFraction</code>, <code>TestCancelledScanStopsWithoutWrites</code>; en <code>paths</code>: <code>TestVerifyComponentsRejectsNonLocalDrivePaths</code>, <code>TestVerifyComponentsRejectsJunctionInAncestors</code>, <code>TestInspectWithinRoot</code>, <code>TestValidatePairRejectsEmptyInput</code>, <code>TestValidatePairReturnsCanonicalRealPaths</code>. RED/CORRECCIÓN: <code>TestInternalNameBelowRootIsUserData</code> esperaba una sola operación y el planificador correctamente emitía también <code>create_directory</code> para los directorios implícitos; ajustada la aserción. <code>go test ./internal/scanner ./internal/paths</code> ok. exFAT físico queda pendiente.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T10.4 Persistencia SQLite (23 pruebas):</strong> <code>TestProfileRoundtrip</code>, <code>TestNewProfileDefaultsOneWay</code>, <code>TestFailedEntryNeverUpdatesBaseline</code>, <code>TestCommitVerifiedIsScopedToRunProfile</code>, <code>TestSchemaUpgradePreservesProfile</code> (v1→v3), <code>TestMigrationFromV2RetainsProfileAndExistingRun</code> (v2→v3), <code>TestTwoStoresDoNotShareDatabase</code>, <code>TestTransactionFailureRollsBackAllEntries</code> (trigger de fallo inyectado), <code>TestProfileChangeInvalidatesOldRunAndBaseline</code>, <code>TestFutureOrForeignSchemaIsNotAdopted</code> (incluye base con <code>application_id</code> de Rust), <code>TestUnverifiedOrUnsafeEntryIsRejected</code>, <code>TestVerifiedAbsenceIsSavedWithoutFileOperations</code>, <code>TestBaselineRoundtripAcrossReopen</code>, y pruebas de journal: <code>TestIntentSurvivesRestartBeforeAnyWrite</code>, <code>TestStageTransitionsAreOrderedAndDurable</code>, <code>TestProfileCannotChangeWhileRecoveryIsPending</code>, <code>TestOnlyOnePendingIntentPerProfilePreventsOverlap</code>, <code>TestPendingAndStaleRunsCannotChangeBaseline</code>, <code>TestStaleRunCannotChangeBaselineEvenWithoutPendingJournal</code>, <code>TestStaleRunCannotStartJournalOperation</code>, <code>TestFailedFinalizationKeepsPendingRecordAndOldBaseline</code>, <code>TestInvalidOrDuplicateIntentsAreRejected</code>, <code>TestAbandonIntentOnlyBeforePublish</code>. <code>go test ./internal/store</code> ok.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T10.5 Ejecutor seguro (22 pruebas en <code>executor</code> + 7 en <code>backup</code>):</strong> <code>TestCopiesNewFileAndVerifiesDestination</code>, <code>TestReplaceKeepsPreviousVersion</code>, <code>TestSequentialReplacesRetainEveryPreviousVersion</code>, <code>TestDestinationOnlyFilesAreNeverDeleted</code>, <code>TestChangedSourceKeepsDestinationUntouched</code> (cambio de igual tamaño), <code>TestChangedSourcePreservesExistingDestination</code>, <code>TestDestinationChangesBlocksReplace</code>, <code>TestDestinationAppearingBlocksCopyNew</code>, <code>TestForeignInternalFolderBlocksCleanPlanExecution</code>, <code>TestForeignInternalFolderIsReportedByScannerAndBlocksSync</code>, <code>TestPlanWithIssuesCopiesNothing</code>, <code>TestEmptyDirectoryIsCreated</code>, <code>TestNestedDirectoriesAndFilesAreCopied</code>, <code>TestZeroBytesCompletesWithoutDivision</code>, <code>TestCancellationKeepsAlreadyPublishedFiles</code>, <code>TestPauseDoesNotPublishUntilResume</code> (archivo de 3 MiB &gt; búfer), <code>TestRetainFailureKeepsOriginalAndAbandonsIntent</code> (análogo a disco lleno al retener), <code>TestSourceLockedAtExecutionFailsWithoutTouchingDestination</code>, <code>TestCreateDirectoryDestinationChangedBlocks</code>, <code>TestModificationTimeIsPreserved</code>, <code>TestSecondRunReportsNoChanges</code>, <code>TestUnsupportedPlanDirectionIsRejected</code>; en <code>backup</code>: <code>TestOpenCreatesOwnedArea</code>, <code>TestOpenRejectsForeignDirectory</code>, <code>TestOpenRejectsWrongMarker</code>, <code>TestOpenRejectsReparseInternalArea</code>, <code>TestRetainCopiesContentAndUsedBytes</code>, <code>TestRetainPreservesRelativeFolders</code>, <code>TestRetainRejectsUnsafePath</code>. RED real durante el desarrollo: el ejecutor trataba claves ausentes en <code>ExpectedRight</code> como error y falló <code>TestCopiesNewFileAndVerifiesDestination</code> entre otros (8 fallos); corregido para interpretar ausencia en el snapshot como "no existía en el análisis". <code>go test ./internal/executor ./internal/backup</code> ok.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T10.6 Bloqueo y journal:</strong> <code>TestMutexNameIsTheSharedContract</code>, <code>TestCrossProcessExclusionReleaseAndAbandonedState</code> (procesos hijo con <code>-test.run=^TestLockChildProbe$</code>: bloqueado mientras el padre lo tiene, adquiere tras liberar, estado abandonado tras salir el propietario sin liberar), <code>TestAcquireWaitingTimesOutAndThenSucceeds</code>. Nota de entorno: el ejecutable Rust <code>folder-sync-lab.exe</code> (PID 21732) mantenía el mutex canónico durante la sesión; las pruebas verificaron el fallo cerrado contra ese propietario real y ejecutaron la mecánica en un mutex aislado <code>Global\FolderSyncLab.Execution.test-&lt;pid&gt;</code>; si el canónico está libre se usa el real. <code>go test ./internal/lock</code> ok.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>T10.7 CLI (sustituto verificable de la UI, 14 pruebas):</strong> Tras la ejecución completa en verde (23:23–23:24) y la compilación del binario (23:24), los intentos posteriores de re-ejecutar <code>go test</code> o lanzar binarios recién enlazados en esta sesión quedaron bloqueados al arrancar el proceso hijo (1 hilo, 0 CPU, sin llegar a <code>main</code>), incluso para un test binario de <code>internal/control</code> (solo biblioteca estándar) y para un <code>go build</code> nuevo del CLI ejecutado con <code>--version</code>. No se modificó código después de la ejecución completa en verde; el incidente es del entorno del equipo y queda documentado como límite de la evidencia (no se pudo repetir la suite al cierre). Pruebas: <code>TestVersionHelpAndUsage</code>, <code>TestAnalyzeJSONEnvelope</code>, <code>TestAnalyzeTextOutput</code>, <code>TestAnalyzeRejectsNestedRoots</code>, <code>TestAnalyzeSurfacesIssuesForForeignInternalFolder</code>, <code>TestSyncEndToEndAndSecondRun</code> (copia, segunda ejecución sin cambios, reemplazo con versión retenida), <code>TestSyncWithPlanIssuesCopiesNothing</code>, <code>TestSyncConflictSkipsOnlyConflictingItem</code>, <code>TestSyncUsageErrors</code>, <code>TestLockFailureIsReported</code>, <code>TestProfileVolumeChangeBlocksSync</code>, <code>TestSyncWithCancelledControlStops</code>, <code>TestDefaultDBPathUsesLocalAppData</code>, <code>TestErrorsAreTyped</code>. RED real: expectativas corregidas en <code>TestSyncEndToEndAndSecondRun</code> (faltaba crear <code>sub</code> y el total de bytes es 11, no 9) y en <code>TestSyncWithPlanIssuesCopiesNothing</code> (un conflicto es operación omitida, no <code>issue</code>; se separó en <code>TestSyncConflictSkipsOnlyConflictingItem</code> y la CLI ahora sale con código 1 cuando hay elementos que requieren decisión). <code>go test ./cmd/folder-sync-lab</code> ok.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>T10.8 Dashboard Wails + TypeScript — BLOQUEADO / NO IMPLEMENTADO.</strong> No hay <code>wails3</code>, no se instaló, no existe <code>frontend/src/</code> ni comandos tipados Wails ni pruebas frontend. No se reclama ninguna verificación de UI. La CLI cubre análisis, progreso textual, cancelación y resumen, pero no es el dashboard del diseño.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>T10.9 Bidireccional e historial — NO IMPLEMENTADO.</strong> <code>two_way</code> se bloquea con issue explícito; no hay base bidireccional, resolución de conflictos ni historial consultable en UI/CLI (la tabla <code>runs</code> y el baseline existen para el flujo unidireccional). Los escenarios <code>planned</code> no se marcan como aprobados.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>T10.10 Reconciliación tras caída — NO IMPLEMENTADA.</strong> El journal durable, el bloqueo de perfiles con intenciones pendientes y el flag <code>WasAbandoned</code> existen y están probados; no hay rutina/comando <code>recover</code> que reconcilie temporales, versiones y archivos finales, ni marcador común de recuperación en <code>.folder-sync-lab</code> para avisar a otras implementaciones. Queda pendiente y documentado como límite.</li>
+</ul>
+<h2 id="review-focus-riesgos-del-plan-maestro">Review Focus (riesgos del plan maestro)<a class="headerlink" href="#review-focus-riesgos-del-plan-maestro" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Misma ruta mediante alias de volumen o junction:</strong> rechazado antes de escribir. <code>paths.ValidatePair</code> canonicaliza con <code>GetFinalPathNameByHandleW</code>, rechaza reparse points en todos los componentes y compara rutas reales;<code>.folder-sync-lab</code> reparse también se rechaza. Pruebas: <code>TestRejectJunctionAlias</code>, <code>TestVerifyComponentsRejectsJunctionInAncestors</code>, <code>TestOpenRejectsReparseInternalArea</code>, <code>TestNestedJunctionIsNotFollowed</code>.</li>
+<li><strong>Archivo que cambia entre análisis y publicación:</strong> el origen se revalida por hash/tamaño con <code>FILE_SHARE_READ</code> y el destino por hash contra <code>ExpectedRight</code> y de nuevo antes/después de retener la versión; si cambia, se conserva el destino y se reporta fallo. Pruebas: <code>TestChangedSourceKeepsDestinationUntouched</code>, <code>TestChangedSourcePreservesExistingDestination</code>, <code>TestDestinationChangesBlocksReplace</code>, <code>TestDestinationAppearingBlocksCopyNew</code>, <code>TestCreateDirectoryDestinationChangedBlocks</code>.</li>
+<li><strong>Destino lleno al conservar una versión:</strong> si la retención falla, el original permanece intacto, el temporal propio se retira, la intención se abandona y el elemento se reporta fallido. No se llenó un disco real; se probó el fallo de retención con un área de versiones bloqueada (<code>TestRetainFailureKeepsOriginalAndAbandonsIntent</code>). Falta una prueba con <code>ERROR_DISK_FULL</code> real.</li>
+<li><strong>Caída después de publicar antes de actualizar SQLite:</strong> el journal queda en <code>Published</code> y bloquea nuevas ejecuciones del perfil; no se pierde ni se declara éxito. <strong>La reconciliación automática no está implementada</strong> (T10.10); el perfil queda bloqueado para revisión manual. Pruebas de store: <code>TestFailedFinalizationKeepsPendingRecordAndOldBaseline</code>, <code>TestIntentSurvivesRestartBeforeAnyWrite</code>, <code>TestOnlyOnePendingIntentPerProfilePreventsOverlap</code>.</li>
+<li><strong>Otra implementación con recuperación pendiente:</strong> el mutex común excluye la ejecución concurrente (probado con proceso hijo y observado frente al proceso Rust real) y la base Go tiene <code>application_id</code> propio, por lo que no adopta el registro privado de Rust; <strong>no se implementó el marcador común de recuperación</strong> en <code>.folder-sync-lab</code> ni la detección de un journal ajeno. Limitación explícita.</li>
+</ul>
+<h2 id="matriz-de-aceptacion">Matriz de aceptación<a class="headerlink" href="#matriz-de-aceptacion" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Estado</th>
+<th>Evidencia / límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>go test ./... -count=1</code> completo</td>
+<td>Verificado (no repetible al cierre por incidente de entorno)</td>
+<td>124 pruebas de nivel superior en 10 paquetes con tests; todos <code>ok</code> (exit 0) el 2026-12-31 23:23–23:24, sobre el código final; los intentos posteriores de lanzar tests/binarios nuevos quedaron bloqueados al arrancar el proceso hijo (ver T10.7)</td>
+</tr>
+<tr>
+<td><code>go vet ./...</code></td>
+<td>Verificado</td>
+<td>Sin diagnósticos (exit 0)</td>
+</tr>
+<tr>
+<td><code>go build -o bin/folder-sync-lab.exe ./cmd/folder-sync-lab</code></td>
+<td>Verificado</td>
+<td>Binario de 10 949 632 bytes; <code>--help</code> y <code>--version</code> ejecutados con exit 0</td>
+</tr>
+<tr>
+<td><code>analyze</code>/<code>sync</code> con el binario y mutex canónico</td>
+<td>Bloqueado por proceso ajeno</td>
+<td>El ejecutable Rust mantenía el mutex; el binario falló cerrado con exit 1. La lógica CLI se verificó con 14 pruebas in-process con lock simulado</td>
+</tr>
+<tr>
+<td>Escenarios compartidos activos (3 unidireccionales)</td>
+<td>Verificado</td>
+<td><code>TestSharedScenariosValidateAndMatchActiveCases</code></td>
+</tr>
+<tr>
+<td>Escenarios bidireccionales (2 planificados)</td>
+<td>Bloqueado explícitamente</td>
+<td>No implementados; se verifica el bloqueo</td>
+</tr>
+<tr>
+<td>Planificador ≥15 casos</td>
+<td>Verificado</td>
+<td>30 pruebas en <code>internal/planner</code> (26 de reglas + 4 de contrato/escenarios)</td>
+</tr>
+<tr>
+<td>Escáner Windows real (temp dirs NTFS)</td>
+<td>Verificado</td>
+<td><code>internal/scanner</code> (12 pruebas) + <code>internal/paths</code> (5) + <code>internal/volume</code> vía scanner</td>
+</tr>
+<tr>
+<td>SQLite roundtrip, rollback, migración</td>
+<td>Verificado</td>
+<td><code>internal/store</code> (23 pruebas)</td>
+</tr>
+<tr>
+<td>Ejecutor: destino-solo preservado, versión retenida, origen cambiado, segunda ejecución, issues, carpeta ajena, pausa, cancelación, 0 bytes</td>
+<td>Verificado</td>
+<td><code>internal/executor</code> (22 pruebas) + <code>internal/backup</code> (7)</td>
+</tr>
+<tr>
+<td>Bloqueo entre procesos</td>
+<td>Verificado con matiz de entorno</td>
+<td>Mecánica en mutex aislado por mutex canónico ocupado por app Rust; fallo cerrado verificado contra el canónico</td>
+</tr>
+<tr>
+<td>Journal durable</td>
+<td>Verificado</td>
+<td>Reinicio/reapertura y transiciones en <code>internal/store</code></td>
+</tr>
+<tr>
+<td>Reconciliación tras caída</td>
+<td>Pendiente</td>
+<td>Bloquea el perfil; sin <code>recover</code></td>
+</tr>
+<tr>
+<td>UI Wails + TypeScript</td>
+<td>Bloqueado / no verificado</td>
+<td><code>wails3</code> ausente; sin frontend</td>
+</tr>
+<tr>
+<td>exFAT físico</td>
+<td>Pendiente</td>
+<td>No hay volumen de prueba; solo NTFS</td>
+</tr>
+<tr>
+<td>Desconexión física / corte de energía</td>
+<td>Pendiente</td>
+<td>No simulado; solo fallos de BD inyectados y reinicio</td>
+</tr>
+<tr>
+<td>Rutas &gt;260 caracteres</td>
+<td>Pendiente</td>
+<td>No probado específicamente</td>
+</tr>
+</tbody>
+</table>
+<h2 id="riesgos-y-criterio-de-salida">Riesgos y criterio de salida<a class="headerlink" href="#riesgos-y-criterio-de-salida" title="Permanent link">&para;</a></h2>
+<ul>
+<li>El port <strong>no está terminado</strong> como aplicación de escritorio: faltan UI Wails, bidireccional, reconciliación automática, marcador común de recuperación, prueba de disco lleno real, exFAT físico, desconexión física y rutas largas.</li>
+<li>La UI solo podrá declararse verificada cuando <code>wails3</code> (v3.1.0) se instale de forma local/temporal autorizada, exista frontend React/TypeScript con comandos tipados, <code>wails3 build</code> compile de verdad y se ejecute una prueba manual con copias reales entre carpetas temporales.</li>
+<li>No prometer durabilidad absoluta ante corte de energía, cachés de hardware, extracción física o corrupción del sistema de archivos.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../csharp-wpf-implementation-plan/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: C# + WPF">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                C# + WPF
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../python-pyside-implementation-plan/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Python + PySide6">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Python + PySide6
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

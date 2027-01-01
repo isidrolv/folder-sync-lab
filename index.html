@@ -372,6 +372,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#otros-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Otros ports
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -600,6 +611,58 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Planes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="superpowers/plans/2026-11-16-folder-sync-implementation-plan/" class="md-nav__link">
         
@@ -608,7 +671,7 @@
   <span class="md-ellipsis">
     
   
-    Plan de implementación
+    Plan maestro
   
 
     
@@ -617,6 +680,154 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="superpowers/plans/csharp-wpf-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C# + WPF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="superpowers/plans/go-wails-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Go + Wails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="superpowers/plans/python-pyside-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python + PySide6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="superpowers/plans/ruby-gtk-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ruby + GTK3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="superpowers/plans/delphi-vcl-implementation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delphi + VCL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -686,6 +897,17 @@
     <span class="md-ellipsis">
       
         Compilar y ejecutar la versión Rust
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#otros-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Otros ports
       
     </span>
   </a>
@@ -787,39 +1009,43 @@
 <td>C#</td>
 <td>.NET 10 / C# 14</td>
 <td>WPF</td>
-<td>Planificada</td>
+<td><strong>Planificada</strong> — bloqueada: falta .NET SDK 10</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Go</td>
 <td>Go 1.26</td>
 <td>Wails 3 + WebView2</td>
-<td>Planificada</td>
+<td><strong>Parcial</strong> — motor + CLI probados; UI Wails pendiente (<code>wails3</code> ausente)</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Python</td>
 <td>Python 3.10–3.15</td>
 <td>PySide6 / Qt 6</td>
-<td>Planificada</td>
+<td><strong>Parcial</strong> — motor + CLI + UI PySide6 (headless) verificados; sin empaquetar</td>
 </tr>
 <tr>
 <td>5</td>
 <td>Ruby</td>
 <td>Ruby 4.x (RubyInstaller)</td>
 <td>GTK3 / Ruby-GNOME</td>
-<td>Planificada</td>
+<td><strong>Parcial</strong> — motor + CLI probados; UI GTK3 bloqueada (<code>gtk3</code> ausente)</td>
 </tr>
 <tr>
 <td>6</td>
 <td>Delphi</td>
 <td>Object Pascal</td>
 <td>VCL</td>
-<td>Planificada</td>
+<td><strong>Planificada</strong> — bloqueada: falta RAD Studio/licencia</td>
 </tr>
 </tbody>
 </table>
 <p>Las seis versiones comparten la misma especificación funcional, los mismos escenarios de prueba en JSON (<code>spec/scenarios/</code>) y las mismas reglas de seguridad. Ninguna comparte código con las demás: cada una implementa el motor por completo, para poder comparar de verdad.</p>
+<div class="admonition note">
+<p class="admonition-title">Alcance real a 2026-12-31</p>
+<p>Solo Rust es una aplicación de escritorio completa y verificada. Go, Python y Ruby tienen motor unidireccional, SQLite, journal, bloqueo Win32 y CLI probados con carpetas temporales NTFS; Python además tiene UI PySide6 validada en modo headless. Ninguno implementa aún bidireccional ni reconciliación automática tras caída, y C# y Delphi siguen bloqueados por toolchain.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">No es un sustituto de una copia de seguridad</p>
 <p>Prueba siempre primero con carpetas de prueba. Las versiones de seguridad ayudan a recuperar sobrescrituras, pero no protegen contra pérdida física del disco.</p>
@@ -839,36 +1065,88 @@
 <p><img alt="Dashboard con la sincronización completada" src="screenshots/dashboard-sincronizado.png" /></p>
 <h2 id="estado-verificado">Estado verificado<a class="headerlink" href="#estado-verificado" title="Permanent link">&para;</a></h2>
 <p>Fecha de la última verificación: <strong>2026-12-31</strong>.</p>
-<ul>
-<li><code>cargo fmt --all --check</code>: sin cambios pendientes.</li>
-<li><code>cargo clippy --workspace --all-targets --locked -- -D warnings</code>: sin avisos.</li>
-<li><code>cargo test --workspace --locked</code>: <strong>99 pruebas aprobadas</strong>, 0 fallos.</li>
-<li><code>cargo build --release --locked -p folder-sync-lab-desktop</code>: ejecutable de release en <code>implementations/rust-tauri/target/release/folder-sync-lab.exe</code> (10,7 MB), arranca y abre la ventana <strong>Folder Sync Lab</strong>.</li>
-</ul>
+<table>
+<thead>
+<tr>
+<th>Implementación</th>
+<th>Verificación</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rust + Tauri</td>
+<td><code>cargo fmt</code>, <code>cargo clippy --locked</code>, <code>cargo test --workspace --locked</code>, build release limpio y arranque de ventana</td>
+<td><strong>99 pruebas</strong>, 0 fallos; ejecutable de 10,7 MB abre <strong>Folder Sync Lab</strong></td>
+</tr>
+<tr>
+<td>Go</td>
+<td><code>gofmt</code>, <code>go vet</code>, <code>go test ./... -count=1</code>, <code>go build</code></td>
+<td><strong>124 pruebas</strong> en 10 paquetes; binario de 10 949 632 bytes; UI Wails no implementada</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>pytest</code> en <code>.venv</code> con PySide6 y <code>QT_QPA_PLATFORM=offscreen</code></td>
+<td><strong>98 passed, 0 skipped</strong>; UI headless validada</td>
+</tr>
+<tr>
+<td>Ruby</td>
+<td><code>bundle exec rake test</code></td>
+<td><strong>97 runs, 567 assertions, 0 failures</strong>; UI GTK3 bloqueada</td>
+</tr>
+<tr>
+<td>C# / Delphi</td>
+<td>Sin toolchain</td>
+<td>Planes escritos; compilación y pruebas no ejecutadas</td>
+</tr>
+</tbody>
+</table>
 <h3 id="compilar-y-ejecutar-la-version-rust">Compilar y ejecutar la versión Rust<a class="headerlink" href="#compilar-y-ejecutar-la-version-rust" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd </span><span class="n">implementations</span><span class="p">/</span><span class="n">rust-tauri</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">cargo</span> <span class="n">build</span> <span class="p">-</span><span class="n">-release</span> <span class="p">-</span><span class="n">-locked</span> <span class="n">-p</span> <span class="n">folder-sync-lab-desktop</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">.\</span><span class="n">target</span><span class="p">\</span><span class="n">release</span><span class="p">\</span><span class="n">folder-sync-lab</span><span class="p">.</span><span class="n">exe</span>
 </code></pre></div>
 <p>El frontend es HTML, CSS y JavaScript estático en <code>implementations/rust-tauri/dist/</code>; no necesita Node ni empaquetador.</p>
+<h3 id="otros-ports">Otros ports<a class="headerlink" href="#otros-ports" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c"># Go: motor + CLI</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd </span><span class="n">implementations</span><span class="p">/</span><span class="n">go-wails</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">go</span> <span class="n">test</span> <span class="p">./...</span> <span class="n">-count</span><span class="p">=</span><span class="n">1</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">go</span> <span class="n">run</span> <span class="p">./</span><span class="n">cmd</span><span class="p">/</span><span class="n">folder-sync-lab</span> <span class="n">analyze</span> <span class="n">C</span><span class="p">:\</span><span class="n">ruta</span><span class="p">\</span><span class="n">A</span> <span class="n">C</span><span class="p">:\</span><span class="n">ruta</span><span class="p">\</span><span class="n">B</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c"># Python: motor + CLI + UI PySide6</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nb">cd </span><span class="n">implementations</span><span class="p">/</span><span class="n">python-pyside</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">folder_sync</span> <span class="n">sync</span> <span class="n">C</span><span class="p">:\</span><span class="n">ruta</span><span class="p">\</span><span class="n">A</span> <span class="n">C</span><span class="p">:\</span><span class="n">ruta</span><span class="p">\</span><span class="n">B</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">folder_sync</span><span class="p">.</span><span class="n">ui</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c"># Ruby: motor + CLI</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="nb">cd </span><span class="n">implementations</span><span class="p">/</span><span class="n">ruby-gtk</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">bundle</span> <span class="n">exec</span> <span class="n">rake</span> <span class="n">test</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">ruby</span> <span class="n">bin</span><span class="p">/</span><span class="n">folder-sync-lab</span> <span class="n">analyze</span> <span class="n">C</span><span class="p">:\</span><span class="n">ruta</span><span class="p">\</span><span class="n">A</span> <span class="n">C</span><span class="p">:\</span><span class="n">ruta</span><span class="p">\</span><span class="n">B</span>
+</code></pre></div>
 <h2 id="estado-del-proyecto">Estado del proyecto<a class="headerlink" href="#estado-del-proyecto" title="Permanent link">&para;</a></h2>
-<p><strong>Listo:</strong> planificador unidireccional, escáner de carpetas Windows con SHA-256, información de unidades, control de pausa y cancelación, ejecutor con versiones y verificación, registro durable, dashboard de escritorio.</p>
-<p><strong>Pendiente:</strong> sincronización bidireccional, reconciliación tras una caída a mitad de ejecución, perfiles guardados e historial en la interfaz, instaladores, y las cinco versiones restantes.</p>
-<p><strong>Sin verificar:</strong> exFAT, desconexión física durante una operación, corte de energía, equipo limpio sin Visual Studio, alta resolución y tema oscuro.</p>
+<p><strong>Listo y verificado:</strong> flujo unidireccional completo en Rust de escritorio; motores unidireccionales con SQLite, journal, bloqueo Win32 y CLI en Go, Python y Ruby; UI PySide6 mínima validada headless.</p>
+<p><strong>Pendiente:</strong> sincronización bidireccional en todas las implementaciones, reconciliación automática tras una caída, perfiles e historial persistente en interfaces, UI Wails, UI GTK3, empaquetado/instaladores, implementaciones C# y Delphi, y benchmarks comparativos.</p>
+<p><strong>Bloqueado por toolchain:</strong> C# (falta .NET SDK 10), Delphi (falta RAD Studio/licencia), UI Wails (falta <code>wails3</code>), UI GTK3 (faltan gem <code>gtk3</code> y runtime GTK3).</p>
+<p><strong>Sin verificar:</strong> exFAT físico, desconexión física durante una operación, corte de energía, disco realmente lleno, rutas &gt; MAX_PATH, equipo limpio sin Visual Studio, alta resolución y tema oscuro.</p>
 <h2 id="documentacion">Documentación<a class="headerlink" href="#documentacion" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="progress/">Bitácora y decisiones</a></li>
 <li><a href="superpowers/specs/2026-11-16-folder-sync-design/">Diseño aprobado</a></li>
-<li><a href="superpowers/plans/2026-11-16-folder-sync-implementation-plan/">Plan de implementación</a></li>
+<li><a href="superpowers/plans/2026-11-16-folder-sync-implementation-plan/">Plan maestro</a></li>
+<li><a href="superpowers/plans/csharp-wpf-implementation-plan/">Plan C# + WPF</a></li>
+<li><a href="superpowers/plans/go-wails-implementation-plan/">Plan Go + Wails</a></li>
+<li><a href="superpowers/plans/python-pyside-implementation-plan/">Plan Python + PySide6</a></li>
+<li><a href="superpowers/plans/ruby-gtk-implementation-plan/">Plan Ruby + GTK3</a></li>
+<li><a href="superpowers/plans/delphi-vcl-implementation-plan/">Plan Delphi + VCL</a></li>
 <li><a href="toolchains/">Herramientas detectadas</a></li>
 <li><a href="windows-build-matrix/">Matriz de compilación</a></li>
 <li><a href="https://github.com/isidrolv/folder-sync-lab">Repositorio en GitHub</a></li>
 </ul>
 <h3 id="publicar-esta-documentacion">Publicar esta documentación<a class="headerlink" href="#publicar-esta-documentacion" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements-docs</span><span class="p">.</span><span class="n">txt</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">mkdocs</span> <span class="n">serve</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">mkdocs</span> <span class="n">build</span> <span class="p">-</span><span class="n">-strict</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">mkdocs</span> <span class="n">gh-deploy</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements-docs</span><span class="p">.</span><span class="n">txt</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">mkdocs</span> <span class="n">serve</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">mkdocs</span> <span class="n">build</span> <span class="p">-</span><span class="n">-strict</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">mkdocs</span> <span class="n">gh-deploy</span>
 </code></pre></div>
 
 
