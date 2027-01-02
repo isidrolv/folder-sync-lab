@@ -590,6 +590,27 @@ def test_recover_only_matching_publication(fx: Fixture, changed) -> None:
         fx.store.begin_run('next', 'p')
 
 
+@pytest.mark.parametrize('verified', [False, True])
+def test_interrupted_temp_is_preserved(fx: Fixture, verified):
+    from hashlib import sha256
+    from folder_sync.core.journal import JournalIntent
+    from folder_sync.core.recovery import recover_published
+
+    name = '.folder-sync-lab.tmp-' + 'a' * 32
+    (fx.left / 'a').write_bytes(b'abc')
+    (fx.right / name).write_bytes(b'abc' if verified else b'ab')
+    fx.store.begin_run('interrupted', 'p')
+    fx.store.record_intent(JournalIntent('op', 'interrupted', 'a', name, sha256(b'abc').hexdigest()))
+    if verified:
+        fx.store.advance_intent('op', JournalStage.INTENT, JournalStage.TEMPORARY_VERIFIED)
+    recover_published(fx.store, fx.profile, RunControl())
+    assert not fx.store.pending_intents('p')
+    assert not (fx.right / 'a').exists()
+    assert not (fx.right / name).exists()
+    saved = next((fx.right / '.folder-sync-lab' / 'recovery').iterdir())
+    assert saved.read_bytes() == (b'abc' if verified else b'ab')
+
+
 def test_injected_failure_after_publish_keeps_pending_and_blocks_run(
     fx: Fixture,
 ) -> None:

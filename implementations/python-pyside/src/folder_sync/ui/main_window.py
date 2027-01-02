@@ -188,7 +188,8 @@ class SyncWorker(QThread):
                         raise ChangedError(
                             "La identidad de volumen o ruta difiere del perfil guardado; revisa el perfil"
                         )
-                    recover_published(store, profile, self.control)
+                    if recover_published(store, profile, self.control):
+                        raise ChangedError("Temporal recuperado en .folder-sync-lab/recovery. Vuelve a analizar.")
                     run_id = uuid.uuid4().hex
                     store.begin_run(run_id, profile_id)
                     summary = execute(
