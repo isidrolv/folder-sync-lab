@@ -286,6 +286,10 @@ class SyncPlan:
     issues: list[Issue] = field(default_factory=list)
     transfer_bytes: int = 0
 
+    @property
+    def has_conflicts(self) -> bool:
+        return any(op.kind == OperationKind.CONFLICT for op in self.operations)
+
     @classmethod
     def from_dict(cls, value: object) -> "SyncPlan":
         data = _require_object(value, "plan")

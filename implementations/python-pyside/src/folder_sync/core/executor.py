@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import os
 import stat as stat_module
+import shutil
 import uuid
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -375,11 +376,22 @@ def _copy_one(
                     raise ChangedError(
                         f"Destination changed after analysis: {relative}"
                     )
-            versions.retain(relative, destination)
+            backup = versions.retain(relative, destination)
         _inject(execution, "after_retain", relative)
         control.checkpoint()
 
-        os.replace(temp_path, destination)
+        if is_replace:
+            expected = operation.expected_destination_sha256
+            if not expected or hash_regular_file(backup, control, execution.block_size).sha256 != expected:
+                raise ChangedError(f"Backup verification failed: {relative}")
+            if hash_regular_file(destination, control, execution.block_size).sha256 != expected:
+                raise ChangedError(f"Destination changed during backup: {relative}")
+            os.replace(temp_path, destination)
+        else:
+            # On Windows rename refuses to overwrite a newly arrived file.
+            if os.path.lexists(destination):
+                raise ChangedError(f"Destination appeared during copy: {relative}")
+            os.rename(temp_path, destination)
         published = True
         temp_created = False
         execution.store.advance_intent(
@@ -414,9 +426,23 @@ def execute(
     emit: Callable[[ProgressEvent], None] | None = None,
 ) -> RunSummary:
     plan = execution.plan
+    if plan.has_conflicts:
+        raise ChangedError("Plan contains conflicts; nothing was copied")
     if plan.issues:
         raise ChangedError("Plan contains issues; nothing was copied")
     right = Path(execution.right)
+    # Peak additional bytes: retained versions plus the current temporary.
+    growth = peak = 0
+    for op in plan.operations:
+        if op.kind == OperationKind.REPLACE:
+            target = right.joinpath(*op.relative_path.split("/"))
+            old_size = os.lstat(target).st_size if os.path.lexists(target) else 0
+            peak = max(peak, growth + op.bytes + old_size)
+        growth += op.bytes
+    required = max(peak, growth)
+    free = shutil.disk_usage(right).free
+    if required > free:
+        raise ChangedError(f"Insufficient space: need {required} bytes, available {free}")
     versions = Versions.open(right)
     emitter = emit if emit is not None else (lambda event: None)
     summary = RunSummary()
@@ -478,6 +504,8 @@ def execute(
             summary.failed.append(
                 ItemOutcome(relative, ItemStatus.FAILED, 0, _reason(exc))
             )
+            if execution.store.pending_intents(execution.profile_id):
+                break
             continue
         summary.copied_bytes += written
         summary.completed.append(

@@ -6,13 +6,15 @@ import argparse
 import json
 import os
 import signal
+import sqlite3
 import sys
 import uuid
 
 from . import __version__
+from .core.recovery import recover_published
 from .core.appstate import default_db_path, profile_id_for
 from .core.control import RunControl
-from .core.errors import ChangedError, SyncError
+from .core.errors import CancelledError, ChangedError, SyncError
 from .core.executor import Execution, ProgressEvent, execute
 from .core.lock import LOCK_NAME, acquire_lab_lock
 from .core.model import SyncMode
@@ -113,11 +115,10 @@ def cmd_sync(args: argparse.Namespace) -> int:
                     raise ChangedError(
                         "Volume or path identity differs from stored profile; review profile before synchronizing"
                     )
-                if store.pending_intents(profile_id):
-                    raise ChangedError(
-                        "Profile requires recovery before analysis"
-                    )
+                recover_published(store, profile, control)
                 sync_plan = _sync_plan_for(pair, control)
+                if sync_plan.has_conflicts:
+                    raise ChangedError("Resolve file/directory conflicts before syncing; nothing was copied")
                 if sync_plan.issues:
                     details = "; ".join(
                         (
@@ -204,6 +205,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return int(args.func(args))
-    except (SyncError, OSError) as exc:
+    except (CancelledError, KeyboardInterrupt):
+        print("Cancelled", file=sys.stderr)
+        return 130
+    except (SyncError, OSError, sqlite3.Error) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

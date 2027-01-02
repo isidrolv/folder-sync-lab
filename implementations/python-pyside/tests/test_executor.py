@@ -70,7 +70,7 @@ def fx(tmp_path: Path):
         left_path=left,
         right_path=right,
         left_volume=volume.identity,
-        right_volume="x",
+        right_volume=volume_for_path(right).identity,
         mode=SyncMode.ONE_WAY,
     )
     store = Store.open(tmp_path / "app.db")
@@ -327,6 +327,17 @@ def test_second_run_reports_no_changes(fx: Fixture) -> None:
     assert (fx.right / "a.txt").read_bytes() == b"a"
 
 
+def test_conflict_blocks_even_earlier_copies(fx: Fixture) -> None:
+    (fx.left / "a.txt").write_bytes(b"a")
+    (fx.left / "z").mkdir()
+    (fx.right / "z").write_bytes(b"keep")
+    with pytest.raises(ChangedError, match="conflict"):
+        execute_preview(fx, analyze(fx).plan)
+    assert not (fx.right / "a.txt").exists()
+    assert (fx.right / "z").read_bytes() == b"keep"
+    assert not (fx.right / ".folder-sync-lab").exists()
+
+
 def test_plan_with_issues_copies_nothing(fx: Fixture) -> None:
     (fx.left / "a.txt").write_bytes(b"a")
     preview = analyze(fx)
@@ -505,6 +516,23 @@ def test_injected_failure_mid_copy_cleans_temp_and_keeps_destination(
     assert list(versions_dir.iterdir()) == []
 
 
+@pytest.mark.parametrize('change', ['backup', 'destination', 'new'])
+def test_late_change_blocks_publish(fx: Fixture, change: str) -> None:
+    (fx.left / 'a').write_bytes(b'new')
+    target = fx.right / 'a'
+    if change != 'new':
+        target.write_bytes(b'old')
+
+    def fault(stage, relative):
+        if stage == 'after_retain':
+            path = next(fx.right.rglob('*.bak')) if change == 'backup' else target
+            path.write_bytes(b'bad')
+
+    result = execute_preview(fx, analyze(fx), fault_injector=fault)
+    assert result.failed
+    assert target.read_bytes() == (b'old' if change == 'backup' else b'bad')
+
+
 def test_injected_failure_before_publish_cleans_temp_and_aborts_intent(
     fx: Fixture,
 ) -> None:
@@ -521,6 +549,45 @@ def test_injected_failure_before_publish_cleans_temp_and_aborts_intent(
     assert list(fx.right.glob(".folder-sync-lab.tmp-*")) == []
     assert fx.store.pending_intents("p") == []
     assert fx.store.load_baseline("p").hashes == {}
+
+
+def test_pending_publication_stops_later_directories(fx: Fixture) -> None:
+    (fx.left / 'a').write_bytes(b'a')
+    (fx.left / 'z').mkdir()
+
+    def fault(stage, relative):
+        if stage == 'after_publish_before_finalize':
+            raise SyncError('finalization failed')
+
+    result = execute_preview(fx, analyze(fx), fault_injector=fault)
+    assert result.failed and fx.store.pending_intents('p')
+    assert not (fx.right / 'z').exists()
+
+
+@pytest.mark.parametrize('changed', [None, 'left', 'right'])
+def test_recover_only_matching_publication(fx: Fixture, changed) -> None:
+    from folder_sync.core.recovery import recover_published
+
+    (fx.left / 'a.txt').write_bytes(b'abc')
+
+    def fault(stage, relative):
+        if stage == 'after_publish_before_finalize':
+            raise SyncError('interrupted')
+
+    assert execute_preview(fx, analyze(fx), fault_injector=fault).failed
+    profile = fx.store.load_profile('p')
+    if changed:
+        path = getattr(fx, changed) / 'a.txt'
+        path.write_bytes(b'xyz')
+        with pytest.raises(ChangedError):
+            recover_published(fx.store, profile, RunControl())
+        assert path.read_bytes() == b'xyz'
+        assert fx.store.pending_intents('p')
+    else:
+        recover_published(fx.store, profile, RunControl())
+        assert not fx.store.pending_intents('p')
+        assert 'a.txt' in fx.store.load_baseline('p').hashes
+        fx.store.begin_run('next', 'p')
 
 
 def test_injected_failure_after_publish_keeps_pending_and_blocks_run(

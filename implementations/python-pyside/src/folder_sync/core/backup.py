@@ -16,7 +16,38 @@ from .fsmeta import (
     open_readonly_no_reparse,
     read_owner_marker,
 )
-from .stream import BLOCK_SIZE
+from .stream import BLOCK_SIZE, hash_regular_file
+from .paths import verify_components
+
+
+def restore_copy(root: Path, version: Path, output: Path) -> None:
+    """Export a verified copy without replacing an existing file on Windows."""
+    import tempfile
+    import shutil
+
+    internal = root / INTERNAL_DIR
+    verify_components(version)
+    verify_components(output.parent)
+    if (not version.resolve().is_relative_to((internal / 'versions').resolve())
+            or version.suffix.lower() != '.bak'
+            or output.resolve().is_relative_to(internal.resolve())
+            or (read_owner_marker(internal) or '').strip() != OWNER_MARKER):
+        raise InvalidRootError('Selecciona una versión válida y una salida fuera del área interna')
+    if os.path.lexists(output):
+        raise FileExistsError('Elige un nombre de archivo que no exista')
+    expected = hash_regular_file(version).sha256
+    with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as temp:
+        temporary = Path(temp.name)
+    try:
+        with os.fdopen(open_readonly_no_reparse(version), 'rb') as source, temporary.open('wb') as dest:
+            shutil.copyfileobj(source, dest, BLOCK_SIZE)
+            dest.flush()
+            os.fsync(dest.fileno())
+        if hash_regular_file(temporary).sha256 != expected:
+            raise ChangedError('No se pudo verificar la copia restaurada')
+        os.rename(temporary, output)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 class Versions:

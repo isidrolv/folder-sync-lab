@@ -75,6 +75,10 @@ def test_ui_analyze_then_sync_smoke(qapp, tmp_path: Path) -> None:
         history_item = window.history.item(0).text()
         assert "Completado" in history_item
         assert "4 B" in history_item
+        reopened = MainWindow(db_path=tmp_path / "state.db", lock_name=lock_name)
+        assert reopened.history.item(0).text() == history_item
+        assert str(right) in history_item
+        reopened.close()
         assert not window.sync_button.isEnabled()
 
         window.analyze_button.click()

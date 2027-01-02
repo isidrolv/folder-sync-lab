@@ -11,6 +11,8 @@ from __future__ import annotations
 import os
 import sys
 import time
+import sqlite3
+from contextlib import closing
 import uuid
 from collections import Counter
 from pathlib import Path
@@ -37,6 +39,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..core.recovery import recover_published
 from ..core.appstate import default_db_path, profile_id_for
 from ..core.control import RunControl
 from ..core.errors import CancelledError, ChangedError
@@ -141,6 +144,8 @@ class SyncWorker(QThread):
                 self.control.checkpoint()
                 pair = validate_pair(self.left, self.right)
                 fresh = analyze_pair(pair, self.control)
+                if fresh.plan.has_conflicts:
+                    raise ChangedError("Resuelve los conflictos antes de sincronizar")
                 if fresh.plan.issues:
                     details = "; ".join(
                         (
@@ -183,10 +188,7 @@ class SyncWorker(QThread):
                         raise ChangedError(
                             "La identidad de volumen o ruta difiere del perfil guardado; revisa el perfil"
                         )
-                    if store.pending_intents(profile_id):
-                        raise ChangedError(
-                            "El perfil requiere recuperación antes de continuar"
-                        )
+                    recover_published(store, profile, self.control)
                     run_id = uuid.uuid4().hex
                     store.begin_run(run_id, profile_id)
                     summary = execute(
@@ -233,6 +235,29 @@ class MainWindow(QMainWindow):
         self._bytes_total = 0
         self._bytes_completed = 0
         self._build_ui()
+        self._history_path = self._db_path.with_name(self._db_path.name + '.history.sqlite')
+        self._history_event()
+
+    def _history_event(self, message: str | None = None) -> None:
+        if message is not None:
+            message = (f"{time.strftime('%Y-%m-%d')} {message} · "
+                       f"{self.left_edit.text()} → {self.right_edit.text()}")
+            self.history.addItem(message)
+        elif not self._history_path.exists():
+            return
+        try:
+            self._history_path.parent.mkdir(parents=True, exist_ok=True)
+            with closing(sqlite3.connect(self._history_path, timeout=0.3)) as db:
+                db.execute('CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, message TEXT NOT NULL)')
+                if message is None:
+                    rows = db.execute('SELECT message FROM events ORDER BY id DESC LIMIT 500').fetchall()
+                    for row in reversed(rows):
+                        self.history.addItem(row[0])
+                else:
+                    db.execute('INSERT INTO events(message) VALUES (?)', (message,))
+                    db.commit()
+        except (OSError, sqlite3.Error) as exc:
+            self.history.addItem(f'Historial local no disponible: {exc}')
 
     # ------------------------------------------------------------------ UI
     def _build_ui(self) -> None:
@@ -331,6 +356,9 @@ class MainWindow(QMainWindow):
         history_layout.addWidget(QLabel("Historial de ejecuciones", history_panel))
         self.history = QListWidget(history_panel)
         history_layout.addWidget(self.history)
+        self.restore_button = QPushButton('Restaurar versión como copia…', history_panel)
+        self.restore_button.clicked.connect(self._restore_version)
+        history_layout.addWidget(self.restore_button)
         splitter.addWidget(self.table)
         splitter.addWidget(history_panel)
         splitter.setStretchFactor(0, 3)
@@ -368,6 +396,31 @@ class MainWindow(QMainWindow):
         self.left_edit.setText(left)
         self.right_edit.setText(right)
 
+    def _restore_version(self) -> None:
+        from ..core.backup import restore_copy
+        from ..core.errors import SyncError
+
+        root = Path(self.right_edit.text().strip())
+        versions = root / '.folder-sync-lab' / 'versions'
+        if not root.is_absolute() or not versions.is_dir():
+            self.status_label.setText('Selecciona un destino con versiones guardadas')
+            return
+        version, _ = QFileDialog.getOpenFileName(self, 'Selecciona una versión', str(versions), 'Versiones (*.bak)')
+        if not version:
+            return
+        output, _ = QFileDialog.getSaveFileName(self, 'Guardar con un nombre nuevo')
+        if not output:
+            return
+        try:
+            with acquire_lab_lock(name=self._lock_name):
+                restore_copy(root, Path(version), Path(output))
+        except (OSError, SyncError) as exc:
+            self.status_label.setText(f'No se pudo restaurar: {exc}')
+            return
+        self._on_paths_changed()
+        self.status_label.setText(f'Copia restaurada: {output}')
+        self._history_event(f"{time.strftime('%H:%M:%S')} · Restaurado: {output}")
+
     def _browse(self, target: QLineEdit) -> None:
         directory = QFileDialog.getExistingDirectory(self, "Seleccionar carpeta")
         if directory:
@@ -388,7 +441,9 @@ class MainWindow(QMainWindow):
             widget.setEnabled(not busy)
         has_valid_preview = (
             self._preview is not None and not self._preview.plan.issues
+            and not self._preview.plan.has_conflicts
         )
+        self.restore_button.setEnabled(not busy)
         self.sync_button.setEnabled(not busy and has_valid_preview)
         self.pause_button.setEnabled(busy and self._syncing)
         self.cancel_button.setEnabled(busy)
@@ -554,16 +609,18 @@ class MainWindow(QMainWindow):
         self._files_done = 0
         self.files_label.setText(f"Archivos: 0/{self._files_total}")
         if plan.transfer_bytes > 0:
-            self.progress.setRange(0, plan.transfer_bytes)
+            self.progress.setRange(0, 10000)
             self.progress.setValue(0)
-            self.progress.setFormat("%v / %m bytes (%p%)")
+            self.progress.setFormat("%p%")
             self.progress.setEnabled(True)
         else:
             self.progress.setRange(0, 1)
             self.progress.setValue(0)
             self.progress.setFormat("Sin bytes transferibles")
             self.progress.setEnabled(False)
-        if plan.issues:
+        if plan.has_conflicts:
+            self.status_label.setText("Resuelve los conflictos de archivo y carpeta y vuelve a analizar")
+        elif plan.issues:
             self.status_label.setText(
                 f"Análisis con {len(plan.issues)} incidencia(s): "
                 "sincronización bloqueada; no se escribirá nada"
@@ -577,6 +634,8 @@ class MainWindow(QMainWindow):
     # ------------------------------------------------------------------ sync
     def _on_sync(self) -> None:
         if self._is_busy() or self._preview is None:
+            return
+        if self._preview.plan.has_conflicts:
             return
         if self._preview.plan.issues:
             return
@@ -610,9 +669,9 @@ class MainWindow(QMainWindow):
         self._files_done = 0
         self.files_label.setText(f"Archivos: 0/{self._files_total}")
         if self._bytes_total > 0:
-            self.progress.setRange(0, self._bytes_total)
+            self.progress.setRange(0, 10000)
             self.progress.setValue(0)
-            self.progress.setFormat("%v / %m bytes (%p%)")
+            self.progress.setFormat("%p%")
             self.progress.setEnabled(True)
         else:
             self.progress.setRange(0, 1)
@@ -648,7 +707,7 @@ class MainWindow(QMainWindow):
             self._bytes_completed += event.bytes_total
             self._files_done += 1
             if self._bytes_total > 0:
-                self.progress.setValue(min(self._bytes_total, self._bytes_completed))
+                self.progress.setValue(min(9999, self._bytes_completed * 10000 // self._bytes_total))
             self.files_label.setText(
                 f"Archivos: {self._files_done}/{self._files_total}"
             )
@@ -662,7 +721,7 @@ class MainWindow(QMainWindow):
                 else event.bytes_total
             )
             if self._bytes_total > 0:
-                self.progress.setValue(min(self._bytes_total, done))
+                self.progress.setValue(min(9999, done * 10000 // self._bytes_total))
             label = "Copiando" if event.phase == "copying" else "Verificando"
             self.status_label.setText(f"{label}: {event.relative_path}")
 
@@ -686,8 +745,8 @@ class MainWindow(QMainWindow):
             outcome = "Cancelado"
         else:
             outcome = "Completado"
-        if not summary.cancelled and self._bytes_total > 0:
-            self.progress.setValue(self._bytes_total)
+        if not summary.failed and not summary.cancelled and self._bytes_total > 0:
+            self.progress.setValue(10000)
         self.files_label.setText(
             f"Archivos: {self._files_done}/{self._files_total}"
         )
@@ -704,7 +763,7 @@ class MainWindow(QMainWindow):
         )
         if summary.failed and summary.failed[0].error:
             history_line += f" · {summary.failed[0].error}"
-        self.history.addItem(history_line)
+        self._history_event(history_line)
         self.pause_button.setText("Pausar")
         self._update_buttons()
 
@@ -719,7 +778,7 @@ class MainWindow(QMainWindow):
                 self.table.item(row, 5).setText(message)
         self.status_label.setText(f"Error: {message}")
         if was_syncing:
-            self.history.addItem(f"{time.strftime('%H:%M:%S')} · Error · {message}")
+            self._history_event(f"{time.strftime('%H:%M:%S')} · Error · {message}")
         self.pause_button.setText("Pausar")
         self._update_buttons()
 
@@ -748,7 +807,10 @@ class MainWindow(QMainWindow):
         worker = self._worker
         if worker is not None:
             worker.control.cancel()
-            worker.wait(5000)
+            if not worker.wait(5000):
+                event.ignore()
+                self.status_label.setText("Cancelando… Espera a que termine antes de cerrar.")
+                return
             worker.deleteLater()
             self._worker = None
         super().closeEvent(event)

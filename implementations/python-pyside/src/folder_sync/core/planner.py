@@ -147,6 +147,19 @@ def plan(
     if result.issues:
         return result
 
+    # Parent membership avoids scanning the opposite snapshot for each file.
+    def ancestors(entries: dict[str, Entry]) -> set[str]:
+        parents = set()
+        for key in entries:
+            while "/" in key:
+                key = path_parent(key)
+                if key in parents:
+                    break
+                parents.add(key)
+        return parents
+
+    left_parents = ancestors(a)
+    right_parents = ancestors(b)
     paths = sorted(set(a) | set(b))
     blocked_parents: list[str] = []
     for path in paths:
@@ -157,12 +170,11 @@ def plan(
         entry = source if source is not None else target
         if entry is None:  # pragma: no cover - union guarantees an entry
             continue
-        child_prefix = path + "/"
         source_is_file = source is not None and source.kind == EntryKind.FILE
         target_is_file = target is not None and target.kind == EntryKind.FILE
         implicit_conflict = (
-            source_is_file and any(key.startswith(child_prefix) for key in b)
-        ) or (target_is_file and any(key.startswith(child_prefix) for key in a))
+            source_is_file and path in right_parents
+        ) or (target_is_file and path in left_parents)
 
         if implicit_conflict:
             kind = OperationKind.CONFLICT
